@@ -4,6 +4,9 @@ on:
     - cron: '17 9 * * 5'   # sexta, 6h17 em Fortaleza
     - cron: '17 13 * * 5'  # segunda chance, 10h17
   workflow_dispatch:
+    inputs:
+      perfil: {description: '@ do Instagram para analisar (vazio = todos)', required: false}
+      cargo: {description: 'Cargo e estado, se for perfil novo', required: false}
   push:
     branches: [main]
 permissions: {contents: write, pages: write, id-token: write}
@@ -16,15 +19,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node robo/teste.mjs
+      - id: youtube
+        if: github.event_name != 'push' && !inputs.perfil
+        continue-on-error: true
+        run: node robo/varre.mjs ${{ github.event_name == 'workflow_dispatch' && 'forcar' || '' }}
+      - id: instagram
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          PERFIL: ${{ inputs.perfil }}
+          CARGO: ${{ inputs.cargo }}
+        run: node robo/instagram.mjs
       - if: github.event_name != 'push'
         run: |
-          node robo/varre.mjs ${{ github.event_name == 'workflow_dispatch' && 'forcar' || '' }}
           git config user.name "robo"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/semana.json
+          git add site robo/instagram.json
           git diff --cached --quiet || { git commit -m "Varredura da semana" && git push; }
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: site}
       - id: p
         uses: actions/deploy-pages@v4
+      # O site vai ao ar com o que deu certo, mas a falha aparece e o GitHub avisa por e-mail.
+      - if: steps.youtube.outcome == 'failure' || steps.instagram.outcome == 'failure'
+        run: exit 1

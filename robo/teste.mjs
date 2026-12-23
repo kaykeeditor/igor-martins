@@ -10,3 +10,11 @@ a.ok(ds.includes('2027-08-14')&&ds.includes('2027-03-13')); a.ok(p.every(x=>x.k&
 const sem={}; for(const d of ds){const k=Math.floor((Date.parse(d)/864e5+3)/7);sem[k]=(sem[k]||0)+1} a.ok(Math.max(...Object.values(sem))<=4);
 for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length&&Date.parse(p[j].d)-Date.parse(p[i].d)<21*864e5;j++)a.notEqual(p[i].t,p[j].t,p[j].d);
 console.log('ok',p.length,'postagens em 60 semanas');
+import {analisa,cresceu,arroba} from './instagram.mjs';
+a.equal(arroba('https://www.instagram.com/DomingosNeto/?x=1'),'domingosneto'); a.equal(arroba('@a.b_1'),'a.b_1'); a.equal(arroba('x){id}'),null);
+const vd=(i,v,c='')=>({id:'v'+i,media_type:'VIDEO',view_count:v,like_count:5,comments_count:1,timestamp:'2026-12-20T01:30:00+0000',permalink:'p',caption:c}), ft=(i,l)=>({id:'f'+i,media_type:'IMAGE',like_count:l,comments_count:0,timestamp:'2026-12-20T15:00:00+0000',permalink:'p'});
+let q=analisa({followers_count:9,media:{data:[vd(1,100),vd(2,100),vd(3,100),vd(4,100),vd(5,900,'Minha mãe #fé\nresto'),ft(1,10),ft(2,10),ft(3,10),ft(4,10),ft(5,50)]}});
+a.deepEqual(q.top.map(x=>[x.id,x.x]),[['v5',9],['f5',5]]); a.equal(q.top[0].frase,'Minha mãe'); a.equal(q.top[0].tema,'familia'); a.equal(q.top[0].dia,'sábado'); a.equal(q.top[0].hora,22);
+a.equal(analisa({media:{data:[vd(1,1),vd(2,99)]}}).top.length,0); a.equal(cresceu([{d:'2026-12-25',s:100}],'2026-12-25'),null);
+a.deepEqual(cresceu([{d:'2026-12-18',s:100},{d:'2026-12-25',s:110}],'2026-12-25'),{n:10,p:10,dias:7});
+console.log('ok Instagram');
