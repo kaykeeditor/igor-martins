@@ -1,0 +1,12 @@
+import a from 'node:assert/strict'; import {leCanal,tema,limpa,monta,mediana} from './logica.js'; import fs from 'node:fs';
+const it=(i,t)=>`"shorts-shelf-item-${i}","accessibilityText":${JSON.stringify(t)}`;
+a.deepEqual(leCanal(it('abcdefghijk','Oi, "gente", 1,2 mil visualizações - ver o Shorts')+it('abcdefghij2','B, 2,7 mi de visualizações - x')+it('abcdefghij3','C, 1 visualização - x')).map(x=>x.v),[1200,2700000,1]);
+a.equal(leCanal(it('abcdefghijk','Oi, "gente", 5 visualizações - x'))[0].t,'Oi, "gente"');
+a.equal(tema('Minha família e o governador'),null); a.equal(tema('Um abraço da minha mãe'),'familia'); a.equal(limpa('QUE DIA #ceará 😂'),'Que dia'); a.equal(mediana([1,3,2,4]),2.5);
+let p=[]; const man=['2027-01-04','2027-01-06','2027-01-08'];
+for(let i=0,d=new Date('2026-12-25T12:00Z');i<60;i++,d.setUTCDate(d.getUTCDate()+7)) p=monta({},man,p,d.toISOString().slice(0,10),[]).posts;
+const ds=p.map(x=>x.d); a.equal(new Set(ds).size,ds.length,'dia repetido'); a.ok(!ds.some(x=>man.includes(x)),'pisou em postagem manual');
+a.ok(ds.includes('2027-08-14')&&ds.includes('2027-03-13')); a.ok(p.every(x=>x.k&&x.g&&x.c&&fs.existsSync(new URL(`../site/img/${x.k}.webp`,import.meta.url))));
+const sem={}; for(const d of ds){const k=Math.floor((Date.parse(d)/864e5+3)/7);sem[k]=(sem[k]||0)+1} a.ok(Math.max(...Object.values(sem))<=4);
+for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length&&Date.parse(p[j].d)-Date.parse(p[i].d)<21*864e5;j++)a.notEqual(p[i].t,p[j].t,p[j].d);
+console.log('ok',p.length,'postagens em 60 semanas');

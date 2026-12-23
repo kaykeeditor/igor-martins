@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FF6002">
+<title>Igor Martins: calendário, referências e marca</title>
+<meta name="description" content="Calendário de postagens, referências do mundo parlamentar e identidade visual do vereador Igor Martins.">
+<link rel="icon" href="img/chapeu.webp">
+<link rel="preload" href="fonte/poppins-semibold.ttf" as="font" type="font/ttf" crossorigin>
+<script>try{document.documentElement.dataset.tema=localStorage.tema||(matchMedia('(prefers-color-scheme:dark)').matches?'escuro':'claro')}catch{}</script>
+<style>
+@font-face{font-family:Poppins;src:url(fonte/poppins-regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonte/poppins-medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonte/poppins-semibold.ttf);font-weight:600;font-display:swap}
+:root{--la:#FF6002;--am:#FEB31C;--ve:#F61C1C;--ink:#33170A;color-scheme:light;--bg:#fff;--cr:#FEF8EE;--tx:#33170A;--t2:#74513F;--lk:#B83A00}
+:root[data-tema=escuro]{color-scheme:dark;--bg:#1B0F09;--cr:#2C1A11;--tx:#FBEFE2;--t2:#D0B6A5;--lk:#FF9C61}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:400 17px/1.55 Poppins,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+h1,h2,h3{font-weight:600;line-height:1.12;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(30px,4.4vw,48px)}
+h3{font-size:23px}
+a{color:var(--lk)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
+.w{max-width:1180px;margin:auto;padding:0 24px}
+section{padding:88px 0}
+.ld{max-width:58ch;margin-top:14px;color:var(--t2)}
+nav{position:sticky;top:0;z-index:5;background:var(--la)}
+nav .w{display:flex;gap:28px;align-items:center;height:60px}
+nav img{height:34px;margin-right:auto;display:block}
+nav a,nav button{color:var(--ink);font-weight:500;font-size:16px;text-decoration:none;padding:10px 0}
+nav button{padding:10px 0;font-weight:500;font-size:16px}
+nav a:hover,nav button:hover{text-decoration:underline;text-underline-offset:5px}
+.topo{background:var(--la);padding:40px 0 64px}
+.topo .w{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}
+.topo .lg{width:100%;max-width:560px;display:block}
+.prox{background:#FEF8EE;color:var(--ink);display:grid;grid-template-columns:132px 1fr}
+.prox img{width:100%;height:auto;aspect-ratio:1}
+.prox div{padding:20px 22px}
+.prox p{color:#74513F;font-size:16px}
+.topo h1{font-size:clamp(27px,3vw,36px);margin-bottom:22px;color:var(--ink)}
+.bt{display:inline-block;background:var(--ink);color:#fff;font-weight:500;padding:12px 20px;text-decoration:none;margin-top:20px}
+.bt:hover{background:#000}
+.bt.c{background:var(--la);color:var(--ink)}.bt.c:hover{background:var(--am)}
+.tira{display:block;width:100%;aspect-ratio:10/1;object-fit:cover}
+.cal{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;margin-top:36px;align-items:start}
+.mes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.mes button{padding:10px 18px;font-weight:500;background:var(--cr)}
+.mes button[aria-pressed=true]{background:var(--tx);color:var(--bg)}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.g span{font-size:14px;color:var(--t2);text-align:center;padding-bottom:2px}
+.g div,.g button{aspect-ratio:1;background:var(--cr);position:relative;font-size:16px;text-align:left}
+.g div{padding:6px 9px;color:var(--t2)}
+.g button img{width:100%;height:100%;display:block}
+.g button b{position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-weight:500;font-size:14px;line-height:1;padding:5px 7px}
+.g button[aria-pressed=true]{outline:4px solid var(--tx);outline-offset:0;z-index:1}
+.g .hj{box-shadow:inset 0 0 0 3px var(--la)}
+.det{position:sticky;top:84px}
+.det .dt{color:var(--t2)}
+.det h3{font-size:30px;margin:2px 0 6px}
+.det blockquote{background:var(--am);color:var(--ink);padding:20px 22px;font-size:21px;line-height:1.35;font-weight:500;margin:18px 0 0}
+.det h4{font-weight:600;font-size:17px;margin:18px 0 2px}
+.cp{font-weight:500;color:var(--lk);text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+.av{background:var(--cr);padding:12px 16px;margin-top:18px;font-size:16px}
+.dts{margin-top:44px;display:flex;flex-wrap:wrap;gap:8px 32px;padding:0;list-style:none}
+.dts b{font-weight:600}
+#referencias{background:var(--cr)}
+.rf{list-style:none;padding:0;margin-top:40px}
+.rf li{display:grid;grid-template-columns:230px 1fr 300px;gap:28px;padding:16px 0;align-items:center}
+.rf .q b{display:block;font-weight:600}.rf .q span{color:var(--t2);font-size:15px}
+.rf .bar{height:14px;background:var(--la);margin-top:7px;transform-origin:left}
+.rf .eu .bar{background:var(--ve)}
+.rf .m b{font-weight:600}
+.rf .m small{font-size:15px;color:var(--t2)}
+.rf .m a{color:var(--tx)}
+.li{font-size:16px}
+.tr{display:grid;grid-template-columns:1fr 1.6fr;gap:56px;margin-top:64px}
+.tr dt{font-weight:600}.tr dd{margin:0 0 18px;color:var(--t2)}
+.sb2{margin-top:64px}
+.tm{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:20px 56px;margin-top:22px}
+.tm b{font-weight:600}.tm span{color:var(--t2)}
+.pf{columns:3;column-gap:40px;padding:0;list-style:none;margin:20px 0 26px}
+.pf li{break-inside:avoid;padding:5px 0;display:flex;gap:12px;align-items:baseline}
+.pf a{margin-right:auto}.pf small{font-size:14px;color:var(--t2)}
+.nt{font-size:15px;color:var(--t2);max-width:75ch;margin-top:36px}
+.lgs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:36px}
+.lgs figure{margin:0}
+.lgs div{display:grid;place-items:center;padding:44px}
+.lgs div img{width:min(300px,100%)}
+.lgs figcaption,.ic figcaption{display:flex;flex-wrap:wrap;gap:2px 16px;padding:10px 0 18px;font-size:16px}
+.lgs figcaption b,.ic b{font-weight:500;margin-right:auto}
+.sb{margin:56px 0 18px}
+.co{display:grid;grid-template-columns:3fr 2fr 2fr 1.4fr 1.4fr 1.4fr}
+.co button{color:var(--ink);height:190px;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;font-size:15px;line-height:1.35}
+.co b{font-weight:600;font-size:17px}
+.ft{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 56px}
+.ft p{color:var(--t2);font-size:16px}
+.ft img{height:46px;margin-bottom:10px}
+.ft .p{font-size:32px;font-weight:600;color:var(--la);line-height:46px;margin-bottom:10px}
+.ic{display:grid;grid-template-columns:repeat(6,1fr);gap:8px 12px}
+.ic figure{margin:0}.ic img{width:100%;height:auto;display:block;outline:1px solid #8883;outline-offset:-1px}
+.ic figcaption{font-size:15px}.ic b{width:100%}
+footer{background:var(--ink);color:#fff;padding:36px 0;font-size:15px}
+footer a{color:#fff}
+#msg{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:12px 20px;transition:transform .2s;z-index:9}
+#msg.on{transform:translate(-50%,0)}
+@media(max-width:860px){
+ body{font-size:16px}section{padding:60px 0}.w{padding:0 18px}
+ nav .w{gap:10px}nav img,nav button span{display:none}nav button{text-transform:capitalize}nav .w{justify-content:space-between}nav a,nav button{font-size:clamp(14px,4vw,15px)}
+ .topo{padding:24px 0 40px}.topo .w,.cal,.tr{grid-template-columns:minmax(0,1fr);gap:32px}
+ .topo .lg{max-width:300px;margin:auto}
+ .prox{grid-template-columns:96px 1fr}
+ .g{gap:4px}.g button b{font-size:12px;padding:3px 5px}.g div{padding:3px 6px;font-size:14px}
+ .det{position:static}.det h3{font-size:26px}
+ .rf li{grid-template-columns:1fr;gap:6px;padding:18px 0}.tm{grid-template-columns:minmax(0,1fr)}.pf{columns:1}
+ .lgs,.ft{grid-template-columns:1fr}.lgs div{padding:32px}
+ .co{grid-template-columns:repeat(2,1fr)}.co button{height:130px}
+ .ic{grid-template-columns:repeat(3,minmax(0,1fr))}.mes button{padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#msg{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Principal"><div class="w"><img src="img/nome-uma-cor-branca.svg" alt="Igor Martins"><a href="#calendario">Calendário</a><a href="#referencias">Referências</a><a href="#marca">Marca</a><button id="tema">Escuro</button></div></nav>
+<main>
+<div class="topo"><div class="w">
+ <img class="lg" src="img/logo-colorida-para-fundo-laranja.svg" alt="Vereador Igor Martins, História e Renovação!">
+ <div><h1>Calendário, referências e marca</h1><div class="prox" id="prox"></div><a class="bt" href="#calendario">Abrir o calendário</a></div>
+</div></div>
+<img class="tira" src="img/barra-junta.svg" alt="">
+
+<section id="calendario"><div class="w">
+ <h2>Calendário de postagens</h2>
+ <p class="ld">Toque em um dia com ícone para ver a primeira frase, como gravar e o vídeo que serviu de referência.</p>
+ <div class="cal"><div><div class="mes" id="mes"></div><div class="g" id="g"></div></div><div class="det" id="det" aria-live="polite"></div></div>
+ <ul class="dts" aria-label="Datas para preparar depois"><li><b>8 de março</b> Dia da Mulher</li><li><b>13 de março</b> Antônio Conselheiro</li><li><b>19 de março</b> São José</li><li><b>25 de março</b> Data Magna do Ceará</li><li><b>13 de junho</b> Santo Antônio</li><li><b>14 de agosto</b> Aniversário da cidade</li></ul>
+</div></section>
+
+<section id="referencias"><div class="w">
+ <h2>O que está rendendo entre parlamentares</h2>
+ <p class="ld">A barra mostra quantas vezes o vídeo passou do normal daquele perfil. Assim dá para comparar um vereador do interior com um deputado famoso.</p>
+ <div id="auto" hidden><h3 class="sb2">Nesta semana, no YouTube</h3><p class="ld" id="autod"></p><ol class="rf" id="ra"></ol>
+ <h3 class="sb2">Temas que mais renderam</h3><ul class="tm" id="tm"></ul></div>
+ <h3 class="sb2">Destaques do Instagram em dezembro</h3><ol class="rf" id="rf"></ol>
+ <div id="mon" hidden><h3 class="sb2">Perfis monitorados</h3><p class="ld">Toda sexta-feira o robô varre estes canais do YouTube.</p><ul class="pf" id="pf"></ul>
+</div>
+ <p class="nt">Os números do YouTube são lidos pelo robô, e o normal é a mediana dos até 48 vídeos curtos mais recentes do canal. Os do Instagram foram lidos em 23/12/2026. Neles, o normal é a mediana dos 15 a 18 vídeos que aparecem primeiro no perfil. O tema de cada vídeo vem do título ou da legenda. Perfis escolhidos por alcance e por semelhança, de partidos variados: a lista mostra números, não apoio político. No primeiro semestre, 16 dos 100 políticos mais influentes do Instagram eram vereadores, segundo o <a href="https://static.poder360.com.br/uploads/2026/07/zeeng-politicos-mais-influentes-2026.pdf" rel="noopener" target="_blank">estudo da Zeeng</a>.</p>
+</div></section>
+
+<section id="marca"><div class="w">
+ <h2>Identidade visual</h2>
+ <p class="ld">Tudo em PNG transparente, PDF e SVG. O PDF e o SVG podem crescer sem perder qualidade.</p>
+ <a class="bt c" href="marca-igor-martins.zip" download>Baixar tudo (9 MB)</a> &nbsp; <a href="marca/guia-da-marca.pdf" target="_blank">Abrir o guia em PDF</a>
+ <div class="lgs" id="lgs"></div>
+ <h3 class="sb">Cores</h3><p style="margin:-10px 0 16px;color:var(--t2)">Toque para copiar o código.</p><div class="co" id="co"></div>
+ <h3 class="sb">Fontes</h3>
+ <div class="ft"><div><img src="img/nome-laranja-para-fundo-claro.svg" alt="Igor Martins" style="height:74px"><p>IGOR é Museo Slab 1000 e MARTINS é Museo 500. São fontes pagas: confirme a licença. A logo já vem em curvas, então não precisa da fonte para usar.</p></div>
+ <div><div class="p" style="line-height:74px">História e Renovação!</div><p>Poppins, em títulos, slogan e textos. É gratuita. Montserrat aparece como apoio nas artes.</p></div></div>
+ <h3 class="sb">Ícones</h3><div class="ic" id="ic"></div>
+</div></section>
+</main>
+<footer><div class="w">Material de trabalho da comunicação de Igor Martins. <span id="at">Atualizado em 23/12/2026.</span></div></footer>
+<div id="msg" role="status"></div>
+<script src="dados.js"></script>
+<script>
+const $=i=>document.getElementById(i), el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const es=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'), cod=t=>encodeURIComponent(t);
+const D=s=>new Date(s+'T12:00'), ext=(d,o)=>D(d).toLocaleDateString('pt-BR',o), longa=d=>ext(d,{weekday:'long',day:'numeric',month:'long'});
+const n=new Date(), hoje=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');
+const vz=r=>r.v/r.normal, x1=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1}), vis=v=>v>=1000?(v/1000).toLocaleString('pt-BR')+' milhões':v.toLocaleString('pt-BR')+' mil';
+let P=[...POSTS], sel, mes, prox;
+let tm; const diz=t=>{$('msg').textContent=t;$('msg').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('msg').classList.remove('on'),1800)};
+const copia=(t,ok)=>navigator.clipboard.writeText(t).then(()=>diz(ok),()=>diz('Não deu para copiar. Selecione e copie: '+t));
+const abre=()=>{prox=P.find(p=>p.d>=hoje)||P.at(-1);sel=P.find(p=>'#'+p.d===location.hash)||prox;mes=sel.d.slice(0,7);$('prox').innerHTML=`<img src="img/${prox.k}.webp" alt=""><div><p>Próxima postagem, ${ext(prox.d,{day:'numeric',month:'long'})}</p><h3>${prox.t}</h3><p>${prox.f}</p></div>`;tudo()};
+function grade(){
+ $('mes').replaceChildren(...[...new Set(P.map(p=>p.d.slice(0,7)))].slice(-6).map(m=>{const b=el(`<button aria-pressed="${m===mes}">${ext(m+'-01',{month:'long'}).replace(/^./,c=>c.toUpperCase())}</button>`);b.onclick=()=>{mes=m;sel=P.find(p=>p.d.startsWith(m));tudo();[...$('mes').children].find(c=>c.ariaPressed==='true').focus()};return b}));
+ const g=$('g');g.replaceChildren(...['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(s=>el(`<span>${s}</span>`)));
+ const [a,m]=mes.split('-').map(Number), ini=new Date(a,m-1,1).getDay(), fim=new Date(a,m,0).getDate();
+ for(let i=1;i<=fim;i++){const d=mes+'-'+String(i).padStart(2,'0'),p=P.find(q=>q.d===d);
+  const c=p?el(`<button aria-pressed="${p===sel}" aria-label="${longa(d)}: ${p.t}"><img src="img/${p.k}.webp" alt=""><b>${i}</b></button>`):el(`<div>${i}</div>`);
+  if(i===1)c.style.gridColumnStart=ini+1; if(d===hoje){c.classList.add('hj');c.title='Hoje'}
+  if(p)c.onclick=()=>{sel=p;history.replaceState(null,'','#'+d);tudo();g.querySelector('[aria-pressed=true]').focus({preventScroll:true});if(innerWidth<861)$('det').scrollIntoView({block:'start'})};
+  g.append(c)}
+}
+function detalhe(){const p=sel,r=REFS.find(q=>q.id===p.r);
+ $('det').innerHTML=`<p class="dt">${longa(p.d)}</p><h3>${p.t}</h3><p>${p.f}</p><blockquote>${p.g}</blockquote><button class="cp">Copiar a frase</button><h4>Como gravar</h4><p>${p.c}</p><h4>Referência</h4><p>${p.ref?`<a href="https://www.youtube.com/shorts/${cod(p.ref.id)}" target="_blank" rel="noopener">${es(p.ref.quem)}: ${es(p.ref.t)}</a>. ${p.ref.li}`:r?`<a href="https://www.instagram.com/reel/${r.u}/" target="_blank" rel="noopener">${r.quem}: ${r.o}</a>. ${r.li}`:!p.trend?'Data do calendário da cidade.':`<a href="${TREND.u}" target="_blank" rel="noopener">${TREND.quem}: ${p.trend}</a>`}</p>${p.n?`<p class="av">${p.n}</p>`:''}${p.robo?'<p class="av">Sugestão feita pelo robô. Leia antes de gravar.</p>':''}`;
+ $('det').querySelector('.cp').onclick=()=>copia(p.g,'Frase copiada');
+}
+function tudo(){grade();detalhe()} abre();
+const barras=(id,l,url,qt)=>{const R=[...l].sort((a,b)=>vz(b)-vz(a)), mx=vz(R[0]);$(id).replaceChildren(...R.map(r=>el(`<li class="${r.eu?'eu':''}"><div class="q"><b>${es(r.quem)}</b><span>${es(r.cargo)}</span></div><div class="m"><a href="${url(r)}" target="_blank" rel="noopener">${es(r.o||r.t)}</a><div class="bar" style="width:${vz(r)/mx*100}%"></div><small><b>${x1(vz(r))} vezes o normal</b>, ${qt(r.v)} de visualizações, ${es(r.data)}</small></div><p class="li">${es(r.li)}</p></li>`)))};
+barras('rf',REFS,r=>`https://www.instagram.com/reel/${r.u}/`,vis);
+const dm=d=>d.slice(8)+'/'+d.slice(5,7);
+fetch('semana.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(s=>{if(!s)return;perfis(s.perfis,s.parados);
+ const ja=new Set(POSTS.map(p=>p.d));P=[...POSTS,...s.posts.filter(p=>!ja.has(p.d))].sort((a,b)=>a.d<b.d?-1:1);abre();
+ $('at').textContent=`Atualizado sozinho em ${dm(s.em)}/${s.em.slice(0,4)}.`;if(!s.refs.length)return;$('auto').hidden=false;
+ const velho=(D(hoje)-D(s.em))/864e5>8;
+ $('autod').textContent=`Varredura de ${longa(s.em)}: ${s.canais} de ${s.total} canais lidos. `+(velho?'Atenção: a varredura desta semana ainda não aconteceu.':'A próxima é na sexta-feira.');
+ barras('ra',s.refs.map(r=>({...r,data:dm(r.data)})),r=>'https://www.youtube.com/shorts/'+cod(r.id),v=>v<1e3?v:vis(Math.round(v/100)/10));
+ $('tm').replaceChildren(...s.temas.map(t=>el(`<li><b>${t.nome}</b>: ${x1(t.x)} vezes o normal<br><span>${t.li}</span></li>`)));
+}).catch(()=>{});
+function perfis(l,parados){$('mon').hidden=false;$('pf').replaceChildren(...l.map(([h,q,c])=>el(`<li><a href="https://www.youtube.com/@${cod(h)}" target="_blank" rel="noopener">${es(q)}</a><small>${parados[h]?`parado desde ${dm(parados[h])}`:es(c)}</small></li>`)))}
+const bt=()=>{const c=document.documentElement.dataset.tema==='escuro'?'claro':'escuro';$('tema').innerHTML='<span>Modo </span>'+c;$('tema').ariaLabel='Mudar para o modo '+c};bt();
+$('tema').onclick=()=>{const t=document.documentElement.dataset.tema==='escuro'?'claro':'escuro';document.documentElement.dataset.tema=t;try{localStorage.tema=t}catch{}bt()};
+const fmt=(p,a)=>['png','pdf','svg'].map(f=>`<a href="marca/${p}/${f}/${a}.${f}" download aria-label="Baixar ${a} em ${f.toUpperCase()}">${f.toUpperCase()}</a>`).join('');
+[['logo-colorida-para-fundo-laranja','Colorida, para fundo laranja','#FF6002'],['logo-laranja-para-fundo-claro','Laranja, para fundo claro','#FEF8EE'],['logo-uma-cor-branca','Uma cor, branca','#F61C1C'],['logo-uma-cor-laranja','Uma cor, laranja','#FEF8EE']].forEach(([a,t,c])=>$('lgs').append(el(`<figure><div style="background:${c}"><img src="img/${a}.svg" alt="Logo ${t.toLowerCase()}" loading="lazy"></div><figcaption><b>${t}</b>${fmt('1-logo',a)}</figcaption></figure>`)));
+[['Laranja','#FF6002'],['Amarelo','#FEB31C'],['Vermelho','#F61C1C',1],['Creme','#FEF8EE'],['Areia','#FDF0C3'],['Salmão','#F79A80']].forEach(([t,c,w])=>{const b=el(`<button style="background:${c}${w?';color:#000':''}"><b>${t}</b>${c}</button>`);b.onclick=()=>copia(c,c+' copiado');$('co').append(b)});
+[['chapeu','Chapéu de couro'],['rosto','Rosto'],['cacto','Cacto'],['tamo-junto','Tamo junto'],['eu-amo-quixeramobim','Eu amo Quixeramobim'],['ponte','Ponte'],['mapa','Mapa'],['vaqueiro','Vaqueiro'],['sol','Sol'],['igreja','Igreja'],['coracao','Coração']].forEach(([a,t])=>$('ic').append(el(`<figure><img src="img/${a}.webp" alt="" loading="lazy" width="360" height="360"><figcaption><b>${t}</b>${fmt('2-icones-fundo-transparente',a)}</figcaption></figure>`)));
+console.assert(POSTS.every(p=>p.trend||REFS.some(r=>r.id===p.r)),'postagem sem referência');
+</script>
+</body>
+</html>

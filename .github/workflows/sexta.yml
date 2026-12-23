@@ -1,0 +1,30 @@
+name: Varredura de sexta
+on:
+  schedule:
+    - cron: '17 9 * * 5'   # sexta, 6h17 em Fortaleza
+    - cron: '17 13 * * 5'  # segunda chance, 10h17
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: site}
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: {name: github-pages, url: '${{ steps.p.outputs.page_url }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: node robo/teste.mjs
+      - if: github.event_name != 'push'
+        run: |
+          node robo/varre.mjs ${{ github.event_name == 'workflow_dispatch' && 'forcar' || '' }}
+          git config user.name "robo"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/semana.json
+          git diff --cached --quiet || { git commit -m "Varredura da semana" && git push; }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+      - id: p
+        uses: actions/deploy-pages@v4
