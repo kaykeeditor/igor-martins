@@ -48,6 +48,7 @@ const DELE='igormartinsqxb', deQuem=u=>'\n'+(u===DELE?'Este vídeo é do própri
 const pedeIA=(midia,texto,forma)=>({url:'https://generativelanguage.googleapis.com/v1beta/models/'+(P.getProperty('GEMINI_MODELO')||'gemini-3.5-flash-lite')+':generateContent',method:'post',contentType:'application/json',headers:{'x-goog-api-key':P.getProperty('GEMINI')},muteHttpExceptions:true,
   payload:JSON.stringify({contents:[{parts:[midia,{text:texto}]}],generationConfig:{thinkingConfig:{thinkingLevel:'low'},responseMimeType:'application/json',responseSchema:forma}})});
 const MAX=36e6; // vira 48 MB no envio; o Google Apps Script aceita até 50
+const TIPOS={'video/mp4':'video/mp4','video/quicktime':'video/mov','video/webm':'video/webm'}, GRANDE='Vídeo grande demais para a IA. O limite é 36 MB: corte ou grave só o trecho principal.';
 function chamaIA(q){let r=UrlFetchApp.fetch(q.url,q); if([429,500,503].includes(r.getResponseCode())){Utilities.sleep(8000);r=UrlFetchApp.fetch(q.url,q)} return r}
 const emLinha=b=>({inlineData:{mimeType:'video/mp4',data:Utilities.base64Encode(b)}});
 function leIA(r,forma,max,u){ const tira=(c,t)=>u===DELE||c==='ideia'||c.startsWith('igor_')?t:t.replace(/\bIgor( Martins)?\b/gi,'a pessoa do vídeo');
@@ -63,15 +64,22 @@ function achaPost(u,cod){
   }
   throw aviso('Não achei esse vídeo nas postagens recentes de @'+u+'. Confira o @ de quem postou.');
 }
-function estuda(b){
-  const l=linkDe(b.link); if(!l)throw aviso('Cole o link de um vídeo do Instagram.');
+function estuda(b){ // b.video: arquivo enviado pela equipe em base64, para o que o Instagram não libera. Não fica guardado.
+  const l=linkDe(b.link), v=b.video?String(b.video):''; if(b.link&&!l||!l&&!v)throw aviso('Cole o link de um vídeo do Instagram ou envie o vídeo.');
   if(!P.getProperty('GEMINI'))throw aviso('A IA que assiste aos vídeos ainda não foi ligada.');
-  const id='i_'+l.i, ids=le('estudos')||[]; if(!ids.includes(id)&&ids.length>=30)throw aviso('O limite é de 30 estudos. Apague um para fazer outro.');
-  const u=l.u||arroba(b.perfil); if(!u)throw aviso('Escreva também o @ de quem postou.');
-  const p=achaPost(u,l.i), link=p.permalink, leg=limpa(p.caption||'').slice(0,1500); if(p.media_type!=='VIDEO')throw aviso('Esse link é de foto ou carrossel. O estudo funciona com vídeo.');
-  if(!p.media_url)throw aviso('O Instagram não liberou este vídeo (costuma ser música protegida).');
-  const v=UrlFetchApp.fetch(p.media_url).getContent(); if(v.length>MAX)throw aviso('Vídeo grande demais para a IA.');
-  let c; try{c=leIA(chamaIA(pedeIA(emLinha(v),ESTUDO+deQuem(u)+(leg?'\nLegenda: '+leg:''),FORMA_E)),FORMA_E,450,u)}catch(e){console.warn(e.message);throw aviso('A IA não conseguiu assistir a este vídeo. Tente de novo em alguns minutos.')}
+  const u=(l&&l.u)||arroba(b.perfil); if(!u)throw aviso('Escreva também o @ de quem postou.');
+  if(v&&(!TIPOS[b.tipo]||!/^[A-Za-z0-9+/]+=*$/.test(v.slice(0,1000))))throw aviso('Esse arquivo não é um vídeo que a IA lê. Use MP4, MOV ou WEBM.');
+  if(v.length>MAX*4/3+4)throw aviso(GRANDE);
+  const id=l?'i_'+l.i:'v_'+Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,v.length+v.slice(-1e5))).slice(0,12);
+  const ids=le('estudos')||[]; if(!ids.includes(id)&&ids.length>=30)throw aviso('O limite é de 30 estudos. Apague um para fazer outro.');
+  let midia, leg='', link=l?'https://www.instagram.com/reel/'+l.i+'/':'';
+  if(v)midia={inlineData:{mimeType:TIPOS[b.tipo],data:v}};
+  else{
+    const p=achaPost(u,l.i); link=p.permalink; leg=limpa(p.caption||'').slice(0,1500); if(p.media_type!=='VIDEO')throw aviso('Esse link é de foto ou carrossel. O estudo funciona com vídeo.');
+    if(!p.media_url)throw aviso('O Instagram não liberou este vídeo (costuma ser música protegida). Envie o arquivo ou uma gravação da tela.');
+    const a=UrlFetchApp.fetch(p.media_url).getContent(); if(a.length>MAX)throw aviso(GRANDE); midia=emLinha(a);
+  }
+  let c; try{c=leIA(chamaIA(pedeIA(midia,ESTUDO+deQuem(u)+(leg?'\nLegenda: '+leg:''),FORMA_E)),FORMA_E,450,u)}catch(e){console.warn(e.message);throw aviso('A IA não conseguiu assistir a este vídeo. Tente de novo em alguns minutos.')}
   guarda('e_'+id,{id,link,u,em:HOJE(),...c}); guarda('estudos',[id].concat(ids.filter(x=>x!==id))); return id;
 }
 function assiste(tops,u){ // um por vez: vídeo grande em paralelo estoura a memória
@@ -106,7 +114,7 @@ function doPost(e){
   if(!P.getProperty('SENHA')||h(b.senha||'')!==h(P.getProperty('SENHA'))){c.put('erros',String(erros+1),600);return saida({erro:'Senha errada.'})}
   const trava=LockService.getScriptLock(); if(!trava.tryLock(20000))return saida({erro:'Já tem uma análise rodando. Tente de novo em um minuto.'});
   try{
-    if(b.link){const estudo=estuda(b);return saida({...tudo(),estudo})}
+    if(b.link||b.video){const estudo=estuda(b);return saida({...tudo(),estudo})}
     if(b.apagar){const e=le('estudos')||[], id=String(b.apagar);if(e.includes(id)){guarda('estudos',e.filter(x=>x!==id));apagaL('e_'+id)}return saida(tudo())}
     const lista=le('lista')||[], u=arroba(b.tirar||b.perfil); if(!u)return saida({erro:'Escreva o @ do Instagram, por exemplo @domingosneto.'});
     if(b.tirar){guarda('lista',lista.filter(l=>l[0]!==u));apagaL('p_'+u);return saida(tudo())}
