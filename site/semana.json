@@ -1,194 +1,27 @@
 {
  "em": "2026-12-23",
- "refs": [
-  {
-   "id": "_B7VSjHErgg",
-   "t": "Erundina faz último discurso na tribuna da Câmara e anuncia retorno à Alesp - 09/12/26",
-   "v": 10000,
-   "tema": "explica",
-   "data": "2026-12-09",
-   "quem": "Câmara dos Deputados",
-   "cargo": "canal oficial, DF",
-   "normal": 1750,
-   "li": "Uma dúvida por vídeo, sem papel na mão."
-  },
-  {
-   "id": "cK6h6Xjpk84",
-   "t": "Que orgulho de você, bichinha",
-   "v": 114000,
-   "tema": "familia",
-   "data": "2026-12-18",
-   "quem": "João Campos",
-   "cargo": "PSB, PE",
-   "normal": 28000,
-   "li": "Mostre quem está perto dele, com uma história só."
-  },
-  {
-   "id": "RP4K3WZWbDE",
-   "t": "As big techs precisam dar explicações, e o Congresso precisa fazer a sua parte",
-   "v": 23000,
-   "tema": "explica",
-   "data": "2026-11-06",
-   "quem": "Tabata Amaral",
-   "cargo": "deputada federal, PSB, SP",
-   "normal": 6200,
-   "li": "Uma dúvida por vídeo, sem papel na mão."
-  },
-  {
-   "id": "lWhMmk8OwdI",
-   "t": "A mensagem de NATAL de Kim Kataguiri",
-   "v": 158000,
-   "tema": "familia",
-   "data": "2026-12-20",
-   "quem": "Kim Kataguiri",
-   "cargo": "deputado federal, SP",
-   "normal": 57000,
-   "li": "Mostre quem está perto dele, com uma história só."
-  },
-  {
-   "id": "dPom7mu26YE",
-   "t": "Hugo Motta faz resumo das aprovações em sua presidência - 16/12/26",
-   "v": 4000,
-   "tema": "explica",
-   "data": "2026-12-16",
-   "quem": "Câmara dos Deputados",
-   "cargo": "canal oficial, DF",
-   "normal": 1750,
-   "li": "Uma dúvida por vídeo, sem papel na mão."
-  },
-  {
-   "id": "fbhnPcgeMzU",
-   "t": "A menor do Brasil!",
-   "v": 46000,
-   "tema": "terra",
-   "data": "2026-11-27",
-   "quem": "André Fernandes",
-   "cargo": "deputado federal, CE",
-   "normal": 28000,
-   "li": "Orgulho do lugar, em frase curta e imagem bonita."
-  },
-  {
-   "id": "lnzvB9LNSic",
-   "t": "Nunca imaginei assistir esse cara kkkkk",
-   "v": 78000,
-   "tema": "humor",
-   "data": "2026-12-03",
-   "quem": "Kim Kataguiri",
-   "cargo": "deputado federal, SP",
-   "normal": 57000,
-   "li": "Rir de si mesmo aproxima. Nunca rir do morador."
-  },
-  {
-   "id": "R8d6dm_dKto",
-   "t": "Não sabe?",
-   "v": 7600,
-   "tema": "explica",
-   "data": "2026-12-21",
-   "quem": "Tabata Amaral",
-   "cargo": "deputada federal, PSB, SP",
-   "normal": 6200,
-   "li": "Uma dúvida por vídeo, sem papel na mão."
-  }
- ],
  "temas": [
-  {
-   "id": "explica",
-   "nome": "Explicar simples",
-   "li": "Uma dúvida por vídeo, sem papel na mão.",
-   "n": 4,
-   "x": 2.9976958525345623
-  },
   {
    "id": "familia",
    "nome": "Família e fé",
    "li": "Mostre quem está perto dele, com uma história só.",
-   "n": 2,
-   "x": 3.4216791979949877
-  },
-  {
-   "id": "terra",
-   "nome": "Orgulho da terra",
-   "li": "Orgulho do lugar, em frase curta e imagem bonita.",
-   "n": 1,
-   "x": 1.6428571428571428
+   "n": 3,
+   "x": 3.3301989301237045
   },
   {
    "id": "humor",
    "nome": "Humor leve",
    "li": "Rir de si mesmo aproxima. Nunca rir do morador.",
    "n": 1,
-   "x": 1.368421052631579
+   "x": 5.243141943196872
+  },
+  {
+   "id": "terra",
+   "nome": "Orgulho da terra",
+   "li": "Orgulho do lugar, em frase curta e imagem bonita.",
+   "n": 2,
+   "x": 3.644196660412551
   }
  ],
- "posts": [],
- "canais": 12,
- "total": 12,
- "parados": {
-  "DepDomingosNeto": "2026-05-10",
-  "gabrielbiologia": "2026-10-21",
-  "tancredodossantos1384": "2026-07-20",
-  "Rick.Azzevedo": "2026-10-16"
- },
- "perfis": [
-  [
-   "DepDomingosNeto",
-   "Domingos Neto",
-   "deputado federal, PSD, CE"
-  ],
-  [
-   "gabrielbiologia",
-   "Gabriel Biologia",
-   "vereador de Fortaleza, CE"
-  ],
-  [
-   "celiostudart3467",
-   "Célio Studart",
-   "deputado federal, CE"
-  ],
-  [
-   "tancredodossantos1384",
-   "Tancredo dos Santos",
-   "vereador de Caucaia, CE"
-  ],
-  [
-   "andrefernandesoficial",
-   "André Fernandes",
-   "deputado federal, CE"
-  ],
-  [
-   "joaocampos",
-   "João Campos",
-   "PSB, PE"
-  ],
-  [
-   "tabataamaralsp",
-   "Tabata Amaral",
-   "deputada federal, PSB, SP"
-  ],
-  [
-   "Rick.Azzevedo",
-   "Rick Azevedo",
-   "vereador do Rio de Janeiro, RJ"
-  ],
-  [
-   "lucaspavanato",
-   "Lucas Pavanato",
-   "vereador de São Paulo, SP"
-  ],
-  [
-   "NikolasFerreiraO",
-   "Nikolas Ferreira",
-   "deputado federal, MG"
-  ],
-  [
-   "kimkataguiri",
-   "Kim Kataguiri",
-   "deputado federal, SP"
-  ],
-  [
-   "camaradosdeputadosoficial",
-   "Câmara dos Deputados",
-   "canal oficial, DF"
-  ]
- ]
+ "posts": []
 }

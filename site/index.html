@@ -85,8 +85,11 @@ nav a:hover,nav button:hover{text-decoration:underline;text-underline-offset:5px
 .pf{columns:3;column-gap:40px;padding:0;list-style:none;margin:20px 0 26px}
 .pf li{break-inside:avoid;padding:5px 0;display:flex;gap:12px;align-items:baseline}
 .pf a{margin-right:auto}.pf small{font-size:14px;color:var(--t2)}
-.esc{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin:26px 0 30px}.esc label{font-weight:500}
-.esc select{display:block;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--t2);padding:11px 12px;margin-top:4px;max-width:100%}.esc a{padding:12px 0}
+.esc:not([hidden]){display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin:26px 0 30px}.esc label{font-weight:500}
+.esc select{display:block;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--t2);padding:11px 12px;margin-top:4px;max-width:100%}.esc button{padding:12px 0;text-decoration:underline;color:var(--t2)}
+.fm{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:12px;align-items:end;margin-top:26px}.fm label{font-weight:500;font-size:16px}
+.fm input{display:block;width:100%;font:inherit;font-weight:400;color:var(--tx);background:var(--bg);border:1px solid var(--t2);padding:11px 12px;margin-top:4px}
+.fm .bt{margin:0;padding:13px 20px}.fm .bt:disabled{opacity:.55;cursor:wait}#am,#em{margin-top:12px;min-height:1.6em}
 .rel{padding:28px 0;display:grid;grid-template-columns:1fr 1.5fr;gap:14px 56px}
 .rel h4{font-size:20px;font-weight:600;line-height:1.3;margin-bottom:8px}.rel dt{font-weight:600;margin-top:12px}.rel dt:first-child{margin-top:0}.rel dd{margin:0}.rel p{color:var(--t2)}
 .rel .id{background:var(--am);color:var(--ink);padding:14px 18px;margin-top:16px}
@@ -121,7 +124,7 @@ footer a{color:#fff}
  .prox{grid-template-columns:96px 1fr}
  .g{gap:4px}.g button b{font-size:12px;padding:3px 5px}.g div{padding:3px 6px;font-size:14px}
  .det{position:static}.det h3{font-size:26px}
- .rf li{grid-template-columns:1fr;gap:6px;padding:18px 0}.tm,.rel{grid-template-columns:minmax(0,1fr)}.pf{columns:1}
+ .rf li{grid-template-columns:1fr;gap:6px;padding:18px 0}.tm,.rel,.fm{grid-template-columns:minmax(0,1fr)}.pf{columns:1}
  .lgs,.ft{grid-template-columns:1fr}.lgs div{padding:32px}
  .co{grid-template-columns:repeat(2,1fr)}.co button{height:130px}
  .ic{grid-template-columns:repeat(3,minmax(0,1fr))}.mes button{padding:10px 12px}
@@ -149,15 +152,17 @@ footer a{color:#fff}
  <h2>O que está rendendo entre parlamentares</h2>
  <p class="ld">A barra mostra quantas vezes o vídeo passou do normal daquele perfil. Assim dá para comparar um vereador do interior com um deputado famoso.</p>
  <div id="ig" hidden><h3 class="sb2">O que bombou no Instagram</h3><p class="ld" id="igd"></p>
- <div class="esc"><label>Perfil <select id="igs"></select></label><a href="https://github.com/kaykeeditor/igor-martins/actions/workflows/sexta.yml" target="_blank" rel="noopener">Analisar outro perfil</a></div>
+ <form class="fm" id="fa"><label>Analisar perfil do Instagram<input name="perfil" required placeholder="@domingosneto" autocapitalize="none" spellcheck="false"></label><label>Cargo, se for novo<input name="cargo" placeholder="vereadora, CE" maxlength="60"></label><label>Senha da equipe<input name="senha" type="password" required autocomplete="current-password"></label><button class="bt c">Analisar</button></form><p id="am" role="status"></p>
+ <div class="esc"><label>Ver relatório de <select id="igs"></select></label><button id="tirar" type="button">Tirar da lista</button></div>
  <div id="igr" aria-live="polite"></div>
+ <h3 class="sb2">Estudar um link</h3><p class="ld">Cole o link de um vídeo. A análise mostra o que é feito, o que é dito e como adaptar para o Igor.</p>
+ <form class="fm" id="fe"><label>Link do vídeo no Instagram<input name="link" type="url" required placeholder="https://www.instagram.com/reel/"></label><label>@ de quem postou<input name="perfil" required placeholder="@domingosneto" autocapitalize="none" spellcheck="false"></label><label>Senha da equipe<input name="senha" type="password" required autocomplete="current-password"></label><button class="bt c">Estudar</button></form><p id="em" role="status"></p>
+ <div class="esc" id="ee" hidden><label>Ver estudo de <select id="es"></select></label><button id="apaga" type="button">Apagar estudo</button></div>
+ <div id="er" aria-live="polite"></div>
  <h3 class="sb2">Quem mais cresceu</h3><ol class="cr" id="igc"></ol></div>
- <div id="auto" hidden><h3 class="sb2">Nesta semana, no YouTube</h3><p class="ld" id="autod"></p><ol class="rf" id="ra"></ol>
- <h3 class="sb2">Temas que mais renderam</h3><ul class="tm" id="tm"></ul></div>
+ <div id="auto" hidden><h3 class="sb2">Temas que mais renderam</h3><ul class="tm" id="tm"></ul></div>
  <h3 class="sb2">Destaques do Instagram em dezembro</h3><ol class="rf" id="rf"></ol>
- <div id="mon" hidden><h3 class="sb2">Perfis monitorados</h3><p class="ld">Toda sexta-feira o robô varre estes canais do YouTube.</p><ul class="pf" id="pf"></ul>
-</div>
- <p class="nt">Os números do YouTube são lidos pelo robô, e o normal é a mediana dos até 48 vídeos curtos mais recentes do canal. Os do Instagram foram lidos em 23/12/2026. Neles, o normal é a mediana dos 15 a 18 vídeos que aparecem primeiro no perfil. O tema de cada vídeo vem do título ou da legenda. Perfis escolhidos por alcance e por semelhança, de partidos variados: a lista mostra números, não apoio político. No primeiro semestre, 16 dos 100 políticos mais influentes do Instagram eram vereadores, segundo o <a href="https://static.poder360.com.br/uploads/2026/07/zeeng-politicos-mais-influentes-2026.pdf" rel="noopener" target="_blank">estudo da Zeeng</a>.</p>
+ <p class="nt">Nos relatórios, o normal é a mediana dos até 40 posts mais recentes do perfil. Os destaques de dezembro foram lidos em 23/12/2026, e neles o normal é a mediana dos 15 a 18 vídeos que aparecem primeiro no perfil. O tema de cada post vem da legenda. Perfis escolhidos por alcance e por semelhança, de partidos variados: a lista mostra números, não apoio político. No primeiro semestre, 16 dos 100 políticos mais influentes do Instagram eram vereadores, segundo o <a href="https://static.poder360.com.br/uploads/2026/07/zeeng-politicos-mais-influentes-2026.pdf" rel="noopener" target="_blank">estudo da Zeeng</a>.</p>
 </div></section>
 
 <section id="marca"><div class="w">
@@ -196,33 +201,42 @@ function grade(){
   g.append(c)}
 }
 function detalhe(){const p=sel,r=REFS.find(q=>q.id===p.r);
- $('det').innerHTML=`<p class="dt">${longa(p.d)}</p><h3>${p.t}</h3><p>${p.f}</p><blockquote>${p.g}</blockquote><button class="cp">Copiar a frase</button><h4>Como gravar</h4><p>${p.c}</p><h4>Referência</h4><p>${p.ref?`<a href="https://www.youtube.com/shorts/${cod(p.ref.id)}" target="_blank" rel="noopener">${es(p.ref.quem)}: ${es(p.ref.t)}</a>. ${p.ref.li}`:r?`<a href="https://www.instagram.com/reel/${r.u}/" target="_blank" rel="noopener">${r.quem}: ${r.o}</a>. ${r.li}`:!p.trend?'Data do calendário da cidade.':`<a href="${TREND.u}" target="_blank" rel="noopener">${TREND.quem}: ${p.trend}</a>`}</p>${p.n?`<p class="av">${p.n}</p>`:''}${p.robo?'<p class="av">Sugestão feita pelo robô. Leia antes de gravar.</p>':''}`;
+ $('det').innerHTML=`<p class="dt">${longa(p.d)}</p><h3>${p.t}</h3><p>${p.f}</p><blockquote>${p.g}</blockquote><button class="cp">Copiar a frase</button><h4>Como gravar</h4><p>${p.c}</p><h4>Referência</h4><p>${p.ref?`<a href="${es(p.ref.link)}" target="_blank" rel="noopener">${es(p.ref.quem)}: ${es(p.ref.t)}</a>. ${p.ref.li}`:r?`<a href="https://www.instagram.com/reel/${r.u}/" target="_blank" rel="noopener">${r.quem}: ${r.o}</a>. ${r.li}`:!p.trend?'Data do calendário da cidade.':`<a href="${TREND.u}" target="_blank" rel="noopener">${TREND.quem}: ${p.trend}</a>`}</p>${p.n?`<p class="av">${p.n}</p>`:''}${p.robo?'<p class="av">Sugestão feita pelo robô. Leia antes de gravar.</p>':''}`;
  $('det').querySelector('.cp').onclick=()=>copia(p.g,'Frase copiada');
 }
 function tudo(){grade();detalhe()} abre();
 const barras=(id,l,url,qt)=>{const R=[...l].sort((a,b)=>vz(b)-vz(a)), mx=vz(R[0]);$(id).replaceChildren(...R.map(r=>el(`<li class="${r.eu?'eu':''}"><div class="q"><b>${es(r.quem)}</b><span>${es(r.cargo)}</span></div><div class="m"><a href="${url(r)}" target="_blank" rel="noopener">${es(r.o||r.t)}</a><div class="bar" style="width:${vz(r)/mx*100}%"></div><small><b>${x1(vz(r))} vezes o normal</b>, ${qt(r.v)} de visualizações, ${es(r.data)}</small></div><p class="li">${es(r.li)}</p></li>`)))};
 barras('rf',REFS,r=>`https://www.instagram.com/reel/${r.u}/`,vis);
 const nu=v=>v>=1e6?x1(v/1e6)+' mi':v>=1e4?Math.round(v/1e3)+' mil':v.toLocaleString('pt-BR');
-fetch('https://kaykeeditor.github.io/igor-martins/instagram.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(s=>{if(!s?.perfis.length)return;$('ig').hidden=false;
- $('igd').textContent=`Leitura de ${longa(s.em)}. Para cada perfil, os posts que mais passaram do normal dele e como foram feitos.`;
+const RADAR='https://script.google.com/macros/s/AKfycbwwWSgKdut80dO66rZUQbwtl7Y0inmCh-CERnyLiw9SFauVP1SxIidrgBg7yOSdjPlT9w/exec'; // endereço do serviço no Google Apps Script
+const radar=s=>{const tem=s.perfis.length>0;$('ig').hidden=false;document.querySelector('.esc').hidden=!tem;$('igr').hidden=!tem;
+ $('igd').textContent=(tem?`Última leitura em ${longa(s.em)}. `:'')+`Para cada perfil, os posts que mais passaram do normal dele e como foram feitos.`;
  $('igs').replaceChildren(...s.perfis.map(p=>new Option(p.nome||'@'+p.u,p.u)));
  const lin=(t,v)=>v?`<dt>${t}</dt><dd>${v}</dd>`:'';
  const ver=()=>{const p=s.perfis.find(q=>q.u===$('igs').value);
   $('igr').innerHTML=`<p>${es(p.cargo||'')}${p.seguidores?`${p.cargo?', ':''}${nu(p.seguidores)} seguidores`:''}. ${p.erro?es(p.erro):`${p.lidos} posts lidos.`}</p>`+(p.top.length?p.top.map(x=>{const c=x.como;return `<article class="rel"><div><h4><a href="${es(x.link)}" target="_blank" rel="noopener">${es(x.frase)}</a></h4><p><b>${x1(x.x)} vezes o normal</b><br>${nu(x.v)} ${x.medida}${x.medida==='visualizações'&&x.curtidas!=null?`<br>${nu(x.curtidas)} curtidas, ${nu(x.comentarios||0)} comentários`:''}<br>${x.formato}, ${x.dia}, ${dm(x.data)}, às ${x.hora}h<br>Legenda com ${x.palavras} palavras e ${x.hashtags} hashtags</p></div><div>${c&&!c.falta?`<dl>${lin('Primeira frase',es(c.primeira_frase))}${lin('Cenas',c.cenas.map(es).join('<br>'))}${lin('Texto na tela',es(c.texto_na_tela))}${lin('Som',es(c.som))}${lin('Ritmo e duração',es(c.ritmo+' '+c.duracao))}${lin('Por que funcionou',es(c.por_que_funcionou))}</dl><p class="id"><b>Ideia para o Igor:</b> ${es(c.ideia)}</p><p>Análise feita por IA. Assista ao vídeo antes de adaptar.</p>`:`<p>${c?es(c.falta):'Foto ou carrossel: abra o post para ver as telas.'}</p>${x.li?`<p class="id"><b>O que aproveitar:</b> ${es(x.li)}</p>`:''}`}</div></article>`}).join(''):p.erro?'':'<p>Nenhum post passou muito do normal neste período.</p>')};
- $('igs').onchange=ver;ver();
+ $('igs').onchange=ver;if(!tem)return;if(s.abrir)$('igs').value=s.abrir;ver();
  const cr=s.perfis.filter(p=>p.cresceu).sort((a,b)=>b.cresceu.p-a.cresceu.p);
  $('igc').replaceChildren(...(cr.length?cr.map(p=>el(`<li><b>${es(p.nome)}</b><span>${p.cresceu.n<0?'':'+'}${p.cresceu.n.toLocaleString('pt-BR')} em ${p.cresceu.dias} dias (${p.cresceu.p.toLocaleString('pt-BR',{maximumFractionDigits:2})}%)</span></li>`)):[el('<li><span>A comparação aparece a partir da segunda semana.</span></li>')]));
-}).catch(()=>{});
+};
+const estudos=s=>{const l=s.estudos||[],lin=(t,v)=>v&&v.length?`<dt>${t}</dt><dd>${[].concat(v).map(es).join('<br>')}</dd>`:'';$('ee').hidden=!l.length;
+ $('es').replaceChildren(...l.map(e=>new Option(e.titulo||e.link,e.id)));if(s.estudo)$('es').value=s.estudo;
+ const ver=()=>{const e=l.find(q=>q.id===$('es').value);$('er').innerHTML=e?`<article class="rel"><div><h4><a href="${es(e.link)}" target="_blank" rel="noopener">${es(e.titulo||e.link)}</a></h4><p>${e.u?'@'+es(e.u)+'<br>':''}Estudado em ${dm(e.em)}</p><dl>${lin('O que é feito',e.o_que_mostra)}${lin('O que é dito',e.o_que_diz)}${lin('Primeira frase',e.primeira_frase)}${lin('Cenas',e.cenas)}${lin('Texto na tela',e.texto_na_tela)}${lin('Som',e.som)}${lin('Ritmo',e.ritmo)}${lin('Por que funciona',e.por_que_funcionou)}</dl></div><div><h4>Adaptado para o Igor</h4><dl>${lin('Ideia',e.igor_ideia)}${lin('Como abrir',e.igor_abertura)}${lin('Fala',e.igor_fala)}${lin('Cenas para gravar',e.igor_cenas)}${lin('Legenda',e.igor_legenda)}${lin('Conferir antes',e.igor_cuidado)}</dl><p>Análise feita por IA. Assista ao vídeo e confirme os fatos antes de gravar.</p></div></article>`:''};$('es').onchange=ver;ver()};
+if(RADAR)fetch(RADAR).then(r=>r.json()).then(s=>{radar(s);estudos(s)}).catch(()=>{});
+const pede=async(b,ok,f=$('fa'),m=$('am'))=>{const t=f.querySelector('button');t.disabled=true;m.textContent=b.tirar||b.apagar?'Apagando.':'Assistindo e analisando. Pode levar até dois minutos.';
+ try{const j=await(await fetch(RADAR,{method:'POST',body:JSON.stringify(b)})).json();if(j.erro)m.textContent=j.erro;else{if(f===$('fe'))estudos(j);else radar(j);m.textContent=ok;for(const c of f.elements)if(c.name&&c.name!=='senha')c.value=''}}
+ catch{m.textContent='Não deu para falar com o serviço. Tente de novo.'}t.disabled=false};
+$('fa').onsubmit=e=>{e.preventDefault();pede(Object.fromEntries(new FormData(e.target)),'Relatório pronto, logo abaixo. O perfil entrou na varredura de sexta.')};
+$('fe').onsubmit=e=>{e.preventDefault();pede(Object.fromEntries(new FormData(e.target)),'Estudo pronto, logo abaixo.',$('fe'),$('em'))};
+$('fa').senha.oninput=e=>$('fe').senha.value=e.target.value;$('fe').senha.oninput=e=>$('fa').senha.value=e.target.value;
+$('apaga').onclick=()=>{const f=$('fe'),n=$('es').selectedOptions[0];if(!f.senha.value){$('em').textContent='Para apagar, escreva antes a senha da equipe.';f.senha.focus();return}if(confirm(`Apagar o estudo "${n.text}"?`))pede({apagar:n.value,senha:f.senha.value},'Estudo apagado.',f,$('em'))};
+$('tirar').onclick=()=>{const f=$('fa').senha,n=$('igs').selectedOptions[0];if(!f.value){$('am').textContent='Para tirar um perfil, escreva antes a senha da equipe.';f.focus();return}if(confirm(`Tirar ${n.text} da lista?`))pede({tirar:n.value,senha:f.value},`${n.text} saiu da lista.`)};
 const dm=d=>d.slice(8)+'/'+d.slice(5,7);
-fetch('https://kaykeeditor.github.io/igor-martins/semana.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(s=>{if(!s)return;perfis(s.perfis,s.parados);
+fetch('https://kaykeeditor.github.io/igor-martins/semana.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(s=>{if(!s)return;
  const ja=new Set(POSTS.map(p=>p.d));P=[...POSTS,...s.posts.filter(p=>!ja.has(p.d))].sort((a,b)=>a.d<b.d?-1:1);abre();
- $('at').textContent=`Atualizado sozinho em ${dm(s.em)}/${s.em.slice(0,4)}.`;if(!s.refs.length)return;$('auto').hidden=false;
- const velho=(D(hoje)-D(s.em))/864e5>8;
- $('autod').textContent=`Varredura de ${longa(s.em)}: ${s.canais} de ${s.total} canais lidos. `+(velho?'Atenção: a varredura desta semana ainda não aconteceu.':'A próxima é na sexta-feira.');
- barras('ra',s.refs.map(r=>({...r,data:dm(r.data)})),r=>'https://www.youtube.com/shorts/'+cod(r.id),v=>v<1e3?v:vis(Math.round(v/100)/10));
+ $('at').textContent=`Atualizado sozinho em ${dm(s.em)}/${s.em.slice(0,4)}.`;if(!s.temas.length)return;$('auto').hidden=false;
  $('tm').replaceChildren(...s.temas.map(t=>el(`<li><b>${t.nome}</b>: ${x1(t.x)} vezes o normal<br><span>${t.li}</span></li>`)));
 }).catch(()=>{});
-function perfis(l,parados){$('mon').hidden=false;$('pf').replaceChildren(...l.map(([h,q,c])=>el(`<li><a href="https://www.youtube.com/@${cod(h)}" target="_blank" rel="noopener">${es(q)}</a><small>${parados[h]?`parado desde ${dm(parados[h])}`:es(c)}</small></li>`)))}
 const bt=()=>{const c=document.documentElement.dataset.tema==='escuro'?'claro':'escuro';$('tema').innerHTML='<span>Modo </span>'+c;$('tema').ariaLabel='Mudar para o modo '+c};bt();
 $('tema').onclick=()=>{const t=document.documentElement.dataset.tema==='escuro'?'claro':'escuro';document.documentElement.dataset.tema=t;try{localStorage.tema=t}catch{}bt()};
 const fmt=(p,a)=>['png','pdf','svg'].map(f=>`<a href="marca/${p}/${f}/${a}.${f}" download aria-label="Baixar ${a} em ${f.toUpperCase()}">${f.toUpperCase()}</a>`).join('');

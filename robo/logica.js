@@ -45,27 +45,13 @@ export const DATAS = [
 const dia = (d,n)=>{const x=new Date(d+'T12:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
 export const mediana = a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 
-export function leCanal(html){
- const re=/"shorts-shelf-item-([\w-]{11})","accessibilityText":("(?:[^"\\]|\\.)*")/g, o=[]; let m;
- while(m=re.exec(html)){
-  const v=JSON.parse(m[2]).match(/^([\s\S]*), ([\d.,]+)(?:\s(mil|mi|bi))?(?:\sde)?\svisualiza/);
-  if(v)o.push({id:m[1],t:v[1].trim(),v:Math.round(parseFloat(v[2].replace(/\./g,'').replace(',','.'))*({mil:1e3,mi:1e6,bi:1e9}[v[3]]||1))});
- }
- return o;
-}
 export const tema = t=>FORA.test(t)?null:TEMAS.find(x=>x.re.test(x.id==='humor'?t:limpa(t)))?.id||null;
 export const limpa = t=>{let s=t.replace(/#[\p{L}\d_]+/gu,'').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u200d\ufe0f\u20e3￼]/gu,'').replace(/\s+/g,' ').trim();
  if(s===s.toUpperCase())s=s.charAt(0)+s.slice(1).toLowerCase(); return s.length>90?s.slice(0,88).replace(/\s\S*$/,'')+'…':s};
 
-// Candidatos do canal: acima do normal dele e em um tema que serve para o Igor.
-export function candidatos(videos){
- if(videos.length<8)return {normal:0,lista:[]};
- const normal=mediana(videos.map(x=>x.v));
- return {normal,lista:videos.map(x=>({...x,tema:tema(x.t)})).filter(x=>x.tema&&x.v>normal*1.2&&limpa(x.t).length>7).sort((a,b)=>b.v-a.v)};
-}
-
-export function monta(canais, manuais, antes, hoje, perfis){
- const refs=perfis.flatMap(([h,quem,cargo])=>(canais[h]?.achados||[]).slice(0,2).map(a=>({...a,t:limpa(a.t),quem,cargo,normal:canais[h].normal,li:TEMAS.find(x=>x.id===a.tema).li}))).sort((a,b)=>b.v/b.normal-a.v/a.normal).slice(0,12);
+// Destaques do Instagram que têm tema para o Igor viram referência e puxam as próximas sugestões do calendário.
+export function monta(perfis, manuais, antes, hoje){
+ const refs=perfis.filter(p=>p.u!=='igormartinsqxb').flatMap(p=>(p.top||[]).filter(x=>x.tema).map(x=>({link:x.link,t:x.frase,v:x.v,normal:x.normal,tema:x.tema,quem:p.nome,li:TEMAS.find(y=>y.id===x.tema).li}))).sort((a,b)=>b.v/b.normal-a.v/a.normal);
  const temas=TEMAS.map(x=>{const r=refs.filter(y=>y.tema===x.id);return {id:x.id,nome:x.nome,li:x.li,n:r.length,x:r.length?mediana(r.map(y=>y.v/y.normal)):0}}).filter(x=>x.n).sort((a,b)=>b.x*Math.sqrt(b.n)-a.x*Math.sqrt(a.n));
  const posts=[...antes], ocup=()=>[...manuais,...posts.map(p=>p.d)];
  const seg=dia(hoje,(8-new Date(hoje+'T12:00Z').getUTCDay())%7||7); // próxima segunda
@@ -78,9 +64,8 @@ export function monta(canais, manuais, antes, hoje, perfis){
    const uso=t=>posts.findLast(p=>p.t===t)?.d||'', rec=posts.filter(p=>p.tema&&p.d>=dia(d,-10)).map(p=>p.tema);
    const id=ordem.find(x=>!rec.includes(x))||ordem[0];
    const i=[...TEMAS.find(x=>x.id===id).ideias].sort((a,b)=>uso(a.t)<uso(b.t)?-1:uso(a.t)>uso(b.t)?1:0)[0], r=refs.find(x=>x.tema===id);
-   posts.push({...i,d,tema:id,robo:1,...(r&&{ref:{id:r.id,quem:r.quem,t:r.t,li:r.li}})});
+   posts.push({...i,d,tema:id,robo:1,...(r&&{ref:{link:r.link,quem:r.quem,t:r.t,li:r.li}})});
   }
  }
- return {em:hoje,refs,temas,posts:posts.sort((a,b)=>a.d<b.d?-1:1).filter(p=>p.d>=dia(hoje,-400)),canais:perfis.filter(([h])=>canais[h]?.ok).length,total:perfis.length,
-  parados:Object.fromEntries(perfis.filter(([h])=>canais[h]?.ultimo<dia(hoje,-60)).map(([h])=>[h,canais[h].ultimo]))};
+ return {em:hoje,temas,posts:posts.sort((a,b)=>a.d<b.d?-1:1).filter(p=>p.d>=dia(hoje,-400))};
 }

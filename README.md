@@ -1,6 +1,6 @@
 # Igor Martins: calendário, referências e marca
-O site fica em `site/`. Toda sexta-feira o robô lê os canais do YouTube e atualiza `site/semana.json` sozinho.
+O site fica em `site/`. Toda sexta-feira o Radar lê o Instagram e, em seguida, o robô usa esses relatórios para alongar o calendário em `site/semana.json`.
 
-- **Mudar quem é monitorado:** edite `robo/perfis.json`. Cada linha tem o @ do canal, o nome e o cargo.
-- **Analisar um perfil do Instagram:** aba Actions, "Varredura de sexta", "Run workflow", escreva o @. Ele entra na lista de `robo/instagram.json`.
+- **Mudar quem é monitorado:** no próprio site, em Referências, com a senha da equipe.
+- **Instagram e estudo de links:** feitos pelo serviço Radar Parlamentar, um Google Apps Script preso à planilha dos dados. Código em `robo/radar.gs` e permissões em `robo/appsscript.json`. Para atualizar, rode `node robo/radar-monta.mjs`, cole o resultado em `Código.gs` e publique uma nova versão da implantação existente. As chaves ficam só nas propriedades do script.
 - **Varrer agora:** aba Actions, "Varredura de sexta", "Run workflow".
