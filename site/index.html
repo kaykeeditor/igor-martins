@@ -88,9 +88,10 @@ nav a:hover,nav button:hover{text-decoration:underline;text-underline-offset:5px
 .esc:not([hidden]){display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin:26px 0 30px}.esc label{font-weight:500}
 .esc select{display:block;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--t2);padding:11px 12px;margin-top:4px;max-width:100%}.esc button{padding:12px 0;text-decoration:underline;color:var(--t2)}
 .fm{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:12px;align-items:end;margin-top:26px}.fm label{font-weight:500;font-size:16px}
-.fm input{display:block;width:100%;font:inherit;font-weight:400;color:var(--tx);background:var(--bg);border:1px solid var(--t2);padding:11px 12px;margin-top:4px}
+#fc{grid-template-columns:minmax(0,1fr);margin-top:14px}.g .vazio{padding:6px 9px;color:var(--t2);display:block}.g .vazio:hover,.g .vazio[aria-pressed=true]{background:var(--am);color:var(--ink)}.det .ed{text-decoration:underline;margin:18px 24px 0 0;padding:8px 0}
+.fm input,.fm select,.fm textarea{display:block;width:100%;font:inherit;font-weight:400;color:var(--tx);background:var(--bg);border:1px solid var(--t2);padding:11px 12px;margin-top:4px}
 @media(min-width:861px){#fe{grid-template-columns:1fr 1fr}#fe .bt{justify-self:start}}
-.fm .bt{margin:0;padding:13px 20px}.fm .bt:disabled{opacity:.55;cursor:wait}#am,#em{margin-top:12px;min-height:1.6em}
+.fm .bt{margin:0;padding:13px 20px}.fm .bt:disabled{opacity:.55;cursor:wait}#am,#em,#cm{margin-top:12px;min-height:1.6em}
 .rel{padding:28px 0;display:grid;grid-template-columns:1fr 1.5fr;gap:14px 56px}
 .rel h4{font-size:20px;font-weight:600;line-height:1.3;margin-bottom:8px}.rel dt{font-weight:600;margin-top:12px}.rel dt:first-child{margin-top:0}.rel dd{margin:0}.rel p{color:var(--t2)}
 .rel .id{background:var(--am);color:var(--ink);padding:14px 18px;margin-top:16px}
@@ -144,8 +145,11 @@ footer a{color:#fff}
 
 <section id="calendario"><div class="w">
  <h2>Calendário de postagens</h2>
- <p class="ld">Toque em um dia com ícone para ver a primeira frase, como gravar e o vídeo que serviu de referência.</p>
- <div class="cal"><div><div class="mes" id="mes"></div><div class="g" id="g"></div></div><div class="det" id="det" aria-live="polite"></div></div>
+ <p class="ld">Toque em um dia com ícone para ver a primeira frase, como gravar e o vídeo que serviu de referência. Toque em um dia vazio para colocar um item.</p>
+ <div class="cal"><div><div class="mes" id="mes"></div><div class="g" id="g"></div></div><div class="det"><div id="det" aria-live="polite"></div>
+ <div id="mais" hidden><p class="dt" id="md"></p><h3>Item no calendário</h3>
+ <form class="fm" id="fc"><input name="d" type="hidden"><label>Título<input name="t" required maxlength="80" placeholder="Visita à feira"></label><label>Formato<input name="f" maxlength="60" placeholder="Vídeo, 30 segundos"></label><label>Ícone<select name="k"></select></label><label>Primeira frase<input name="g" maxlength="300"></label><label>Como gravar<textarea name="c" rows="3" maxlength="600"></textarea></label><label>Senha da equipe<input name="senha" type="password" required autocomplete="current-password"></label><button class="bt c">Salvar no calendário</button></form><p id="cm" role="status"></p>
+ <button class="ed" id="fecha">Cancelar</button><button class="ed" id="tiraItem">Tirar do calendário</button><p class="av">O calendário é público. Não escreva nada que não possa ser divulgado.</p></div></div></div>
  <ul class="dts" aria-label="Datas para preparar depois"><li><b>8 de março</b> Dia da Mulher</li><li><b>13 de março</b> Antônio Conselheiro</li><li><b>19 de março</b> São José</li><li><b>25 de março</b> Data Magna do Ceará</li><li><b>13 de junho</b> Santo Antônio</li><li><b>14 de agosto</b> Aniversário da cidade</li></ul>
 </div></section>
 
@@ -187,23 +191,32 @@ const es=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'), cod=t=>enc
 const D=s=>new Date(s+'T12:00'), ext=(d,o)=>D(d).toLocaleDateString('pt-BR',o), longa=d=>ext(d,{weekday:'long',day:'numeric',month:'long'});
 const n=new Date(), hoje=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');
 const vz=r=>r.v/r.normal, x1=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1}), vis=v=>v>=1000?(v/1000).toLocaleString('pt-BR')+' milhões':v.toLocaleString('pt-BR')+' mil';
-let P=[...POSTS], sel, mes, prox;
+let P=[...POSTS], sel, mes, prox, SEMANA=[], AGENDA=[], novo=''; // novo: dia com o formulário aberto
+const ICONES=[['chapeu','Chapéu de couro'],['rosto','Rosto'],['cacto','Cacto'],['tamo-junto','Tamo junto'],['eu-amo-quixeramobim','Eu amo Quixeramobim'],['ponte','Ponte'],['mapa','Mapa'],['vaqueiro','Vaqueiro'],['sol','Sol'],['igreja','Igreja'],['coracao','Coração']];
 let tm; const diz=t=>{$('msg').textContent=t;$('msg').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('msg').classList.remove('on'),1800)};
 const copia=(t,ok)=>navigator.clipboard.writeText(t).then(()=>diz(ok),()=>diz('Não deu para copiar. Selecione e copie: '+t));
-const abre=()=>{prox=P.find(p=>p.d>=hoje)||P.at(-1);sel=P.find(p=>'#'+p.d===location.hash)||prox;mes=sel.d.slice(0,7);$('prox').innerHTML=`<img src="img/${prox.k}.webp" alt=""><div><p>Próxima postagem, ${ext(prox.d,{day:'numeric',month:'long'})}</p><h3>${prox.t}</h3><p>${prox.f}</p></div>`;tudo()};
+// Em cada dia vale o item da equipe, depois o calendário escrito e por último a sugestão do robô.
+const junta=(d=sel!==prox?sel?.d:'')=>{const dias={};for(const p of [...SEMANA,...POSTS,...AGENDA])dias[p.d]=p;P=Object.values(dias).sort((a,b)=>a.d<b.d?-1:1);abre(d)};
+const abre=d=>{prox=P.find(p=>p.d>=hoje)||P.at(-1);sel=d?P.find(p=>p.d===d)||P.find(p=>p.d.startsWith(d.slice(0,7))):P.find(p=>'#'+p.d===location.hash)||prox;if(!novo)mes=(d||sel.d).slice(0,7);$('prox').innerHTML=`<img src="img/${prox.k}.webp" alt=""><div><p>Próxima postagem, ${ext(prox.d,{day:'numeric',month:'long'})}</p><h3>${es(prox.t)}</h3><p>${es(prox.f)}</p></div>`;tudo()};
 function grade(){
- $('mes').replaceChildren(...[...new Set(P.map(p=>p.d.slice(0,7)))].slice(-6).map(m=>{const b=el(`<button aria-pressed="${m===mes}">${ext(m+'-01',{month:'long'}).replace(/^./,c=>c.toUpperCase())}</button>`);b.onclick=()=>{mes=m;sel=P.find(p=>p.d.startsWith(m));tudo();[...$('mes').children].find(c=>c.ariaPressed==='true').focus()};return b}));
+ $('mes').replaceChildren(...[...new Set([...P.map(p=>p.d.slice(0,7)),...Array.from({length:6},(_,i)=>{const x=new Date(n.getFullYear(),n.getMonth()+i,1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')})])].sort().filter(m=>D(m+'-28')>Date.now()-90*864e5).map(m=>{const b=el(`<button aria-pressed="${m===mes}">${ext(m+'-01',{month:'long'}).replace(/^./,c=>c.toUpperCase())}${m.slice(0,4)>hoje.slice(0,4)&&m.slice(5)>=hoje.slice(5,7)?' de '+m.slice(0,4):''}</button>`);b.onclick=()=>{mes=m;novo='';sel=P.find(p=>p.d.startsWith(m));tudo();[...$('mes').children].find(c=>c.ariaPressed==='true').focus()};return b}));
  const g=$('g');g.replaceChildren(...['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(s=>el(`<span>${s}</span>`)));
  const [a,m]=mes.split('-').map(Number), ini=new Date(a,m-1,1).getDay(), fim=new Date(a,m,0).getDate();
  for(let i=1;i<=fim;i++){const d=mes+'-'+String(i).padStart(2,'0'),p=P.find(q=>q.d===d);
-  const c=p?el(`<button aria-pressed="${p===sel}" aria-label="${longa(d)}: ${p.t}"><img src="img/${p.k}.webp" alt=""><b>${i}</b></button>`):el(`<div>${i}</div>`);
+  const c=p?el(`<button aria-pressed="${p===sel&&!novo}" aria-label="${longa(d)}: ${es(p.t)}"><img src="img/${p.k}.webp" alt=""><b>${i}</b></button>`):d<hoje?el(`<div>${i}</div>`):el(`<button class="vazio" aria-pressed="${d===novo}" aria-label="${longa(d)}: vazio, colocar item">${i}</button>`);
   if(i===1)c.style.gridColumnStart=ini+1; if(d===hoje){c.classList.add('hj');c.title='Hoje'}
-  if(p)c.onclick=()=>{sel=p;history.replaceState(null,'','#'+d);tudo();g.querySelector('[aria-pressed=true]').focus({preventScroll:true});if(innerWidth<861)$('det').scrollIntoView({block:'start'})};
+  if(!p)c.onclick=()=>preenche({d});
+  if(p)c.onclick=()=>{novo='';sel=p;history.replaceState(null,'','#'+d);tudo();g.querySelector('[aria-pressed=true]').focus({preventScroll:true});if(innerWidth<861)$('det').scrollIntoView({block:'start'})};
   g.append(c)}
 }
-function detalhe(){const p=sel,r=REFS.find(q=>q.id===p.r);
- $('det').innerHTML=`<p class="dt">${longa(p.d)}</p><h3>${p.t}</h3><p>${p.f}</p><blockquote>${p.g}</blockquote><button class="cp">Copiar a frase</button><h4>Como gravar</h4><p>${p.c}</p><h4>Referência</h4><p>${p.ref?`<a href="${es(p.ref.link)}" target="_blank" rel="noopener">${es(p.ref.quem)}: ${es(p.ref.t)}</a>. ${p.ref.li}`:r?`<a href="https://www.instagram.com/reel/${r.u}/" target="_blank" rel="noopener">${r.quem}: ${r.o}</a>. ${r.li}`:!p.trend?'Data do calendário da cidade.':`<a href="${TREND.u}" target="_blank" rel="noopener">${TREND.quem}: ${p.trend}</a>`}</p>${p.n?`<p class="av">${p.n}</p>`:''}${p.robo?'<p class="av">Sugestão feita pelo robô. Leia antes de gravar.</p>':''}`;
- $('det').querySelector('.cp').onclick=()=>copia(p.g,'Frase copiada');
+// Abre os campos no lugar dos detalhes, vazios ou com o item que será editado.
+function preenche(p){const f=$('fc');novo=p.d;for(const c of ['d','t','f','k','g','c'])f[c].value=p[c]||(c==='k'?'eu-amo-quixeramobim':'');
+ $('md').textContent=longa(p.d);$('cm').textContent='';$('tiraItem').hidden=!AGENDA.includes(p);tudo();if(innerWidth<861)$('mais').scrollIntoView({block:'start'});f.t.focus({preventScroll:true})}
+function detalhe(){$('mais').hidden=!novo;$('det').hidden=!!novo;if(!sel){$('det').innerHTML='<h3>Nada marcado neste mês</h3><p>Toque em um dia vazio para colocar um item.</p>';return}
+ const p=sel,eq=AGENDA.includes(p),r=REFS.find(q=>q.id===p.r);
+ $('det').innerHTML=`<p class="dt">${longa(p.d)}</p><h3>${es(p.t)}</h3><p>${es(p.f)}</p>${p.g?`<blockquote>${es(p.g)}</blockquote><button class="cp">Copiar a frase</button>`:''}${p.c?`<h4>Como gravar</h4><p>${es(p.c)}</p>`:''}${eq?'<p class="av">Colocado pela equipe.</p>':`<h4>Referência</h4><p>${p.ref?`<a href="${es(p.ref.link)}" target="_blank" rel="noopener">${es(p.ref.quem)}: ${es(p.ref.t)}</a>. ${p.ref.li}`:r?`<a href="https://www.instagram.com/reel/${r.u}/" target="_blank" rel="noopener">${r.quem}: ${r.o}</a>. ${r.li}`:!p.trend?'Data do calendário da cidade.':`<a href="${TREND.u}" target="_blank" rel="noopener">${TREND.quem}: ${p.trend}</a>`}</p>`}${p.n?`<p class="av">${p.n}</p>`:''}${p.robo?'<p class="av">Sugestão feita pelo robô. Leia antes de gravar.</p>':''}<div><button class="ed" id="edita">Editar</button></div>`;
+ if(p.g)$('det').querySelector('.cp').onclick=()=>copia(p.g,'Frase copiada');
+ $('edita').onclick=()=>preenche(p);
 }
 function tudo(){grade();detalhe()} abre();
 const barras=(id,l,url,qt)=>{const R=[...l].sort((a,b)=>vz(b)-vz(a)), mx=vz(R[0]);$(id).replaceChildren(...R.map(r=>el(`<li class="${r.eu?'eu':''}"><div class="q"><b>${es(r.quem)}</b><span>${es(r.cargo)}</span></div><div class="m"><a href="${url(r)}" target="_blank" rel="noopener">${es(r.o||r.t)}</a><div class="bar" style="width:${vz(r)/mx*100}%"></div><small><b>${x1(vz(r))} vezes o normal</b>, ${qt(r.v)} de visualizações, ${es(r.data)}</small></div><p class="li">${es(r.li)}</p></li>`)))};
@@ -223,22 +236,27 @@ const radar=s=>{const tem=s.perfis.length>0;$('ig').hidden=false;document.queryS
 const estudos=s=>{const l=s.estudos||[],lin=(t,v)=>v&&v.length?`<dt>${t}</dt><dd>${[].concat(v).map(es).join('<br>')}</dd>`:'';$('ee').hidden=!l.length;
  $('es').replaceChildren(...l.map(e=>new Option(e.titulo||e.link||'Vídeo enviado',e.id)));if(s.estudo)$('es').value=s.estudo;
  const ver=()=>{const e=l.find(q=>q.id===$('es').value);$('er').innerHTML=e?`<article class="rel"><div><h4>${e.link?`<a href="${es(e.link)}" target="_blank" rel="noopener">${es(e.titulo||e.link)}</a>`:es(e.titulo||'Vídeo enviado')}</h4><p>${e.u?'@'+es(e.u)+'<br>':''}Estudado em ${dm(e.em)}</p><dl>${lin('O que é feito',e.o_que_mostra)}${lin('O que é dito',e.o_que_diz)}${lin('Primeira frase',e.primeira_frase)}${lin('Cenas',e.cenas)}${lin('Texto na tela',e.texto_na_tela)}${lin('Som',e.som)}${lin('Ritmo',e.ritmo)}${lin('Por que funciona',e.por_que_funcionou)}</dl></div><div><h4>Adaptado para o Igor</h4><dl>${lin('Ideia',e.igor_ideia)}${lin('Como abrir',e.igor_abertura)}${lin('Fala',e.igor_fala)}${lin('Cenas para gravar',e.igor_cenas)}${lin('Legenda',e.igor_legenda)}${lin('Conferir antes',e.igor_cuidado)}</dl><p>Análise feita por IA. Assista ao vídeo e confirme os fatos antes de gravar.</p></div></article>`:''};$('es').onchange=ver;ver()};
-if(RADAR)fetch(RADAR).then(r=>r.json()).then(s=>{radar(s);estudos(s)}).catch(()=>{});
-const pede=async(b,ok,f=$('fa'),m=$('am'))=>{const t=f.querySelector('button');t.disabled=true;m.textContent=b.tirar||b.apagar?'Apagando.':'Assistindo e analisando. Pode levar até dois minutos.';
- try{const j=await(await fetch(RADAR,{method:'POST',body:JSON.stringify(b)})).json();if(j.erro)m.textContent=j.erro;else{if(f===$('fe'))estudos(j);else radar(j);m.textContent=ok;for(const c of f.elements)if(c.name&&c.name!=='senha')c.value=''}}
+if(RADAR)fetch(RADAR).then(r=>r.json()).then(s=>{radar(s);estudos(s);agenda(s)}).catch(()=>{});
+const agenda=(s,d)=>{AGENDA=s.agenda||[];junta(d)};
+const pede=async(b,ok,f=$('fa'),m=$('am'))=>{const t=f.querySelector('button');t.disabled=true;m.textContent=b.tirar||b.apagar||b.tirarItem?'Apagando.':b.item?'Salvando.':'Assistindo e analisando. Pode levar até dois minutos.';
+ try{const j=await(await fetch(RADAR,{method:'POST',body:JSON.stringify(b)})).json();if(j.erro)m.textContent=j.erro;else{if(f===$('fe'))estudos(j);else if(f===$('fc')){novo='';agenda(j,b.item?.d||b.tirarItem);diz(ok)}else radar(j);m.textContent=ok;const k=f.senha.value;f.reset();f.senha.value=k}}
  catch{m.textContent='Não deu para falar com o serviço. Tente de novo.'}t.disabled=false};
-$('fa').onsubmit=e=>{e.preventDefault();pede(Object.fromEntries(new FormData(e.target)),'Relatório pronto, logo abaixo. O perfil entrou na varredura de sexta.')};
+$('fa').onsubmit=e=>{e.preventDefault();pede(Object.fromEntries(new FormData(e.target)),'Relatório pronto, logo abaixo. O perfil entrou na varredura diária.')};
 $('fe').onsubmit=async e=>{e.preventDefault();const b=Object.fromEntries(new FormData(e.target)),v=b.video,m=$('em');delete b.video;
  if(!b.link&&!v.size){m.textContent='Cole o link ou escolha o arquivo do vídeo.';return}
  if(v.size){if(v.size>36e6){m.textContent='Esse vídeo passa de 36 MB. Corte ou grave só o trecho principal.';return}
   m.textContent='Lendo o arquivo.';b.tipo=v.type;try{b.video=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(v)})}catch{m.textContent='Não deu para abrir esse arquivo.';return}}
  pede(b,'Estudo pronto, logo abaixo.',$('fe'),$('em'))};
-$('fa').senha.oninput=e=>$('fe').senha.value=e.target.value;$('fe').senha.oninput=e=>$('fa').senha.value=e.target.value;
+$('fc').k.append(...ICONES.map(([a,t])=>new Option(t,a)));
+$('fc').onsubmit=e=>{e.preventDefault();const {senha,...item}=Object.fromEntries(new FormData(e.target));pede({item,senha},'Salvo no calendário.',e.target,$('cm'))};
+$('fecha').onclick=()=>{novo='';tudo()};
+$('tiraItem').onclick=()=>{const f=$('fc');if(!f.senha.value){$('cm').textContent='Para tirar, escreva antes a senha da equipe.';f.senha.focus();return}if(confirm('Tirar este item do calendário?'))pede({tirarItem:f.d.value,senha:f.senha.value},'Item tirado do calendário.',f,$('cm'))};
+for(const f of ['fa','fe','fc'])$(f).senha.oninput=e=>['fa','fe','fc'].forEach(g=>$(g).senha.value=e.target.value);
 $('apaga').onclick=()=>{const f=$('fe'),n=$('es').selectedOptions[0];if(!f.senha.value){$('em').textContent='Para apagar, escreva antes a senha da equipe.';f.senha.focus();return}if(confirm(`Apagar o estudo "${n.text}"?`))pede({apagar:n.value,senha:f.senha.value},'Estudo apagado.',f,$('em'))};
 $('tirar').onclick=()=>{const f=$('fa').senha,n=$('igs').selectedOptions[0];if(!f.value){$('am').textContent='Para tirar um perfil, escreva antes a senha da equipe.';f.focus();return}if(confirm(`Tirar ${n.text} da lista?`))pede({tirar:n.value,senha:f.value},`${n.text} saiu da lista.`)};
 const dm=d=>d.slice(8)+'/'+d.slice(5,7);
 fetch('https://kaykeeditor.github.io/igor-martins/semana.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(s=>{if(!s)return;
- const ja=new Set(POSTS.map(p=>p.d));P=[...POSTS,...s.posts.filter(p=>!ja.has(p.d))].sort((a,b)=>a.d<b.d?-1:1);abre();
+ SEMANA=s.posts;junta();
  $('at').textContent=`Atualizado sozinho em ${dm(s.em)}/${s.em.slice(0,4)}.`;if(!s.temas.length)return;$('auto').hidden=false;
  $('tm').replaceChildren(...s.temas.map(t=>el(`<li><b>${t.nome}</b>: ${x1(t.x)} vezes o normal<br><span>${t.li}</span></li>`)));
 }).catch(()=>{});
@@ -247,7 +265,7 @@ $('tema').onclick=()=>{const t=document.documentElement.dataset.tema==='escuro'?
 const fmt=(p,a)=>['png','pdf','svg'].map(f=>`<a href="marca/${p}/${f}/${a}.${f}" download aria-label="Baixar ${a} em ${f.toUpperCase()}">${f.toUpperCase()}</a>`).join('');
 [['logo-colorida-para-fundo-laranja','Colorida, para fundo laranja','#FF6002'],['logo-laranja-para-fundo-claro','Laranja, para fundo claro','#FEF8EE'],['logo-uma-cor-branca','Uma cor, branca','#F61C1C'],['logo-uma-cor-laranja','Uma cor, laranja','#FEF8EE']].forEach(([a,t,c])=>$('lgs').append(el(`<figure><div style="background:${c}"><img src="img/${a}.svg" alt="Logo ${t.toLowerCase()}" loading="lazy"></div><figcaption><b>${t}</b>${fmt('1-logo',a)}</figcaption></figure>`)));
 [['Laranja','#FF6002'],['Amarelo','#FEB31C'],['Vermelho','#F61C1C',1],['Creme','#FEF8EE'],['Areia','#FDF0C3'],['Salmão','#F79A80']].forEach(([t,c,w])=>{const b=el(`<button style="background:${c}${w?';color:#000':''}"><b>${t}</b>${c}</button>`);b.onclick=()=>copia(c,c+' copiado');$('co').append(b)});
-[['chapeu','Chapéu de couro'],['rosto','Rosto'],['cacto','Cacto'],['tamo-junto','Tamo junto'],['eu-amo-quixeramobim','Eu amo Quixeramobim'],['ponte','Ponte'],['mapa','Mapa'],['vaqueiro','Vaqueiro'],['sol','Sol'],['igreja','Igreja'],['coracao','Coração']].forEach(([a,t])=>$('ic').append(el(`<figure><img src="img/${a}.webp" alt="" loading="lazy" width="360" height="360"><figcaption><b>${t}</b>${fmt('2-icones-fundo-transparente',a)}</figcaption></figure>`)));
+ICONES.forEach(([a,t])=>$('ic').append(el(`<figure><img src="img/${a}.webp" alt="" loading="lazy" width="360" height="360"><figcaption><b>${t}</b>${fmt('2-icones-fundo-transparente',a)}</figcaption></figure>`)));
 console.assert(POSTS.every(p=>p.trend||REFS.some(r=>r.id===p.r)),'postagem sem referência');
 </script>
 </body>
