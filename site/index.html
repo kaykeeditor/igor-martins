@@ -193,7 +193,7 @@ function tudo(){grade();detalhe()} abre();
 const barras=(id,l,url,qt)=>{const R=[...l].sort((a,b)=>vz(b)-vz(a)), mx=vz(R[0]);$(id).replaceChildren(...R.map(r=>el(`<li class="${r.eu?'eu':''}"><div class="q"><b>${es(r.quem)}</b><span>${es(r.cargo)}</span></div><div class="m"><a href="${url(r)}" target="_blank" rel="noopener">${es(r.o||r.t)}</a><div class="bar" style="width:${vz(r)/mx*100}%"></div><small><b>${x1(vz(r))} vezes o normal</b>, ${qt(r.v)} de visualizações, ${es(r.data)}</small></div><p class="li">${es(r.li)}</p></li>`)))};
 barras('rf',REFS,r=>`https://www.instagram.com/reel/${r.u}/`,vis);
 const dm=d=>d.slice(8)+'/'+d.slice(5,7);
-fetch('semana.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(s=>{if(!s)return;perfis(s.perfis,s.parados);
+fetch('https://kaykeeditor.github.io/igor-martins/semana.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(s=>{if(!s)return;perfis(s.perfis,s.parados);
  const ja=new Set(POSTS.map(p=>p.d));P=[...POSTS,...s.posts.filter(p=>!ja.has(p.d))].sort((a,b)=>a.d<b.d?-1:1);abre();
  $('at').textContent=`Atualizado sozinho em ${dm(s.em)}/${s.em.slice(0,4)}.`;if(!s.refs.length)return;$('auto').hidden=false;
  const velho=(D(hoje)-D(s.em))/864e5>8;
