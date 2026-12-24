@@ -11,7 +11,7 @@ concurrency: {group: site}
 jobs:
   site:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     environment: {name: github-pages, url: '${{ steps.p.outputs.page_url }}'}
     steps:
       - uses: actions/checkout@v4
@@ -20,11 +20,15 @@ jobs:
         if: github.event_name != 'push'
         continue-on-error: true
         run: node robo/varre.mjs ${{ github.event_name == 'workflow_dispatch' && 'forcar' || '' }}
+      - id: projetos
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: node robo/projetos.mjs
       - if: github.event_name != 'push'
         run: |
           git config user.name "robo"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/semana.json
+          git add site/semana.json site/projetos.json
           git diff --cached --quiet || { git commit -m "Varredura do dia" && git push; }
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -32,5 +36,5 @@ jobs:
       - id: p
         uses: actions/deploy-pages@v4
       # O site vai ao ar com o que deu certo, mas a falha aparece e o GitHub avisa por e-mail.
-      - if: steps.semana.outcome == 'failure'
+      - if: steps.semana.outcome == 'failure' || steps.projetos.outcome == 'failure'
         run: exit 1

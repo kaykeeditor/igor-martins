@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FF6002">
-<title>Igor Martins: calendário, referências e marca</title>
+<title>Igor Martins: calendário, referências, projetos e marca</title>
 <meta name="description" content="Calendário de postagens, referências do mundo parlamentar e identidade visual do vereador Igor Martins.">
 <link rel="icon" href="img/chapeu.webp">
 <link rel="preload" href="fonte/poppins-semibold.ttf" as="font" type="font/ttf" crossorigin>
@@ -96,6 +96,12 @@ nav a:hover,nav button:hover{text-decoration:underline;text-underline-offset:5px
 .rel h4{font-size:20px;font-weight:600;line-height:1.3;margin-bottom:8px}.rel dt{font-weight:600;margin-top:12px}.rel dt:first-child{margin-top:0}.rel dd{margin:0}.rel p{color:var(--t2)}
 .rel .id{background:var(--am);color:var(--ink);padding:14px 18px;margin-top:16px}
 .cr{padding:0;list-style:none;margin-top:18px}.cr li{display:flex;gap:16px;padding:7px 0;max-width:640px}.cr b{font-weight:600;margin-right:auto}.cr span{color:var(--t2)}
+.tl{padding-left:1.4em;margin:12px 0 0}.tl li{padding:5px 0 5px 4px}.sb3{font-size:22px;font-weight:600;margin:28px 0 8px}
+.rt{border-top:1px solid color-mix(in srgb,var(--t2) 40%,transparent)}.rt summary{cursor:pointer;font-weight:600;font-size:19px;padding:16px 0}.rt summary small{font-weight:400;font-size:15px;color:var(--t2);margin-left:12px}.rt>:not(summary){margin-bottom:20px}.rt .rel{padding:0}
+.rel blockquote,.pj blockquote{background:var(--am);color:var(--ink);padding:18px 22px;font-size:20px;line-height:1.35;font-weight:500;margin:0 0 6px}
+.pj h3{font-size:clamp(28px,4vw,40px);line-height:1.12;margin:4px 0 20px;max-width:22ch}.pj blockquote{max-width:46ch}.pj .dt{color:var(--t2)}.pj .rel{grid-template-columns:1.3fr 1fr}.pj .id{background:var(--cr);padding:16px 20px;margin-bottom:26px}
+.mi{white-space:pre-line;max-width:72ch}#fp{grid-template-columns:minmax(0,320px) auto;justify-content:start}
+.lz{list-style:none;padding:0;margin:8px 0 10px}.lz li{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:16px 0}.lz b{font-weight:500;display:block;max-width:70ch}.lz small{font-size:15px;color:var(--t2)}.lz .bt{margin:0}.bt:disabled{opacity:.55;cursor:wait}
 .nt{font-size:15px;color:var(--t2);max-width:75ch;margin-top:36px}
 .lgs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:36px}
 .lgs figure{margin:0}
@@ -120,12 +126,13 @@ footer a{color:#fff}
 #msg.on{transform:translate(-50%,0)}
 @media(max-width:860px){
  body{font-size:16px}section{padding:60px 0}.w{padding:0 18px}
- nav .w{gap:10px}nav img,nav button span{display:none}nav button{text-transform:capitalize}nav .w{justify-content:space-between}nav a,nav button{font-size:clamp(14px,4vw,15px)}
+ nav .w{gap:7px}nav img,nav button span{display:none}nav button{text-transform:capitalize}nav .w{justify-content:space-between}nav a,nav button{font-size:clamp(12.5px,3.55vw,15px)}
  .topo{padding:24px 0 40px}.topo .w,.cal,.tr{grid-template-columns:minmax(0,1fr);gap:32px}
  .topo .lg{max-width:300px;margin:auto}
  .prox{grid-template-columns:96px 1fr}
  .g{gap:4px}.g button b{font-size:12px;padding:3px 5px}.g div{padding:3px 6px;font-size:14px}
  .det{position:static}.det h3{font-size:26px}
+ .lz li,.pj .rel,#fp{grid-template-columns:minmax(0,1fr);gap:12px}.lz .bt{justify-self:start}
  .rf li{grid-template-columns:1fr;gap:6px;padding:18px 0}.tm,.rel,.fm{grid-template-columns:minmax(0,1fr)}.pf{columns:1}
  .lgs,.ft{grid-template-columns:1fr}.lgs div{padding:32px}
  .co{grid-template-columns:repeat(2,1fr)}.co button{height:130px}
@@ -135,7 +142,7 @@ footer a{color:#fff}
 </style>
 </head>
 <body>
-<nav aria-label="Principal"><div class="w"><img src="img/nome-uma-cor-branca.svg" alt="Igor Martins"><a href="#calendario">Calendário</a><a href="#referencias">Referências</a><a href="#marca">Marca</a><button id="tema">Escuro</button></div></nav>
+<nav aria-label="Principal"><div class="w"><img src="img/nome-uma-cor-branca.svg" alt="Igor Martins"><a href="#calendario">Calendário</a><a href="#referencias">Referências</a><a href="#projetos">Projetos</a><a href="#marca">Marca</a><button id="tema">Escuro</button></div></nav>
 <main>
 <div class="topo"><div class="w">
  <img class="lg" src="img/logo-colorida-para-fundo-laranja.svg" alt="Vereador Igor Martins, História e Renovação!">
@@ -160,14 +167,25 @@ footer a{color:#fff}
  <form class="fm" id="fa"><label>Analisar perfil do Instagram<input name="perfil" required placeholder="@domingosneto" autocapitalize="none" spellcheck="false"></label><label>Cargo, se for novo<input name="cargo" placeholder="vereadora, CE" maxlength="60"></label><label>Senha da equipe<input name="senha" type="password" required autocomplete="current-password"></label><button class="bt c">Analisar</button></form><p id="am" role="status"></p>
  <div class="esc"><label>Ver relatório de <select id="igs"></select></label><button id="tirar" type="button">Tirar da lista</button></div>
  <div id="igr" aria-live="polite"></div>
- <h3 class="sb2">Estudar um vídeo</h3><p class="ld">Cole o link do Instagram ou envie o arquivo. Se o Instagram não liberar o vídeo, envie uma gravação da tela. A análise mostra o que é feito, o que é dito e como adaptar para o Igor.</p>
- <form class="fm" id="fe"><label>Link do vídeo no Instagram<input name="link" type="url" placeholder="https://www.instagram.com/reel/"></label><label>Ou envie o vídeo, até 36 MB<input name="video" type="file" accept="video/mp4,video/quicktime,video/webm"></label><label>@ de quem postou<input name="perfil" required placeholder="@domingosneto" autocapitalize="none" spellcheck="false"></label><label>Senha da equipe<input name="senha" type="password" required autocomplete="current-password"></label><button class="bt c">Estudar</button></form><p id="em" role="status"></p>
+ <h3 class="sb2">Estudar um post</h3><p class="ld">Cole o link de um vídeo, foto ou carrossel. No carrossel, todas as telas são lidas e cada dica vira um roteiro para o Igor gravar. Se o Instagram não liberar, envie o vídeo ou os prints.</p>
+ <form class="fm" id="fe"><label>Link do post no Instagram<input name="link" type="url" placeholder="https://www.instagram.com/p/"></label><label>Ou envie o vídeo ou as imagens, até 36 MB<input name="video" type="file" multiple accept="video/mp4,video/quicktime,video/webm,image/jpeg,image/png,image/webp"></label><label>@ de quem postou<input name="perfil" required placeholder="@domingosneto" autocapitalize="none" spellcheck="false"></label><label>Senha da equipe<input name="senha" type="password" required autocomplete="current-password"></label><button class="bt c">Estudar</button></form><p id="em" role="status"></p>
  <div class="esc" id="ee" hidden><label>Ver estudo de <select id="es"></select></label><button id="apaga" type="button">Apagar estudo</button></div>
  <div id="er" aria-live="polite"></div>
  <h3 class="sb2">Quem mais cresceu</h3><ol class="cr" id="igc"></ol></div>
  <div id="auto" hidden><h3 class="sb2">Temas que mais renderam</h3><ul class="tm" id="tm"></ul></div>
  <h3 class="sb2">Destaques do Instagram em dezembro</h3><ol class="rf" id="rf"></ol>
  <p class="nt">Nos relatórios, o normal é a mediana dos até 40 posts mais recentes do perfil. Os destaques de dezembro foram lidos em 23/12/2026, e neles o normal é a mediana dos 15 a 18 vídeos que aparecem primeiro no perfil. O tema de cada post vem da legenda. Perfis escolhidos por alcance e por semelhança, de partidos variados: a lista mostra números, não apoio político. No primeiro semestre, 16 dos 100 políticos mais influentes do Instagram eram vereadores, segundo o <a href="https://static.poder360.com.br/uploads/2026/07/zeeng-politicos-mais-influentes-2026.pdf" rel="noopener" target="_blank">estudo da Zeeng</a>.</p>
+</div></section>
+
+<section id="projetos"><div class="w">
+ <h2>Analisador de projetos</h2>
+ <p class="ld">Leis já aprovadas em outras cidades, refeitas para Quixeramobim com autoria do vereador Igor Martins. Cada projeto sai com minuta, plano para começar e roteiro de vídeo.</p>
+ <form class="fm" id="fp"><label>Senha da equipe<input name="senha" type="password" required autocomplete="current-password"></label><button class="bt c">Abrir os projetos do Igor</button></form><p id="pm" role="status"></p>
+ <div id="pa" hidden><div class="esc"><label>Ver projeto <select id="ps"></select></label><button id="ptira" type="button">Apagar projeto</button></div><div id="pr" aria-live="polite"></div></div>
+ <h3 class="sb2">Escolher uma lei para transformar</h3><p class="ld" id="pd">Carregando a lista.</p>
+ <div class="esc" id="pf" hidden><label>Assunto <select id="pt"></select></label></div>
+ <ul class="lz" id="pl"></ul><button class="cp" id="pmais" hidden>Mostrar mais</button>
+ <p class="nt">O robô lê todo dia uma parte das câmaras que publicam as leis no SAPL, sistema público do Interlegis. Câmaras com sistema próprio, como a de Quixeramobim, ainda não entram. Os projetos são escritos por IA: antes de protocolar, passe pela assessoria jurídica e veja se a cidade já tem lei parecida.</p>
 </div></section>
 
 <section id="marca"><div class="w">
@@ -233,25 +251,58 @@ const radar=s=>{const tem=s.perfis.length>0;$('ig').hidden=false;document.queryS
  const cr=s.perfis.filter(p=>p.cresceu).sort((a,b)=>b.cresceu.p-a.cresceu.p);
  $('igc').replaceChildren(...(cr.length?cr.map(p=>el(`<li><b>${es(p.nome)}</b><span>${p.cresceu.n<0?'':'+'}${p.cresceu.n.toLocaleString('pt-BR')} em ${p.cresceu.dias} dias (${p.cresceu.p.toLocaleString('pt-BR',{maximumFractionDigits:2})}%)</span></li>`)):[el('<li><span>A comparação aparece a partir da segunda semana.</span></li>')]));
 };
+const carrossel=(e,lin)=>`<article class="rel"><div><h4>${e.link?`<a href="${es(e.link)}" target="_blank" rel="noopener">${es(e.titulo||e.link)}</a>`:es(e.titulo)}</h4><p>${e.u?'@'+es(e.u)+'<br>':''}${e.n>1?e.n+' telas lidas':'1 imagem lida'}, em ${dm(e.em)}${e.fora?`<br>${e.fora} ${e.fora>1?'telas não foram liberadas':'tela não foi liberada'} pelo Instagram`:''}</p><dl>${lin('O que apresenta',e.o_que_diz)}${lin('Como é montado',e.o_que_mostra)}${lin('Por que funciona',e.por_que_funcionou)}</dl></div><div><h4>Tela por tela</h4><ol class="tl">${e.telas.map(t=>`<li>${es(t.replace(/^tela \d+\s*[:.-]\s*/i,''))}</li>`).join('')}</ol></div></article><h4 class="sb3">${e.roteiros.length>1?e.roteiros.length+' roteiros, um para cada assunto':'Roteiro para gravar'}</h4>${e.roteiros.map((r,i)=>`<details class="rt"${i?'':' open'}><summary>${es(r.assunto)}<small>${es(r.formato)}</small></summary><div class="rel"><div><blockquote>${es(r.abertura)}</blockquote><dl>${lin('Conferir antes',r.cuidado)}</dl><button class="cp" data-r="${i}">Copiar o roteiro</button></div><dl>${lin('Fala',r.fala)}${lin('Cenas para gravar',r.cenas)}${lin('Legenda',r.legenda)}</dl></div></details>`).join('')}<p class="nt">Leitura feita por IA. Confira os fatos antes de gravar.</p>`;
 const estudos=s=>{const l=s.estudos||[],lin=(t,v)=>v&&v.length?`<dt>${t}</dt><dd>${[].concat(v).map(es).join('<br>')}</dd>`:'';$('ee').hidden=!l.length;
- $('es').replaceChildren(...l.map(e=>new Option(e.titulo||e.link||'Vídeo enviado',e.id)));if(s.estudo)$('es').value=s.estudo;
- const ver=()=>{const e=l.find(q=>q.id===$('es').value);$('er').innerHTML=e?`<article class="rel"><div><h4>${e.link?`<a href="${es(e.link)}" target="_blank" rel="noopener">${es(e.titulo||e.link)}</a>`:es(e.titulo||'Vídeo enviado')}</h4><p>${e.u?'@'+es(e.u)+'<br>':''}Estudado em ${dm(e.em)}</p><dl>${lin('O que é feito',e.o_que_mostra)}${lin('O que é dito',e.o_que_diz)}${lin('Primeira frase',e.primeira_frase)}${lin('Cenas',e.cenas)}${lin('Texto na tela',e.texto_na_tela)}${lin('Som',e.som)}${lin('Ritmo',e.ritmo)}${lin('Por que funciona',e.por_que_funcionou)}</dl></div><div><h4>Adaptado para o Igor</h4><dl>${lin('Ideia',e.igor_ideia)}${lin('Como abrir',e.igor_abertura)}${lin('Fala',e.igor_fala)}${lin('Cenas para gravar',e.igor_cenas)}${lin('Legenda',e.igor_legenda)}${lin('Conferir antes',e.igor_cuidado)}</dl><p>Análise feita por IA. Assista ao vídeo e confirme os fatos antes de gravar.</p></div></article>`:''};$('es').onchange=ver;ver()};
+ $('es').replaceChildren(...l.map(e=>new Option(e.titulo||e.link||'Arquivo enviado',e.id)));if(s.estudo)$('es').value=s.estudo;
+ const ver=()=>{const e=l.find(q=>q.id===$('es').value);$('er').innerHTML=!e?'':e.roteiros?carrossel(e,lin):`<article class="rel"><div><h4>${e.link?`<a href="${es(e.link)}" target="_blank" rel="noopener">${es(e.titulo||e.link)}</a>`:es(e.titulo||'Vídeo enviado')}</h4><p>${e.u?'@'+es(e.u)+'<br>':''}Estudado em ${dm(e.em)}</p><dl>${lin('O que é feito',e.o_que_mostra)}${lin('O que é dito',e.o_que_diz)}${lin('Primeira frase',e.primeira_frase)}${lin('Cenas',e.cenas)}${lin('Texto na tela',e.texto_na_tela)}${lin('Som',e.som)}${lin('Ritmo',e.ritmo)}${lin('Por que funciona',e.por_que_funcionou)}</dl></div><div><h4>Adaptado para o Igor</h4><dl>${lin('Ideia',e.igor_ideia)}${lin('Como abrir',e.igor_abertura)}${lin('Fala',e.igor_fala)}${lin('Cenas para gravar',e.igor_cenas)}${lin('Legenda',e.igor_legenda)}${lin('Conferir antes',e.igor_cuidado)}</dl><p>Análise feita por IA. Assista ao vídeo e confirme os fatos antes de gravar.</p></div></article>`;$('er').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=e.roteiros[b.dataset.r];copia(`${r.assunto}\n\n${r.abertura}\n\n${r.fala}\n\nCenas:\n${r.cenas.join('\n')}\n\nLegenda:\n${r.legenda}`,'Roteiro copiado')})};$('es').onchange=ver;ver()};
 if(RADAR)fetch(RADAR).then(r=>r.json()).then(s=>{radar(s);estudos(s);agenda(s)}).catch(()=>{});
+const TP={bucal:'Saúde bucal',campo:'Campo e agricultura familiar',agua:'Água e seca',renda:'Emprego e renda',mulheres:'Mulheres',jovens:'Jovens e cidadania',cultura:'Cultura e turismo',autismo:'Autismo e inclusão',idosos:'Pessoa idosa',saude:'Saúde',escola:'Escola',ambiente:'Meio ambiente',animais:'Animais',seguranca:'Trânsito e segurança',esporte:'Esporte',transparencia:'Serviço claro'};
+let PROJ=null,LEIS=[],cabem=8;
+const minuta=p=>`${p.tipo.toUpperCase()} Nº ____/____\n\nAutoria: Vereador Igor Martins\n\n${p.ementa}\n\n${p.artigos.join('\n\n')}\n\nJUSTIFICATIVA\n\n${p.justificativa}\n\nVereador Igor Martins`;
+function projetos(s){PROJ=s.projetos||[];$('pa').hidden=!PROJ.length;if(!PROJ.length)$('pm').textContent='Ainda não há projeto pronto. Escolha uma lei abaixo.';
+ $('ps').replaceChildren(...PROJ.map(p=>new Option(p.titulo,p.id)));if(s.feito)$('ps').value=s.feito;verP();listaL();if(s.feito)$('pa').scrollIntoView({block:'start'})}
+function verP(){const p=PROJ.find(q=>q.id===$('ps').value);if(!p){$('pr').innerHTML='';return}
+ const lin=(t,v)=>v&&v.length?`<dt>${t}</dt><dd>${[].concat(v).map(es).join('<br>')}</dd>`:'';
+ $('pr').innerHTML=`<article class="pj"><p class="dt">${es(p.tipo)}, autoria do vereador Igor Martins</p><h3>${es(p.titulo)}</h3><blockquote>${es(p.frase)}</blockquote>
+ <div class="rel"><dl>${lin('O problema',p.problema)}${lin('O que muda na prática',p.proposta)}${lin('Quem ganha',p.quem_ganha)}${lin('O que ficou melhor que na lei original',p.melhoria)}</dl><dl>${lin('Quem executa',p.quem_executa)}${lin('Custo',p.custo)}${lin('Como medir',p.como_medir)}${lin('Por que '+p.tipo.toLowerCase(),p.por_que_tipo)}</dl></div>
+ <div class="id"><b>Conferir antes de protocolar:</b> ${es(p.cuidado)}</div>
+ <details class="rt" open><summary>Primeiros 30 dias</summary><ol class="tl">${p.passos.map(x=>`<li>${es(x)}</li>`).join('')}</ol></details>
+ <details class="rt"><summary>Minuta e justificativa</summary><p class="mi">${es(minuta(p))}</p><button class="cp" id="cmi">Copiar a minuta</button></details>
+ <details class="rt"><summary>Vídeo e material de divulgação</summary><div class="rel"><div><blockquote>${es(p.video_abertura)}</blockquote><button class="cp" id="cvi">Copiar o roteiro</button></div><dl>${lin('Fala',p.video_fala)}${lin('Cenas para gravar',p.video_cenas)}${lin('Peças para divulgar',p.materiais)}</dl></div></details>
+ <p class="nt">Inspirado em ${es(p.de.t)}, de ${es(p.de.c)}, ${es(p.de.uf)}: <a href="${es(p.de.link)}" target="_blank" rel="noopener">ver a lei original</a>. ${p.leu?'A IA leu o texto completo da lei.':'O texto da lei não abriu: a IA usou só o resumo oficial.'}</p></article>`;
+ $('cmi').onclick=()=>copia(minuta(p),'Minuta copiada');$('cvi').onclick=()=>copia(`${p.video_abertura}\n\n${p.video_fala}\n\nCenas:\n${p.video_cenas.join('\n')}`,'Roteiro copiado')}
+$('ps').onchange=verP;
+const pedeP=async(b,espera,ok)=>{const f=$('fp').senha,m=$('pm');if(!f.value){m.textContent='Escreva antes a senha da equipe.';f.focus();return}
+ const bs=$('projetos').querySelectorAll('.bt,#ptira');bs.forEach(x=>x.disabled=true);m.textContent=espera;if(b.projeto)$('fp').scrollIntoView({block:'center'});
+ try{const j=await(await fetch(RADAR,{method:'POST',body:JSON.stringify({...b,senha:f.value})})).json();if(!j.erro&&!j.projetos)throw 0;m.textContent=j.erro||ok;if(!j.erro)projetos(j)}catch{m.textContent='Não deu para falar com o serviço. Tente de novo.'}
+ $('projetos').querySelectorAll('.bt,#ptira').forEach(x=>x.disabled=false)};
+$('fp').onsubmit=e=>{e.preventDefault();pedeP({projetos:1},'Abrindo.','')};
+$('ptira').onclick=()=>{const n=$('ps').selectedOptions[0];if(confirm(`Apagar o projeto "${n.text}"?`))pedeP({tirarProjeto:n.value},'Apagando.','Projeto apagado.')};
+function listaL(){const t=$('pt').value,l=LEIS.filter(x=>!t||x.tema===t);$('pmais').hidden=l.length<=cabem;
+ $('pl').replaceChildren(...l.slice(0,cabem).map(x=>{const feito=PROJ&&PROJ.some(p=>p.id===x.id),li=el(`<li><div><b>${es(x.e)}</b><small>${es(x.c)}, ${es(x.uf)}, ${dm(x.d)}/${x.d.slice(0,4)}. ${TP[x.tema]||''}${x.n>1?`: ${x.n} cidades com lei nesse assunto`:''}. <a href="${es(x.link)}" target="_blank" rel="noopener">Ver a lei</a></small></div><button class="bt c">${feito?'Abrir':'Transformar'}</button></li>`);
+  li.querySelector('button').onclick=()=>{if(feito){$('ps').value=x.id;verP();$('pa').scrollIntoView({block:'start'})}else pedeP({projeto:x.id},'Lendo a lei e escrevendo o projeto. Pode levar até dois minutos.','Projeto pronto, logo abaixo.')};return li}))}
+$('pt').onchange=()=>{cabem=8;listaL()};$('pmais').onclick=()=>{cabem+=12;listaL()};
+fetch(location.hostname==='localhost'?'projetos.json':'https://kaykeeditor.github.io/igor-martins/projetos.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{LEIS=j.itens;const q=[...new Set(LEIS.map(x=>x.tema))];
+ $('pd').textContent=`${LEIS.length} leis separadas entre ${j.total} câmaras já lidas, de um total de 1.280. Última leitura em ${longa(j.em)}.`;$('pf').hidden=false;
+ $('pt').replaceChildren(new Option('Todos',''),...Object.keys(TP).filter(k=>q.includes(k)).map(k=>new Option(TP[k],k)));listaL()}).catch(()=>{$('pd').textContent='A lista não abriu agora. Atualize a página daqui a pouco.'});
 const agenda=(s,d)=>{AGENDA=s.agenda||[];junta(d)};
 const pede=async(b,ok,f=$('fa'),m=$('am'))=>{const t=f.querySelector('button');t.disabled=true;m.textContent=b.tirar||b.apagar||b.tirarItem?'Apagando.':b.item?'Salvando.':'Assistindo e analisando. Pode levar até dois minutos.';
  try{const j=await(await fetch(RADAR,{method:'POST',body:JSON.stringify(b)})).json();if(j.erro)m.textContent=j.erro;else{if(f===$('fe'))estudos(j);else if(f===$('fc')){novo='';agenda(j,b.item?.d||b.tirarItem);diz(ok)}else radar(j);m.textContent=ok;const k=f.senha.value;f.reset();f.senha.value=k}}
  catch{m.textContent='Não deu para falar com o serviço. Tente de novo.'}t.disabled=false};
 $('fa').onsubmit=e=>{e.preventDefault();pede(Object.fromEntries(new FormData(e.target)),'Relatório pronto, logo abaixo. O perfil entrou na varredura diária.')};
-$('fe').onsubmit=async e=>{e.preventDefault();const b=Object.fromEntries(new FormData(e.target)),v=b.video,m=$('em');delete b.video;
- if(!b.link&&!v.size){m.textContent='Cole o link ou escolha o arquivo do vídeo.';return}
- if(v.size){if(v.size>36e6){m.textContent='Esse vídeo passa de 36 MB. Corte ou grave só o trecho principal.';return}
-  m.textContent='Lendo o arquivo.';b.tipo=v.type;try{b.video=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(v)})}catch{m.textContent='Não deu para abrir esse arquivo.';return}}
+const b64=v=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(v)});
+$('fe').onsubmit=async e=>{e.preventDefault();const F=new FormData(e.target),V=F.getAll('video').filter(v=>v.size),m=$('em'),im=V.filter(v=>v.type.startsWith('image/'));F.delete('video');const b=Object.fromEntries(F);
+ if(!b.link&&!V.length){m.textContent='Cole o link ou escolha o arquivo.';return}
+ if(V.length&&im.length!==V.length&&V.length>1){m.textContent='Envie um vídeo ou várias imagens, não os dois juntos.';return}
+ if(V.length>20){m.textContent='São no máximo 20 imagens.';return}
+ if(V.reduce((s,v)=>s+v.size,0)>36e6){m.textContent='Passou de 36 MB. Envie só o trecho ou as telas principais.';return}
+ if(V.length){m.textContent='Lendo o arquivo.';V.sort((x,y)=>x.name.localeCompare(y.name,'pt-BR',{numeric:true}));try{if(im.length)b.imagens=await Promise.all(V.map(async v=>({t:v.type,d:await b64(v)})));else{b.tipo=V[0].type;b.video=await b64(V[0])}}catch{m.textContent='Não deu para abrir esse arquivo.';return}}
  pede(b,'Estudo pronto, logo abaixo.',$('fe'),$('em'))};
 $('fc').k.append(...ICONES.map(([a,t])=>new Option(t,a)));
 $('fc').onsubmit=e=>{e.preventDefault();const {senha,...item}=Object.fromEntries(new FormData(e.target));pede({item,senha},'Salvo no calendário.',e.target,$('cm'))};
 $('fecha').onclick=()=>{novo='';tudo()};
 $('tiraItem').onclick=()=>{const f=$('fc');if(!f.senha.value){$('cm').textContent='Para tirar, escreva antes a senha da equipe.';f.senha.focus();return}if(confirm('Tirar este item do calendário?'))pede({tirarItem:f.d.value,senha:f.senha.value},'Item tirado do calendário.',f,$('cm'))};
-for(const f of ['fa','fe','fc'])$(f).senha.oninput=e=>['fa','fe','fc'].forEach(g=>$(g).senha.value=e.target.value);
+for(const f of ['fa','fe','fc','fp'])$(f).senha.oninput=e=>['fa','fe','fc','fp'].forEach(g=>$(g).senha.value=e.target.value);
 $('apaga').onclick=()=>{const f=$('fe'),n=$('es').selectedOptions[0];if(!f.senha.value){$('em').textContent='Para apagar, escreva antes a senha da equipe.';f.senha.focus();return}if(confirm(`Apagar o estudo "${n.text}"?`))pede({apagar:n.value,senha:f.senha.value},'Estudo apagado.',f,$('em'))};
 $('tirar').onclick=()=>{const f=$('fa').senha,n=$('igs').selectedOptions[0];if(!f.value){$('am').textContent='Para tirar um perfil, escreva antes a senha da equipe.';f.focus();return}if(confirm(`Tirar ${n.text} da lista?`))pede({tirar:n.value,senha:f.value},`${n.text} saiu da lista.`)};
 const dm=d=>d.slice(8)+'/'+d.slice(5,7);
