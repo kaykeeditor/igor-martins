@@ -1,26 +1,26 @@
 {
- "em": "2026-12-25",
+ "em": "2026-12-26",
  "temas": [
   {
    "id": "familia",
    "nome": "Família e fé",
    "li": "Mostre quem está perto dele, com uma história só.",
    "n": 2,
-   "x": 5.384747703032171
+   "x": 6.238573973553422
   },
   {
    "id": "terra",
    "nome": "Orgulho da terra",
    "li": "Orgulho do lugar, em frase curta e imagem bonita.",
    "n": 2,
-   "x": 3.912990445644236
+   "x": 3.8730674763184796
   },
   {
    "id": "humor",
    "nome": "Humor leve",
    "li": "Rir de si mesmo aproxima. Nunca rir do morador.",
    "n": 1,
-   "x": 5.242083585705633
+   "x": 5.241809533807628
   }
  ],
  "posts": []
