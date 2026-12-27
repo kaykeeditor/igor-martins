@@ -1,7 +1,7 @@
 // Radar Parlamentar: serviço no Google Apps Script. Só lê o Instagram; não posta, curte nem segue.
-// Em Configurações do projeto > Propriedades do script: META_ID, META_SEGREDO, META_CHAVE, SENHA e GEMINI (opcional).
+// Em Configurações do projeto > Propriedades do script: META_ID, META_SEGREDO, META_CHAVE e GEMINI (opcional).
 const G='https://graph.facebook.com/v25.0', CONTA='kayke_editor', PAGINA='266447689881957', P=PropertiesService.getScriptProperties();
-const CAMPOS='username,name,followers_count,media_count,media.limit(40){id,caption,media_type,timestamp,permalink,like_count,comments_count,view_count,media_url}';
+const CAMPOS='username,name,profile_picture_url,followers_count,media_count,media.limit(40){id,caption,media_type,timestamp,permalink,like_count,comments_count,view_count,media_url}';
 const INICIAIS=[['igormartinsqxb','vereador de Quixeramobim, CE'],['domingosneto','deputado federal, PSD, CE'],['celiostudart','deputado federal, CE'],['gabrielbiologia','vereador de Fortaleza, CE'],['tancredodossantos','vereador de Caucaia, CE'],['leosuricate','deputado estadual eleito, CE'],['joaocampos','PSB, PE'],['tabataamaralsp','deputada federal, PSB, SP'],['rickazzevedo','vereador do Rio de Janeiro, RJ'],['nikolasferreiradm','deputado federal, MG']];
 const HOJE=()=>Utilities.formatDate(new Date(),'America/Fortaleza','yyyy-MM-dd');
 // Perfis (p_), estudos (e_), projetos (j_) e itens do calendário postos pela equipe (c_) ficam na planilha do Drive onde este script mora: colunas para ler e, na última, os dados completos. Listas e chaves ficam nas propriedades.
@@ -14,7 +14,12 @@ function guarda(k,v){
   const l=[k,...t[2](v).map(puro),JSON.stringify(v)], i=acha(k), f=aba(k); if(i<0)f.appendRow(l);else f.getRange(i+1,1,1,l.length).setValues([l]); SpreadsheetApp.flush(); delete LIDO[k.slice(0,2)];
 }
 function le(k){if(!ABAS[k.slice(0,2)])return JSON.parse(P.getProperty(k)||'null'); const l=linhas(k)[acha(k)]; return l?JSON.parse(l[6]):null}
-function apagaL(k){const i=acha(k); if(i>0)aba(k).deleteRow(i+1); delete LIDO[k.slice(0,2)]}
+// O site não tem senha: o que sai ou é trocado vai para a aba Lixeira, para a equipe recuperar.
+function lixeira(k){const i=acha(k); if(i<1)return; const a=SpreadsheetApp.getActive(); (a.getSheetByName('Lixeira')||a.insertSheet('Lixeira')).appendRow([HOJE()].concat(linhas(k)[i]))}
+function apagaL(k){const i=acha(k); if(i>0){lixeira(k);aba(k).deleteRow(i+1)} delete LIDO[k.slice(0,2)]}
+// Limite por dia do que vem pelo site, porque qualquer pessoa com o endereço pode usar: protege a cota da IA e a planilha.
+const COTA={ia:40,muda:150};
+function cota(q){const h=HOJE(); let c=le('cota'); if(!c||c.d!==h)c={d:h}; c[q]=(c[q]||0)+1; if(c[q]>COTA[q])throw aviso('O limite de hoje acabou. Amanhã volta a funcionar.'); guarda('cota',c)}
 const saida=o=>ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 
 function meta(caminho,q){
@@ -23,7 +28,7 @@ function meta(caminho,q){
 }
 // Rode uma vez, depois de preencher as propriedades. Troca a chave curta pela da Página, que não vence em 60 dias, e apaga a curta.
 function instalar(){
-  const p=k=>{const v=(P.getProperty(k)||'').trim();if(!v)throw new Error('Falta preencher '+k);return v}; p('SENHA');
+  const p=k=>{const v=(P.getProperty(k)||'').trim();if(!v)throw new Error('Falta preencher '+k);return v};
   const longa=meta('oauth/access_token',{grant_type:'fb_exchange_token',client_id:p('META_ID'),client_secret:p('META_SEGREDO'),fb_exchange_token:p('META_CHAVE')}).access_token;
   // me/accounts esconde Página que está em portfólio empresarial, por isso o número direto
   const pg=meta(PAGINA,{fields:'access_token,instagram_business_account{id,username}',access_token:longa});
@@ -124,7 +129,7 @@ function perfil(u,cargo){
   const r=analisa(p), hist=((a&&a.hist)||[]).filter(h=>h.d!==hoje).concat({d:hoje,s:p.followers_count}).slice(-30);
   for(const x of r.top){const v=a&&(a.top||[]).find(t=>t.id===x.id); if(v&&v.como&&!v.como.falta)x.como=v.como; x.frase=x.frase.slice(0,90)}
   assiste(r.top,u); for(const x of r.top){delete x.video;const t=TEMAS.find(t=>t.id===x.tema);x.li=t?t.li:null}
-  const o={u,nome:(p.name||u).slice(0,60),cargo:cargo||'',...r,hist,cresceu:cresceu(hist,hoje),em:hoje}; guarda('p_'+u,o); return o;
+  const o={u,nome:(p.name||u).slice(0,60),foto:p.profile_picture_url||'',cargo:cargo||'',...r,hist,cresceu:cresceu(hist,hoje),em:hoje}; guarda('p_'+u,o); return o;
 }
 function varredura(){ // começa perfil novo até os 3 minutos e continua no horário seguinte
   const ini=Date.now(), hoje=HOJE(), trava=LockService.getScriptLock(); for(const [u,c] of le('lista')){ if(Date.now()-ini>18e4)return;
@@ -164,22 +169,20 @@ function projetoDoDia(){ // um por dia: a IA escolhe entre as mais bem avaliadas
   }finally{trava.releaseLock()}
 }
 const agenda=()=>linhas('c_').slice(1).map(l=>JSON.parse(l[6]));
-function marca(i){ // um item por dia: salvar de novo no mesmo dia troca o anterior
-  const c=(k,n)=>String(i[k]||'').trim().slice(0,n), d=c('d',10), t=c('t',80), x=new Date(d+'T12:00:00Z');
+function marca(i){ // um item por dia: salvar de novo no mesmo dia troca o anterior; `de` é o dia de onde o item saiu
+  const c=(k,n)=>String(i[k]||'').trim().slice(0,n), d=c('d',10), t=c('t',80), de=c('de',10), l=c('l',300), x=new Date(d+'T12:00:00Z');
   if(!/^\d{4}-\d\d-\d\d$/.test(d)||isNaN(x)||x.toISOString().slice(0,10)!==d||Math.abs(x-Date.now())>800*864e5)throw aviso('Confira a data.');
   if(!t)throw aviso('Escreva o título.'); if(acha('c_'+d)<0&&agenda().length>=300)throw aviso('O calendário chegou ao limite de 300 itens da equipe.');
-  guarda('c_'+d,{d,t,k:/^[a-z-]{3,30}$/.test(i.k)?i.k:'eu-amo-quixeramobim',f:c('f',60),g:c('g',300),c:c('c',600)});
+  if(l&&!/^https?:\/\/[^\s"'<>]+$/i.test(l))throw aviso('O link precisa começar com https://.');
+  lixeira('c_'+d); guarda('c_'+d,{d,t,l,k:/^[a-z-]{3,30}$/.test(i.k)?i.k:'eu-amo-quixeramobim',f:c('f',60),g:c('g',300),c:c('c',600)}); if(de&&de!==d)apagaL('c_'+de);
 }
 const tudo=()=>{const ps=(le('lista')||[]).map(l=>le('p_'+l[0])).filter(Boolean).map(({hist,...p})=>p);return {em:ps.map(p=>p.em||'').sort().pop()||null,perfis:ps,estudos:(le('estudos')||[]).map(i=>le('e_'+i)).filter(Boolean),agenda:agenda()}};
-function doGet(){return saida(tudo())}
+function doGet(e){return saida(e&&e.parameter&&e.parameter.projetos?{projetos:projetos()}:tudo())}
 function doPost(e){
-  const c=CacheService.getScriptCache(); let b={}; try{b=JSON.parse(e.postData.contents)}catch(x){}
-  const erros=+c.get('erros')||0; if(erros>=15)return saida({erro:'Muitas senhas erradas. Espere dez minutos.'});
-  const h=t=>Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,String(t),Utilities.Charset.UTF_8));
-  if(!P.getProperty('SENHA')||h(b.senha||'')!==h(P.getProperty('SENHA'))){c.put('erros',String(erros+1),600);return saida({erro:'Senha errada.'})}
+  let b={}; try{b=JSON.parse(e.postData.contents)||{}}catch(x){}
   const trava=LockService.getScriptLock(); if(!trava.tryLock(20000))return saida({erro:'Já tem uma análise rodando. Tente de novo em um minuto.'});
   try{
-    if(b.projetos)return saida({projetos:projetos()});
+    cota(b.projeto||b.link||b.video||b.imagens||b.perfil?'ia':'muda');
     if(b.projeto){const feito=transforma(b.projeto);return saida({projetos:projetos(),feito})}
     if(b.tirarProjeto){apagaL('j_'+b.tirarProjeto);return saida({projetos:projetos()})}
     if(b.link||b.video||b.imagens){const estudo=estuda(b);return saida({...tudo(),estudo})}

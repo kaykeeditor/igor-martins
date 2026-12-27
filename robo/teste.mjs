@@ -29,3 +29,11 @@ console.log('ok projetos');
 import {resumo} from './projetos.js';
 a.equal(resumo('INSTITUI O PROGRAMA MUNICIPAL "QUEM CUIDA", DESTINADO ÀS MÃES NO ÂMBITO DO MUNICÍPIO DE NOVA CRUZ/RN E DÁ OUTRAS PROVIDÊNCIAS.','Nova Cruz','RN'),'Institui o programa municipal "Quem Cuida", destinado às mães.');
 a.equal(resumo('Institui, no âmbito do Município de Natal, o “Selo Azul”.','Natal','RN'),'Institui o “Selo Azul”.');
+const identifica=new Function(fs.readFileSync(new URL('../site/colar.js',import.meta.url),'utf8')+';return identifica')(), H='2026-12-27'; // domingo
+for(const [t,e] of [
+ ['Missa de Santo Antônio dia 13/06, vídeo de 30 segundos',{d:'2027-06-13',f:'Vídeo, 30 segundos',t:'Missa de Santo Antônio'}],
+ ['Evento: Cavalgada da Várzea Grande\nData: 5 de janeiro de 2027\nFormato: carrossel',{d:'2027-01-05',f:'Carrossel',t:'Cavalgada da Várzea Grande'}],
+ ['https://www.instagram.com/reel/DAbc12/',{l:'https://www.instagram.com/reel/DAbc12/'}],
+ ['Visita à feira amanhã',{d:'2026-12-28',t:'Visita à feira'}],['Reunião na sexta-feira',{d:'2027-01-01',t:'Reunião'}],
+ ['Sessão 31/02',{t:'Sessão'}],['Entrega 28.12.26',{d:'2026-12-28',t:'Entrega'}],['Reunião dia 5',{d:'2027-01-05',t:'Reunião'}],['',{}]])a.deepEqual(identifica(t,H),e,t);
+console.log('ok texto colado');

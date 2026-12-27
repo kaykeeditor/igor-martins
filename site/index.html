@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FF6002">
-<title>Igor Martins: calendário, referências, projetos e marca</title>
+<title>Igor Martins: operação</title>
 <meta name="description" content="Calendário de postagens, referências do mundo parlamentar e identidade visual do vereador Igor Martins.">
 <link rel="icon" href="img/chapeu.webp">
 <link rel="preload" href="fonte/poppins-semibold.ttf" as="font" type="font/ttf" crossorigin>
@@ -17,57 +17,19 @@
 :root{--la:#FF6002;--am:#FEB31C;--ve:#F61C1C;--ink:#33170A;color-scheme:light;--bg:#fff;--cr:#FEF8EE;--tx:#33170A;--t2:#74513F;--lk:#B83A00}
 :root[data-tema=escuro]{color-scheme:dark;--bg:#1B0F09;--cr:#2C1A11;--tx:#FBEFE2;--t2:#D0B6A5;--lk:#FF9C61}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{font:400 17px/1.55 Poppins,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
 h1,h2,h3{font-weight:600;line-height:1.12;text-wrap:balance;letter-spacing:-.015em}
-h2{font-size:clamp(30px,4.4vw,48px)}
 h3{font-size:23px}
 a{color:var(--lk)}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 :focus-visible{outline:3px solid var(--tx);outline-offset:3px}
 .w{max-width:1180px;margin:auto;padding:0 24px}
-section{padding:88px 0}
-.ld{max-width:58ch;margin-top:14px;color:var(--t2)}
-nav{position:sticky;top:0;z-index:5;background:var(--la)}
-nav .w{display:flex;gap:28px;align-items:center;height:60px}
-nav img{height:34px;margin-right:auto;display:block}
-nav a,nav button{color:var(--ink);font-weight:500;font-size:16px;text-decoration:none;padding:10px 0}
-nav button{padding:10px 0;font-weight:500;font-size:16px}
-nav a:hover,nav button:hover{text-decoration:underline;text-underline-offset:5px}
-.topo{background:var(--la);padding:40px 0 64px}
-.topo .w{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}
-.topo .lg{width:100%;max-width:560px;display:block}
-.prox{background:#FEF8EE;color:var(--ink);display:grid;grid-template-columns:132px 1fr}
-.prox img{width:100%;height:auto;aspect-ratio:1}
-.prox div{padding:20px 22px}
-.prox p{color:#74513F;font-size:16px}
-.topo h1{font-size:clamp(27px,3vw,36px);margin-bottom:22px;color:var(--ink)}
-.bt{display:inline-block;background:var(--ink);color:#fff;font-weight:500;padding:12px 20px;text-decoration:none;margin-top:20px}
-.bt:hover{background:#000}
 .bt.c{background:var(--la);color:var(--ink)}.bt.c:hover{background:var(--am)}
-.tira{display:block;width:100%;aspect-ratio:10/1;object-fit:cover}
-.cal{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;margin-top:36px;align-items:start}
-.mes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.mes button{padding:10px 18px;font-weight:500;background:var(--cr)}
-.mes button[aria-pressed=true]{background:var(--tx);color:var(--bg)}
-.g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.g span{font-size:14px;color:var(--t2);text-align:center;padding-bottom:2px}
-.g div,.g button{aspect-ratio:1;background:var(--cr);position:relative;font-size:16px;text-align:left}
-.g div{padding:6px 9px;color:var(--t2)}
-.g button img{width:100%;height:100%;display:block}
-.g button b{position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-weight:500;font-size:14px;line-height:1;padding:5px 7px}
-.g button[aria-pressed=true]{outline:4px solid var(--tx);outline-offset:0;z-index:1}
-.g .hj{box-shadow:inset 0 0 0 3px var(--la)}
-.det{position:sticky;top:84px}
 .det .dt{color:var(--t2)}
-.det h3{font-size:30px;margin:2px 0 6px}
 .det blockquote{background:var(--am);color:var(--ink);padding:20px 22px;font-size:21px;line-height:1.35;font-weight:500;margin:18px 0 0}
 .det h4{font-weight:600;font-size:17px;margin:18px 0 2px}
 .cp{font-weight:500;color:var(--lk);text-decoration:underline;text-underline-offset:4px;padding:10px 0}
 .av{background:var(--cr);padding:12px 16px;margin-top:18px;font-size:16px}
-.dts{margin-top:44px;display:flex;flex-wrap:wrap;gap:8px 32px;padding:0;list-style:none}
-.dts b{font-weight:600}
-#referencias{background:var(--cr)}
 .rf{list-style:none;padding:0;margin-top:40px}
 .rf li{display:grid;grid-template-columns:230px 1fr 300px;gap:28px;padding:16px 0;align-items:center}
 .rf .q b{display:block;font-weight:600}.rf .q span{color:var(--t2);font-size:15px}
@@ -79,19 +41,13 @@ nav a:hover,nav button:hover{text-decoration:underline;text-underline-offset:5px
 .li{font-size:16px}
 .tr{display:grid;grid-template-columns:1fr 1.6fr;gap:56px;margin-top:64px}
 .tr dt{font-weight:600}.tr dd{margin:0 0 18px;color:var(--t2)}
-.sb2{margin-top:64px}
 .tm{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:20px 56px;margin-top:22px}
 .tm b{font-weight:600}.tm span{color:var(--t2)}
-.pf{columns:3;column-gap:40px;padding:0;list-style:none;margin:20px 0 26px}
-.pf li{break-inside:avoid;padding:5px 0;display:flex;gap:12px;align-items:baseline}
-.pf a{margin-right:auto}.pf small{font-size:14px;color:var(--t2)}
 .esc:not([hidden]){display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin:26px 0 30px}.esc label{font-weight:500}
 .esc select{display:block;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--t2);padding:11px 12px;margin-top:4px;max-width:100%}.esc button{padding:12px 0;text-decoration:underline;color:var(--t2)}
 .fm{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:12px;align-items:end;margin-top:26px}.fm label{font-weight:500;font-size:16px}
-#fc{grid-template-columns:minmax(0,1fr);margin-top:14px}.g .vazio{padding:6px 9px;color:var(--t2);display:block}.g .vazio:hover,.g .vazio[aria-pressed=true]{background:var(--am);color:var(--ink)}.det .ed{text-decoration:underline;margin:18px 24px 0 0;padding:8px 0}
 .fm input,.fm select,.fm textarea{display:block;width:100%;font:inherit;font-weight:400;color:var(--tx);background:var(--bg);border:1px solid var(--t2);padding:11px 12px;margin-top:4px}
 @media(min-width:861px){#fe{grid-template-columns:1fr 1fr}#fe .bt{justify-self:start}}
-.fm .bt{margin:0;padding:13px 20px}.fm .bt:disabled{opacity:.55;cursor:wait}#am,#em,#cm{margin-top:12px;min-height:1.6em}
 .rel{padding:28px 0;display:grid;grid-template-columns:1fr 1.5fr;gap:14px 56px}
 .rel h4{font-size:20px;font-weight:600;line-height:1.3;margin-bottom:8px}.rel dt{font-weight:600;margin-top:12px}.rel dt:first-child{margin-top:0}.rel dd{margin:0}.rel p{color:var(--t2)}
 .rel .id{background:var(--am);color:var(--ink);padding:14px 18px;margin-top:16px}
@@ -100,7 +56,7 @@ nav a:hover,nav button:hover{text-decoration:underline;text-underline-offset:5px
 .rt{border-top:1px solid color-mix(in srgb,var(--t2) 40%,transparent)}.rt summary{cursor:pointer;font-weight:600;font-size:19px;padding:16px 0}.rt summary small{font-weight:400;font-size:15px;color:var(--t2);margin-left:12px}.rt>:not(summary){margin-bottom:20px}.rt .rel{padding:0}
 .rel blockquote,.pj blockquote{background:var(--am);color:var(--ink);padding:18px 22px;font-size:20px;line-height:1.35;font-weight:500;margin:0 0 6px}
 .pj h3{font-size:clamp(28px,4vw,40px);line-height:1.12;margin:4px 0 20px;max-width:22ch}.pj blockquote{max-width:46ch}.pj .dt{color:var(--t2)}.pj .rel{grid-template-columns:1.3fr 1fr}.pj .id{background:var(--cr);padding:16px 20px;margin-bottom:26px}
-.mi{white-space:pre-line;max-width:72ch}#fp{grid-template-columns:minmax(0,320px) auto;justify-content:start}
+.mi{white-space:pre-line;max-width:72ch}
 .lz{list-style:none;padding:0;margin:8px 0 10px}.lz li{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:16px 0}.lz b{font-weight:500;display:block;max-width:70ch}.lz small{font-size:15px;color:var(--t2)}.lz .bt{margin:0}.bt:disabled{opacity:.55;cursor:wait}
 .nt{font-size:15px;color:var(--t2);max-width:75ch;margin-top:36px}
 .lgs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:36px}
@@ -125,62 +81,141 @@ footer a{color:#fff}
 #msg{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:12px 20px;transition:transform .2s;z-index:9}
 #msg.on{transform:translate(-50%,0)}
 @media(max-width:860px){
- body{font-size:16px}section{padding:60px 0}.w{padding:0 18px}
- nav .w{gap:7px}nav img,nav button span{display:none}nav button{text-transform:capitalize}nav .w{justify-content:space-between}nav a,nav button{font-size:clamp(12.5px,3.55vw,15px)}
- .topo{padding:24px 0 40px}.topo .w,.cal,.tr{grid-template-columns:minmax(0,1fr);gap:32px}
- .topo .lg{max-width:300px;margin:auto}
- .prox{grid-template-columns:96px 1fr}
- .g{gap:4px}.g button b{font-size:12px;padding:3px 5px}.g div{padding:3px 6px;font-size:14px}
- .det{position:static}.det h3{font-size:26px}
- .lz li,.pj .rel,#fp{grid-template-columns:minmax(0,1fr);gap:12px}.lz .bt{justify-self:start}
- .rf li{grid-template-columns:1fr;gap:6px;padding:18px 0}.tm,.rel,.fm{grid-template-columns:minmax(0,1fr)}.pf{columns:1}
+ body{font-size:16px}.w{padding:0 18px}
+ .lz li,.pj .rel {grid-template-columns:minmax(0,1fr);gap:12px}.lz .bt{justify-self:start}
+ .rf li{grid-template-columns:1fr;gap:6px;padding:18px 0}.tm,.rel,.fm{grid-template-columns:minmax(0,1fr)}
  .lgs,.ft{grid-template-columns:1fr}.lgs div{padding:32px}
  .co{grid-template-columns:repeat(2,1fr)}.co button{height:130px}
- .ic{grid-template-columns:repeat(3,minmax(0,1fr))}.mes button{padding:10px 12px}
+ .ic{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#msg{transition:none}}
+/* As animações não olham prefers-reduced-motion de propósito: o Windows da equipe vem com ele ligado e o pedido foi ver o movimento. */
+html{scrollbar-gutter:stable;scrollbar-color:var(--la) var(--bg)}html:has(dialog[open]){overflow:hidden}
+h1,h2,.cx{text-transform:uppercase}h2{font-size:clamp(27px,4vw,44px)}
+section{padding:64px 0 88px}section[hidden]{display:none}.ld{max-width:58ch;margin-top:14px;color:var(--t2)}.sb2{margin-top:64px}
+nav{position:sticky;top:0;z-index:5;background:var(--la)}
+nav .w{display:flex;gap:26px;align-items:center;min-height:66px}
+.nome{display:flex;align-items:center;gap:12px;margin-right:auto;padding:6px 0}.nome .n{height:34px;display:block}
+.op .ro{height:clamp(150px,29vh,250px);display:block;margin:0 auto 10px;will-change:transform,opacity}
+nav a,nav button{color:var(--ink);font-weight:500;font-size:16px;text-decoration:none;padding:10px 0}
+nav a:hover,nav button:hover,nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.topo{background:var(--la);padding:26px 0 44px;overflow:hidden}
+.topo .w{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.topo .lg{width:100%;max-width:540px;display:block}
+.op{container-type:inline-size}.op h1{font-size:18.55cqi;line-height:1;letter-spacing:-.02em;margin:0 0 14px -.05em;color:var(--ink);white-space:nowrap}
+.prox{background:#FEF8EE;color:var(--ink);display:grid;grid-template-columns:132px 1fr;align-items:center;border:3px solid var(--ink);border-radius:26px;overflow:hidden;width:100%;text-align:left}
+.prox img{width:100%;height:100%;min-height:132px;object-fit:cover;display:block}.prox div{padding:18px 22px}.prox p{color:#74513F;font-size:16px}.prox h2{font-size:clamp(19px,2vw,24px);line-height:1.2;margin:3px 0 5px}
+.bt{display:inline-block;background:var(--ink);color:#fff;font-weight:500;padding:13px 24px;text-decoration:none;border-radius:28px;transition:background .2s,box-shadow .2s}
+.bt:hover{background:#000}.bt.c{background:var(--la);color:var(--ink)}.bt.c:hover{background:var(--am)}
+.dois{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.bt.v{background:#FEF8EE;color:var(--ink)}.bt.v:hover{background:var(--am)}
+.tira{display:grid;grid-template-columns:repeat(10,1fr);background:var(--la)}.tira img{width:100%;height:auto;display:block}
+/* Ícone que sobe: devagar, com um leve desfoque só na vertical */
+.so img,.tira img,.ic img{transition:transform .45s ease-out,box-shadow .45s ease-out}
+.so:hover img,.tira img:hover,.ic img:hover{transform:translateY(-6px);box-shadow:0 10px 16px -10px rgb(0 0 0/.5);animation:borra .45s ease-out;position:relative;z-index:2}
+@keyframes borra{0%,100%{filter:none}15%,60%{filter:url(#mb1)}}
+.bio{display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:center}.bio img{width:100%;display:block}.bio p{margin-top:16px;max-width:62ch}.bio .f{font-size:clamp(20px,2.3vw,26px);line-height:1.35;font-weight:500;max-width:34ch}
+/* Pop-ups */
+dialog{margin:auto;border:0;padding:30px 32px 32px;width:min(640px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;border-radius:28px;background:var(--bg);color:var(--tx);box-shadow:0 0 0 2px var(--la),0 0 26px rgb(255 96 2/.75),0 0 90px rgb(255 96 2/.42);scrollbar-width:thin}
+dialog::backdrop{background:rgb(0 0 0/.58);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+dialog[open]{animation:abre .3s cubic-bezier(.2,.9,.3,1.1)}dialog[open]::backdrop{animation:veu .3s}
+@keyframes abre{from{opacity:0;transform:translateY(22px) scale(.96)}}@keyframes veu{from{opacity:0}}
+dialog h2{font-size:clamp(21px,3vw,28px);padding-right:96px}.x{position:absolute;right:22px;top:20px;padding:9px 18px;border-radius:22px;background:var(--cr);font-weight:500;font-size:15px}.x:hover{background:var(--am);color:var(--ink)}
+#jc{width:min(780px,calc(100vw - 28px),calc((100dvh - 210px)*1.12))}
+/* Calendário com moldura de folhinha */
+.folha{border-radius:26px;background:var(--cr);max-width:780px;margin:44px auto 0;position:relative}
+#jc .folha{margin-top:34px}.folha::before,.folha::after{content:"";position:absolute;top:-11px;width:9px;height:26px;border-radius:5px;background:var(--t2)}.folha::before{left:17%}.folha::after{right:17%}
+.fc{display:flex;align-items:center;justify-content:space-between;background:var(--la);color:var(--ink);border-radius:26px 26px 0 0;padding:18px 16px 12px}.fc b{font-weight:600;font-size:clamp(19px,3vw,28px);text-transform:uppercase}.fc button{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}.fc button:disabled{opacity:.3;cursor:default}.fc svg{width:20px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;padding:14px}
+.g span{font-size:13px;font-weight:500;color:var(--t2);text-align:center;text-transform:uppercase}
+.g div,.g button{aspect-ratio:1;background:var(--bg);position:relative;font-size:16px;text-align:left;border-radius:13px}
+.g div,.g .vazio{padding:6px 10px;color:var(--t2);display:flex;align-items:flex-start}.g button img{width:100%;height:100%;display:block;border-radius:13px}
+.g button b{position:absolute;left:0;top:0;z-index:3;background:var(--ink);color:#fff;font-weight:500;font-size:14px;line-height:1;padding:6px 8px;border-radius:13px 0 10px 0}
+.g .vazio:hover{background:var(--am);color:var(--ink)}.g .hj{box-shadow:0 0 0 3px var(--am)}
+.dt2{background:color-mix(in srgb,var(--la) 16%,var(--bg))!important}.dt2 i{position:absolute;inset:26% 0 0;margin:auto;width:52%;height:52%;color:var(--la)}.vazio.dt2:hover i{color:var(--ink)}
+.g i,.dd i{background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;display:block}
+.g .sl{position:absolute;right:5px;bottom:5px;z-index:3;width:32%;aspect-ratio:1;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;padding:0;font-size:0}.g .sl i{width:62%;height:62%}
+.pub{text-align:center;font-size:14px;color:var(--t2);opacity:.8;margin-top:16px}
+.dd{display:flex;gap:16px;align-items:center;background:var(--cr);border-radius:18px;padding:14px 18px;margin:16px 0 0}.dd i{flex:none;width:44px;height:44px;color:var(--la)}.dd b{font-weight:600}.dd p{font-size:16px}
+#det .cab{display:flex;gap:18px;align-items:center;padding-right:90px}#det .ic1{flex:none;width:92px;border-radius:20px}#det h2{margin:4px 0 6px;padding:0}.det blockquote,.rel blockquote,.pj blockquote,.id,.av{border-radius:18px}
+.p span{opacity:0;transform:translateY(.5em);display:inline-block;filter:blur(4px)}.p.on span{opacity:1;transform:none;filter:none;transition:opacity .3s,transform .35s,filter .3s;transition-delay:calc(var(--n)*70ms)}
+#fc{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}#fc .t{grid-column:1/-1}#fe,#fa{grid-template-columns:minmax(0,1fr)}.fm .bt{margin:0;justify-self:start}.fm .bt:disabled{opacity:.55;cursor:wait}
+.fm input,.fm select,.fm textarea,.esc select{border-radius:14px}
+.cola{background:var(--cr);border-radius:18px;padding:14px 18px 16px;margin-top:18px}.cola label{font-weight:500;font-size:16px}.cola textarea{display:block;width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--t2);border-radius:14px;padding:10px 12px;margin:4px 0 10px}dialog>a{display:inline-block;padding:10px 0 0}.cola .bt{padding:9px 20px}.cola p{font-size:15px;color:var(--t2);margin-top:8px}.cola p:empty{display:none}
+/* Referências */
+.ce{text-align:center}.ce .ld{margin-inline:auto}
+.cxs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}.cxs a,.cxs button{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:190px;text-align:left;text-decoration:none;color:var(--ink);background:var(--la);border-radius:26px;padding:24px 26px;transition:box-shadow .25s,translate .25s}.cxs>:nth-child(2){background:var(--am)}.cxs a:last-child{background:#FEF8EE;border:3px solid var(--la)}
+.cxs b{font-weight:600;font-size:clamp(21px,2.3vw,27px);line-height:1.15;text-transform:uppercase}.cxs span{font-size:16px}.cxs>:hover{translate:0 -5px;box-shadow:0 0 30px rgb(255 96 2/.5)}
+.rf .bar,.ba{border-radius:0 5px 5px 0}
+/* Relatório */
+.volta{display:inline-block;margin-bottom:18px;padding:6px 0}.abas{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}.abas button{padding:11px 22px;border-radius:26px;background:var(--cr);font-weight:500}.abas [aria-pressed=true]{background:var(--la);color:var(--ink)}
+.fo{flex:none;width:var(--t,52px);height:var(--t,52px);border-radius:50%;overflow:hidden;background:var(--am);color:var(--ink);display:grid;place-items:center;font-weight:600;font-size:calc(var(--t,52px)*.34);position:relative}.fo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:32px}.gal button{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:18px;background:var(--cr);line-height:1.25;font-size:16px}.gal button:hover{box-shadow:0 0 0 2px var(--la)}.gal b{font-weight:600;display:block}.gal small{font-size:14px;color:var(--t2)}
+.grs{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;margin-top:48px}.gr h3{font-size:20px}.gr>p{font-size:15px;color:var(--t2);margin:4px 0 14px}.gr ul{list-style:none;padding:0}.gr li{display:grid;grid-template-columns:minmax(0,130px) 1fr 84px;gap:12px;align-items:center;font-size:15px;padding:5px 0}.gr li>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gr li b{white-space:nowrap;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.gr li:hover{background:var(--cr)}
+.ba{display:block;height:14px;min-width:2px;background:var(--la)}
+.rk{list-style:none;padding:0;margin-top:20px}.rk li{padding:22px 0;border-top:1px solid color-mix(in srgb,var(--t2) 35%,transparent);display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);gap:8px 20px;align-items:start}.rk h4{font-weight:600;font-size:19px;line-height:1.3}.rk .nu{font-size:26px;font-weight:600;line-height:1.2;margin-top:8px}.rk small{font-size:15px;color:var(--t2);display:block}.rk .ba{margin:8px 0 5px}
+.id{background:var(--am);color:var(--ink);padding:14px 18px}.id b{display:block;font-weight:600}.rk details{grid-column:2/-1}.rk summary{cursor:pointer;font-weight:500;color:var(--lk);padding:6px 0}.rk dl{columns:2;column-gap:40px}.rk dt{font-weight:600}.rk dd{margin:0 0 12px;break-inside:avoid}
+.pe{display:flex;gap:20px;align-items:center;margin:26px 0 10px}.pe h3{font-size:26px}.pe p{color:var(--t2)}
+#msg{border-radius:26px;border:0;margin:0;top:auto;right:auto;opacity:0;pointer-events:none}#msg.on{opacity:1}#t-marca .bt{margin-top:22px}.lgs div,.ic img,.co button{border-radius:20px}.co{gap:8px}footer a{color:#fff}
+@media(max-width:860px){
+ section{padding:44px 0 64px}nav .w{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:0 6px;padding-block:6px 4px}.nome{grid-column:1/5;margin:0}.nome .n{height:27px}.op .ro{height:150px}#tema{grid-area:1/5;justify-self:end}nav a,nav button{font-size:clamp(12.5px,3.5vw,15px)}
+ nav .w>a:not(.nome){grid-row:2}#tema span{display:none}#tema{text-transform:capitalize}
+ .topo{padding:26px 0 36px}.topo .w,.bio,.grs{grid-template-columns:minmax(0,1fr);gap:30px}.topo .lg{max-width:270px;margin:auto}.prox{grid-template-columns:96px 1fr}.prox div{padding:14px 16px}.tira{grid-template-columns:repeat(5,1fr)}.bio img{max-width:190px}
+ dialog{padding:24px 18px 22px;border-radius:24px}.x{right:14px;top:16px}#jc{width:calc(100vw - 20px)}.g{gap:4px;padding:8px}.g span{font-size:11px}.g div,.g .vazio{padding:3px 6px;font-size:14px}.g div,.g button,.g button img{border-radius:9px}.g button b{font-size:11.5px;padding:4px 5px;border-radius:9px 0 7px 0}
+ #fc,.cxs{grid-template-columns:minmax(0,1fr)}.cxs a,.cxs button{min-height:130px}.rk li{grid-template-columns:44px minmax(0,1fr)}.rk .id,.rk details{grid-column:1/-1}.rk dl{columns:1}.gr li{grid-template-columns:minmax(0,104px) 1fr 80px}#det .ic1{width:70px}#det .cab{padding:44px 0 0}
+}
 </style>
 </head>
 <body>
-<nav aria-label="Principal"><div class="w"><img src="img/nome-uma-cor-branca.svg" alt="Igor Martins"><a href="#calendario">Calendário</a><a href="#referencias">Referências</a><a href="#projetos">Projetos</a><a href="#marca">Marca</a><button id="tema">Escuro</button></div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="mb1" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="0 1.3"/></filter></svg>
+<nav aria-label="Principal"><div class="w"><a class="nome" href="#inicio" aria-label="Igor Martins, início"><img class="n" src="img/nome-uma-cor-branca.svg" alt=""></a><a href="#inicio">Início</a><a href="#calendario">Calendário</a><a href="#referencias">Referências</a><a href="#projetos">Projetos</a><a href="#marca">Marca</a><button id="tema">Escuro</button></div></nav>
 <main>
+<div id="t-inicio">
 <div class="topo"><div class="w">
  <img class="lg" src="img/logo-colorida-para-fundo-laranja.svg" alt="Vereador Igor Martins, História e Renovação!">
- <div><h1>Calendário, referências e marca</h1><div class="prox" id="prox"></div><a class="bt" href="#calendario">Abrir o calendário</a></div>
+ <div class="op"><img class="ro" id="ro" src="img/rosto-branco.svg" alt=""><h1>Operação</h1><button class="prox so" id="prox"></button><div class="dois"><button class="bt" id="abreCal">Abrir o calendário</button><a class="bt v" href="#marca">Identidade visual</a></div></div>
 </div></div>
-<img class="tira" src="img/barra-junta.svg" alt="">
+<div class="tira" id="tira"></div>
+<section><div class="w bio">
+ <img src="img/rosto-bio.svg" alt="Desenho do rosto de Igor Martins">
+ <div><h2>Quem é Igor Martins</h2>
+ <p class="f">Dentista, filho de Quixeramobim e vereador que trabalha perto das pessoas.</p>
+ <p>Igor Costa Martins atendeu na cidade e na zona rural e coordenou o Centro de Especialidades Odontológicas do município. É filho de Ana Costa Martins e do professor Osvaldo Martins, que foi vereador e prefeito.</p>
+ <p>Pelo PSB, presidiu a Câmara Municipal de 2023 a 2026. Nesse período nasceram a Procuradoria Especial da Mulher, a Sala do Empreendedor, com o Sebrae, e a Câmara Mirim.</p>
+ <p>Como vereador de Quixeramobim, ele busca uma cidade mais bem planejada com a população: ouvir cada comunidade, levar o pedido adiante e voltar para prestar contas. Água, produção no campo, emprego, mulheres, jovens e cultura são os assuntos que mais acompanha.</p></div>
+</div></section>
+</div>
 
-<section id="calendario"><div class="w">
- <h2>Calendário de postagens</h2>
- <p class="ld">Toque em um dia com ícone para ver a primeira frase, como gravar e o vídeo que serviu de referência. Toque em um dia vazio para colocar um item.</p>
- <div class="cal"><div><div class="mes" id="mes"></div><div class="g" id="g"></div></div><div class="det"><div id="det" aria-live="polite"></div>
- <div id="mais" hidden><p class="dt" id="md"></p><h3>Item no calendário</h3>
- <form class="fm" id="fc"><input name="d" type="hidden"><label>Título<input name="t" required maxlength="80" placeholder="Visita à feira"></label><label>Formato<input name="f" maxlength="60" placeholder="Vídeo, 30 segundos"></label><label>Ícone<select name="k"></select></label><label>Primeira frase<input name="g" maxlength="300"></label><label>Como gravar<textarea name="c" rows="3" maxlength="600"></textarea></label><label>Senha da equipe<input name="senha" type="password" required autocomplete="current-password"></label><button class="bt c">Salvar no calendário</button></form><p id="cm" role="status"></p>
- <button class="ed" id="fecha">Cancelar</button><button class="ed" id="tiraItem">Tirar do calendário</button><p class="av">O calendário é público. Não escreva nada que não possa ser divulgado.</p></div></div></div>
- <ul class="dts" aria-label="Datas para preparar depois"><li><b>8 de março</b> Dia da Mulher</li><li><b>13 de março</b> Antônio Conselheiro</li><li><b>19 de março</b> São José</li><li><b>25 de março</b> Data Magna do Ceará</li><li><b>13 de junho</b> Santo Antônio</li><li><b>14 de agosto</b> Aniversário da cidade</li></ul>
+<section id="t-calendario" hidden><div class="w">
+ <div class="ce"><h2>Calendário de postagens</h2>
+ <p class="ld p">Toque em um dia com ícone para ver a primeira frase, como gravar e o vídeo que serviu de referência. Toque em um dia vazio para adicionar um item.</p></div>
+ <div id="lugar"><div id="cal"><div class="folha"><div class="fc"><button id="ant" aria-label="Mês anterior"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button><b id="mes" aria-live="polite"></b><button id="seg" aria-label="Próximo mês"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4 6 6-6 6"/></svg></button></div><div class="g" id="g"></div></div>
+ <p class="pub">O calendário é público. Não escreva nada que não possa ser divulgado.</p></div></div>
 </div></section>
 
-<section id="referencias"><div class="w">
- <h2>O que está rendendo entre parlamentares</h2>
- <p class="ld">A barra mostra quantas vezes o vídeo passou do normal daquele perfil. Assim dá para comparar um vereador do interior com um deputado famoso.</p>
- <div id="ig" hidden><h3 class="sb2">O que bombou no Instagram</h3><p class="ld" id="igd"></p>
- <form class="fm" id="fa"><label>Analisar perfil do Instagram<input name="perfil" required placeholder="@domingosneto" autocapitalize="none" spellcheck="false"></label><label>Cargo, se for novo<input name="cargo" placeholder="vereadora, CE" maxlength="60"></label><label>Senha da equipe<input name="senha" type="password" required autocomplete="current-password"></label><button class="bt c">Analisar</button></form><p id="am" role="status"></p>
- <div class="esc"><label>Ver relatório de <select id="igs"></select></label><button id="tirar" type="button">Tirar da lista</button></div>
- <div id="igr" aria-live="polite"></div>
- <h3 class="sb2">Estudar um post</h3><p class="ld">Cole o link de um vídeo, foto ou carrossel. No carrossel, todas as telas são lidas e cada dica vira um roteiro para o Igor gravar. Se o Instagram não liberar, envie o vídeo ou os prints.</p>
- <form class="fm" id="fe"><label>Link do post no Instagram<input name="link" type="url" placeholder="https://www.instagram.com/p/"></label><label>Ou envie o vídeo ou as imagens, até 36 MB<input name="video" type="file" multiple accept="video/mp4,video/quicktime,video/webm,image/jpeg,image/png,image/webp"></label><label>@ de quem postou<input name="perfil" required placeholder="@domingosneto" autocapitalize="none" spellcheck="false"></label><label>Senha da equipe<input name="senha" type="password" required autocomplete="current-password"></label><button class="bt c">Estudar</button></form><p id="em" role="status"></p>
- <div class="esc" id="ee" hidden><label>Ver estudo de <select id="es"></select></label><button id="apaga" type="button">Apagar estudo</button></div>
- <div id="er" aria-live="polite"></div>
- <h3 class="sb2">Quem mais cresceu</h3><ol class="cr" id="igc"></ol></div>
- <div id="auto" hidden><h3 class="sb2">Temas que mais renderam</h3><ul class="tm" id="tm"></ul></div>
- <h3 class="sb2">Destaques do Instagram em dezembro</h3><ol class="rf" id="rf"></ol>
+<section id="t-referencias" hidden><div class="w">
+ <div class="ce"><h2>O que está rendendo entre os perfis parlamentares</h2>
+ <p class="ld p">A barra mostra quantas vezes o vídeo passou do normal daquele perfil. Assim dá para comparar um vereador do interior com um deputado famoso.</p></div>
+ <div class="cxs"><button data-j="jb"><b>O que mais bombou no Instagram</b><span id="igd">Analise um perfil e veja o que rendeu.</span></button><button data-j="je"><b>Estudar um post</b><span>Cole um link e receba o roteiro para o Igor gravar.</span></button><a href="#relatorio"><b>Relatório geral</b><span>O que deu certo em todos os perfis, com uma ideia para o Igor em cada post.</span></a></div>
+ <h3 class="sb2 cx">Destaques de dezembro</h3><ol class="rf" id="rf"></ol>
  <p class="nt">Nos relatórios, o normal é a mediana dos até 40 posts mais recentes do perfil. Os destaques de dezembro foram lidos em 23/12/2026, e neles o normal é a mediana dos 15 a 18 vídeos que aparecem primeiro no perfil. O tema de cada post vem da legenda. Perfis escolhidos por alcance e por semelhança, de partidos variados: a lista mostra números, não apoio político. No primeiro semestre, 16 dos 100 políticos mais influentes do Instagram eram vereadores, segundo o <a href="https://static.poder360.com.br/uploads/2026/07/zeeng-politicos-mais-influentes-2026.pdf" rel="noopener" target="_blank">estudo da Zeeng</a>.</p>
 </div></section>
 
-<section id="projetos"><div class="w">
+<section id="t-relatorio" hidden><div class="w">
+ <a class="volta" href="#referencias">Voltar às referências</a>
+ <h2>Relatório geral</h2><p class="ld" id="rd">Carregando a leitura do Instagram.</p>
+ <div class="abas" id="abas" role="group" aria-label="Parte do relatório"><button data-a="certo">O que deu certo</button><button data-a="perfil">Por perfil</button><button data-a="estudo">Posts estudados</button></div>
+ <div id="a-certo"><div class="gal" id="gal"></div>
+  <div class="grs"><div class="gr"><h3>Público mais ativo</h3><p>Visualizações de um vídeo comum para cada 100 seguidores.</p><ul id="g1"></ul></div><div class="gr"><h3>Maior salto</h3><p>Quantas vezes o melhor post passou do normal do perfil.</p><ul id="g2"></ul></div><div class="gr" id="gc" hidden><h3>Quem mais cresceu</h3><p>Crescimento de seguidores, em porcentagem, na última semana.</p><ul id="g3"></ul></div></div>
+  <h3 class="sb2 cx">Os posts que mais deram certo</h3><div class="abas" id="por" role="group" aria-label="Ordenar por"><button data-c="eng">Engajamento</button><button data-c="comentarios">Comentários</button><button data-c="curtidas">Curtidas</button><button data-c="vis">Visualizações</button></div>
+  <ol class="rk" id="rk"></ol><button class="cp" id="rmais" hidden>Mostrar mais</button>
+  <div id="auto" hidden><h3 class="sb2 cx">Temas que mais renderam</h3><ul class="tm" id="tm"></ul></div></div>
+ <div id="a-perfil" hidden><div class="esc"><label>Ver relatório de <select id="igs"></select></label><button id="tirar" type="button">Tirar da lista</button></div><div id="igr" aria-live="polite"></div></div>
+ <div id="a-estudo" hidden><div class="esc" id="ee" hidden><label>Ver estudo de <select id="es"></select></label><button id="apaga" type="button">Apagar estudo</button></div><div id="er" aria-live="polite"></div></div>
+</div></section>
+
+<section id="t-projetos" hidden><div class="w">
  <h2>Analisador de projetos</h2>
  <p class="ld">Leis já aprovadas em outras cidades, refeitas para Quixeramobim com autoria do vereador Igor Martins. Cada projeto sai com minuta, plano para começar e roteiro de vídeo.</p>
- <form class="fm" id="fp"><label>Senha da equipe<input name="senha" type="password" required autocomplete="current-password"></label><button class="bt c">Abrir os projetos do Igor</button></form><p id="pm" role="status"></p>
+ <p id="pm" role="status" style="margin-top:18px"></p>
  <div id="pa" hidden><div class="esc"><label>Ver projeto <select id="ps"></select></label><button id="ptira" type="button">Apagar projeto</button></div><div id="pr" aria-live="polite"></div></div>
  <h3 class="sb2">Escolher uma lei para transformar</h3><p class="ld" id="pd">Carregando a lista.</p>
  <div class="esc" id="pf" hidden><label>Assunto <select id="pt"></select></label></div>
@@ -188,7 +223,7 @@ footer a{color:#fff}
  <p class="nt">O robô lê todo dia uma parte das câmaras que publicam as leis no SAPL, sistema público do Interlegis. Câmaras com sistema próprio, como a de Quixeramobim, ainda não entram. Os projetos são escritos por IA: antes de protocolar, passe pela assessoria jurídica e veja se a cidade já tem lei parecida.</p>
 </div></section>
 
-<section id="marca"><div class="w">
+<section id="t-marca" hidden><div class="w">
  <h2>Identidade visual</h2>
  <p class="ld">Tudo em PNG transparente, PDF e SVG. O PDF e o SVG podem crescer sem perder qualidade.</p>
  <a class="bt c" href="marca-igor-martins.zip" download>Baixar tudo (9 MB)</a> &nbsp; <a href="marca/guia-da-marca.pdf" target="_blank">Abrir o guia em PDF</a>
@@ -201,61 +236,121 @@ footer a{color:#fff}
 </div></section>
 </main>
 <footer><div class="w">Material de trabalho da comunicação de Igor Martins. <span id="at">Atualizado em 23/12/2026.</span></div></footer>
-<div id="msg" role="status"></div>
+
+<dialog id="jc" aria-label="Calendário"><button class="x" data-x>Fechar</button><h2>Calendário</h2><div id="lugar2"></div></dialog>
+<dialog id="jd" aria-label="Dia do calendário"><button class="x" data-x>Fechar</button>
+ <div class="det" id="det"></div>
+ <div id="mais" hidden><h2>Adicione o item ao calendário</h2><div id="md"></div>
+ <div class="cola"><label>Copiar e colar<textarea id="cola" rows="2" placeholder="Cole um texto ou só um link"></textarea></label><button class="bt c" id="bcola" type="button">Colar</button><p id="cs" role="status"></p></div>
+ <form class="fm" id="fc"><label class="t">Evento<input name="t" required maxlength="80" placeholder="Visita à feira"></label><label>Data<input name="d" type="date" required></label><label>Formato<input name="f" maxlength="60" placeholder="Vídeo, 30 segundos"></label><label>Ícone<select name="k"></select></label><label>Link<input name="l" type="url" maxlength="300" placeholder="https://"></label><label class="t">Primeira frase<input name="g" maxlength="300"></label><label class="t">Como gravar<textarea name="c" rows="3" maxlength="600"></textarea></label><button class="bt c">Salvar no calendário</button></form><p id="cm" role="status"></p>
+ <button class="ed cp" id="tiraItem">Tirar do calendário</button></div></dialog>
+<dialog id="jb" aria-label="O que mais bombou no Instagram"><button class="x" data-x>Fechar</button><h2>O que mais bombou no Instagram</h2>
+ <form class="fm" id="fa"><label>Analisar o perfil<input name="perfil" required placeholder="@domingosneto" autocapitalize="none" spellcheck="false"></label><label>Cargo, se for novo<input name="cargo" placeholder="vereadora, CE" maxlength="60"></label><button class="bt c">Analisar</button></form><p id="am" role="status"></p><a href="#relatorio">Ver o relatório de todos os perfis</a></dialog>
+<dialog id="je" aria-label="Estudar um post"><button class="x" data-x>Fechar</button><h2>Estudar um post</h2><p class="ld">Cole o link de um vídeo, foto ou carrossel. No carrossel, todas as telas são lidas e cada dica vira um roteiro para o Igor gravar.</p>
+ <form class="fm" id="fe"><label>Link do post no Instagram<input name="link" type="url" placeholder="https://www.instagram.com/p/"></label><label>Ou envie o vídeo ou as imagens, até 36 MB<input name="video" type="file" multiple accept="video/mp4,video/quicktime,video/webm,image/jpeg,image/png,image/webp"></label><label>@ de quem postou<input name="perfil" required placeholder="@domingosneto" autocapitalize="none" spellcheck="false"></label><button class="bt c">Estudar</button></form><p id="em" role="status"></p></dialog>
+<div id="msg" role="status" popover="manual"></div>
 <script src="dados.js"></script>
+<script src="colar.js"></script>
 <script>
 const $=i=>document.getElementById(i), el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
 const es=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'), cod=t=>encodeURIComponent(t);
 const D=s=>new Date(s+'T12:00'), ext=(d,o)=>D(d).toLocaleDateString('pt-BR',o), longa=d=>ext(d,{weekday:'long',day:'numeric',month:'long'});
 const n=new Date(), hoje=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');
 const vz=r=>r.v/r.normal, x1=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1}), vis=v=>v>=1000?(v/1000).toLocaleString('pt-BR')+' milhões':v.toLocaleString('pt-BR')+' mil';
-let P=[...POSTS], sel, mes, prox, SEMANA=[], AGENDA=[], novo=''; // novo: dia com o formulário aberto
+let S=null, P=[...POSTS], sel, mes, prox, SEMANA=[], AGENDA=[], novo=''; // novo: o formulário está aberto; S: leitura do Instagram
 const ICONES=[['chapeu','Chapéu de couro'],['rosto','Rosto'],['cacto','Cacto'],['tamo-junto','Tamo junto'],['eu-amo-quixeramobim','Eu amo Quixeramobim'],['ponte','Ponte'],['mapa','Mapa'],['vaqueiro','Vaqueiro'],['sol','Sol'],['igreja','Igreja'],['coracao','Coração']];
-let tm; const diz=t=>{$('msg').textContent=t;$('msg').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('msg').classList.remove('on'),1800)};
+let tm; const diz=t=>{$('msg').textContent=t;$('msg').hidePopover();$('msg').showPopover();$('msg').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('msg').classList.remove('on'),1800)};
 const copia=(t,ok)=>navigator.clipboard.writeText(t).then(()=>diz(ok),()=>diz('Não deu para copiar. Selecione e copie: '+t));
 // Em cada dia vale o item da equipe, depois o calendário escrito e por último a sugestão do robô.
 const junta=(d=sel!==prox?sel?.d:'')=>{const dias={};for(const p of [...SEMANA,...POSTS,...AGENDA])dias[p.d]=p;P=Object.values(dias).sort((a,b)=>a.d<b.d?-1:1);abre(d)};
-const abre=d=>{prox=P.find(p=>p.d>=hoje)||P.at(-1);sel=d?P.find(p=>p.d===d)||P.find(p=>p.d.startsWith(d.slice(0,7))):P.find(p=>'#'+p.d===location.hash)||prox;if(!novo)mes=(d||sel.d).slice(0,7);$('prox').innerHTML=`<img src="img/${prox.k}.webp" alt=""><div><p>Próxima postagem, ${ext(prox.d,{day:'numeric',month:'long'})}</p><h3>${es(prox.t)}</h3><p>${es(prox.f)}</p></div>`;tudo()};
+
+const fm=f=>es(f||'').replace(/,\s*/,' - '), data=d=>DATAS.find(x=>x[0]===d.slice(5)), url=i=>`style="--i:url(img/datas/${i}.svg)"`;
+const abre=d=>{prox=P.find(p=>p.d>=hoje)||P.at(-1);sel=P.find(p=>p.d===d)||prox;mes=mes||hoje.slice(0,7);if(d)mes=d.slice(0,7);$('prox').innerHTML=`<img src="img/${prox.k}.webp" alt=""><div><p>Próxima postagem, ${ext(prox.d,{day:'numeric',month:'long'})}</p><h2>${es(prox.t)}</h2><p>${fm(prox.f)}</p></div>`;$('prox').onclick=()=>mostraDia(prox);grade()};
+const outro=n=>{const [a,m]=mes.split('-').map(Number),x=new Date(a,m-1+n,1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')};
 function grade(){
- $('mes').replaceChildren(...[...new Set([...P.map(p=>p.d.slice(0,7)),...Array.from({length:6},(_,i)=>{const x=new Date(n.getFullYear(),n.getMonth()+i,1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')})])].sort().filter(m=>D(m+'-28')>Date.now()-90*864e5).map(m=>{const b=el(`<button aria-pressed="${m===mes}">${ext(m+'-01',{month:'long'}).replace(/^./,c=>c.toUpperCase())}${m.slice(0,4)>hoje.slice(0,4)&&m.slice(5)>=hoje.slice(5,7)?' de '+m.slice(0,4):''}</button>`);b.onclick=()=>{mes=m;novo='';sel=P.find(p=>p.d.startsWith(m));tudo();[...$('mes').children].find(c=>c.ariaPressed==='true').focus()};return b}));
+ $('mes').textContent=ext(mes+'-01',{month:'long'})+' '+mes.slice(0,4);
+ const pri=P[0].d.slice(0,7), ult=[P.at(-1).d.slice(0,7),`${n.getFullYear()+1}-${hoje.slice(5,7)}`].sort().pop(); // sempre dá para planejar um ano à frente
+ $('ant').disabled=mes<=pri;$('seg').disabled=mes>=ult;
  const g=$('g');g.replaceChildren(...['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(s=>el(`<span>${s}</span>`)));
  const [a,m]=mes.split('-').map(Number), ini=new Date(a,m-1,1).getDay(), fim=new Date(a,m,0).getDate();
- for(let i=1;i<=fim;i++){const d=mes+'-'+String(i).padStart(2,'0'),p=P.find(q=>q.d===d);
-  const c=p?el(`<button aria-pressed="${p===sel&&!novo}" aria-label="${longa(d)}: ${es(p.t)}"><img src="img/${p.k}.webp" alt=""><b>${i}</b></button>`):d<hoje?el(`<div>${i}</div>`):el(`<button class="vazio" aria-pressed="${d===novo}" aria-label="${longa(d)}: vazio, colocar item">${i}</button>`);
-  if(i===1)c.style.gridColumnStart=ini+1; if(d===hoje){c.classList.add('hj');c.title='Hoje'}
-  if(!p)c.onclick=()=>preenche({d});
-  if(p)c.onclick=()=>{novo='';sel=p;history.replaceState(null,'','#'+d);tudo();g.querySelector('[aria-pressed=true]').focus({preventScroll:true});if(innerWidth<861)$('det').scrollIntoView({block:'start'})};
+ for(let i=1;i<=fim;i++){const d=mes+'-'+String(i).padStart(2,'0'),p=P.find(q=>q.d===d),t=data(d),ti=t?`<i ${url(t[1])}></i>`:'';
+  const c=p?el(`<button class="so" aria-label="${longa(d)}: ${es(p.t)}${t?'. '+t[2]:''}"><img src="img/${p.k}.webp" alt=""><b>${i}</b>${t?`<span class="sl">${ti}</span>`:''}</button>`):d<hoje?el(`<div class="${t?'dt2':''}">${i}${ti}</div>`):el(`<button class="vazio${t?' dt2':''}" aria-label="${longa(d)}: ${t?t[2]+', ':'vazio, '}adicionar item">${i}${ti}</button>`);
+  if(t)c.title=t[2]; if(i===1)c.style.gridColumnStart=ini+1; if(d===hoje){c.classList.add('hj');c.title='Hoje'}
+  if(p)c.onclick=()=>mostraDia(p);else if(d>=hoje)c.onclick=()=>preenche({d,t:t?.[2]});
   g.append(c)}
 }
-// Abre os campos no lugar dos detalhes, vazios ou com o item que será editado.
-function preenche(p){const f=$('fc');novo=p.d;for(const c of ['d','t','f','k','g','c'])f[c].value=p[c]||(c==='k'?'eu-amo-quixeramobim':'');
- $('md').textContent=longa(p.d);$('cm').textContent='';$('tiraItem').hidden=!AGENDA.includes(p);tudo();if(innerWidth<861)$('mais').scrollIntoView({block:'start'});f.t.focus({preventScroll:true})}
-function detalhe(){$('mais').hidden=!novo;$('det').hidden=!!novo;if(!sel){$('det').innerHTML='<h3>Nada marcado neste mês</h3><p>Toque em um dia vazio para colocar um item.</p>';return}
- const p=sel,eq=AGENDA.includes(p),r=REFS.find(q=>q.id===p.r);
- $('det').innerHTML=`<p class="dt">${longa(p.d)}</p><h3>${es(p.t)}</h3><p>${es(p.f)}</p>${p.g?`<blockquote>${es(p.g)}</blockquote><button class="cp">Copiar a frase</button>`:''}${p.c?`<h4>Como gravar</h4><p>${es(p.c)}</p>`:''}${eq?'<p class="av">Colocado pela equipe.</p>':`<h4>Referência</h4><p>${p.ref?`<a href="${es(p.ref.link)}" target="_blank" rel="noopener">${es(p.ref.quem)}: ${es(p.ref.t)}</a>. ${p.ref.li}`:r?`<a href="https://www.instagram.com/reel/${r.u}/" target="_blank" rel="noopener">${r.quem}: ${r.o}</a>. ${r.li}`:!p.trend?'Data do calendário da cidade.':`<a href="${TREND.u}" target="_blank" rel="noopener">${TREND.quem}: ${p.trend}</a>`}</p>`}${p.n?`<p class="av">${p.n}</p>`:''}${p.robo?'<p class="av">Sugestão feita pelo robô. Leia antes de gravar.</p>':''}<div><button class="ed" id="edita">Editar</button></div>`;
+$('ant').onclick=()=>{mes=outro(-1);grade()};$('seg').onclick=()=>{mes=outro(1);grade()};
+const cartaz=d=>{const t=data(d);return t?`<div class="dd"><i ${url(t[1])}></i><p><b>${t[2]}</b><br>${t[3]}</p></div>`:''};
+const janela=i=>{if(!$(i).open)$(i).showModal();$(i).scrollTop=0};
+// Os campos, vazios ou com o item que será editado. `de` guarda o dia original, para o caso de mudar a data.
+let de='';
+function preenche(p){const f=$('fc'),tem=AGENDA.includes(p);novo=p.d;de=tem?p.d:'';for(const c of ['d','t','f','k','l','g','c'])f[c].value=p[c]||(c==='k'?'eu-amo-quixeramobim':'');
+ $('md').innerHTML=`<p class="dt">${longa(p.d)}</p>${cartaz(p.d)}`;$('cm').textContent=$('cs').textContent='';$('cola').value='';$('tiraItem').hidden=!tem;$('det').hidden=true;$('mais').hidden=false;janela('jd')}
+const cola=()=>{const r=identifica($('cola').value,hoje),f=$('fc'),N={d:'data',t:'evento',f:'formato',l:'link',c:'como gravar'},q=Object.keys(N).filter(k=>r[k]);for(const k of q)f[k].value=r[k];
+ if(r.l&&!f.t.value)f.t.value='Referência para estudar';if(r.d)$('md').innerHTML=`<p class="dt">${longa(r.d)}</p>${cartaz(r.d)}`;
+ $('cs').textContent=q.length?`Identifiquei: ${q.map(k=>N[k]).join(', ')}. Confira abaixo e salve.`:$('cola').value.trim()?'Não reconheci nada nesse texto. Preencha abaixo.':''};
+$('cola').oninput=cola;$('bcola').onclick=async()=>{try{$('cola').value=await navigator.clipboard.readText();cola()}catch{$('cs').textContent='O navegador não deixou ler. Toque na caixa e cole com Ctrl+V.';$('cola').focus()}};
+$('fc').d.onchange=e=>{if(e.target.value)$('md').innerHTML=`<p class="dt">${longa(e.target.value)}</p>${cartaz(e.target.value)}`};
+function mostraDia(p){sel=p;novo='';$('mais').hidden=true;$('det').hidden=false;
+ const eq=AGENDA.includes(p),r=REFS.find(q=>q.id===p.r);
+ $('det').innerHTML=`<div class="cab"><img class="ic1" src="img/${p.k}.webp" alt=""><div><p class="dt">${longa(p.d)}</p><h2>${es(p.t)}</h2><p>${fm(p.f)}</p></div></div>${p.g?`<blockquote>${es(p.g)}</blockquote><button class="cp">Copiar a frase</button>`:''}${cartaz(p.d)}${p.c?`<h4>Como gravar</h4><p style="white-space:pre-line">${es(p.c)}</p>`:''}${eq?p.l?`<h4>Referência</h4><p><a href="${es(p.l)}" target="_blank" rel="noopener">Abrir o link</a></p>`:'':`<h4>Referência</h4><p>${p.ref?`<a href="${es(p.ref.link)}" target="_blank" rel="noopener">${es(p.ref.quem)}: ${es(p.ref.t)}</a>. ${p.ref.li}`:r?`<a href="https://www.instagram.com/reel/${r.u}/" target="_blank" rel="noopener">${r.quem}: ${r.o}</a>. ${r.li}`:!p.trend?'Data do calendário da cidade.':`<a href="${TREND.u}" target="_blank" rel="noopener">${TREND.quem}: ${p.trend}</a>`}</p>`}${p.n?`<p class="av">${p.n}</p>`:''}${p.robo?'<p class="av">Sugestão feita pelo robô. Leia antes de gravar.</p>':''}<div class="dois"><button class="bt c" id="edita">Editar</button></div>`;
  if(p.g)$('det').querySelector('.cp').onclick=()=>copia(p.g,'Frase copiada');
- $('edita').onclick=()=>preenche(p);
+ $('edita').onclick=()=>preenche(p);janela('jd');
 }
-function tudo(){grade();detalhe()} abre();
+abre();
+// Pop-ups: fecham no botão, no Esc e fora da caixa. Com o formulário aberto, clicar fora não fecha, para não perder o texto.
+document.querySelectorAll('dialog').forEach(j=>{j.querySelector('[data-x]').onclick=()=>j.close();j.onmousedown=e=>{const q=j.getBoundingClientRect();if(e.target===j&&!(j.id==='jd'&&novo)&&!j.querySelector('#fa,#fe')&&(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom))j.close()}});
+$('jd').addEventListener('close',()=>novo='');
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>janela(b.dataset.j));
+$('abreCal').onclick=()=>{mes=hoje.slice(0,7);grade();$('lugar2').append($('cal'));janela('jc')};$('jc').addEventListener('close',()=>$('lugar').append($('cal')));
+// Abas: cada endereço (#calendario, #referencias...) abre a sua tela. #2026-12-28 abre o dia.
+document.querySelectorAll('.p').forEach(p=>p.innerHTML=p.textContent.trim().split(/\s+/).map((x,i)=>`<span style="--n:${i}">${x}</span>`).join(' '));
+const olho=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle('on',x.isIntersecting)),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.p').forEach(p=>olho.observe(p));
+const TELAS=['inicio','calendario','referencias','relatorio','projetos','marca'];
+function vai(){const h=location.hash.slice(1),dia=P.find(p=>p.d===h),t=dia?'calendario':TELAS.includes(h)?h:'inicio';
+ document.querySelectorAll('dialog[open]').forEach(j=>j.close());for(const x of TELAS)$('t-'+x).hidden=x!==t;
+ document.querySelectorAll('nav .w>a:not(.nome)').forEach(a=>a.getAttribute('href')==='#'+(t==='relatorio'?'referencias':t)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ scrollTo(0,0);rosto();if(t==='projetos')abreP();if(dia){mes=h.slice(0,7);grade();mostraDia(dia)}}
+// O rosto se afasta do nome e some ao descer; volta ao subir.
+const rosto=()=>{const y=Math.min(scrollY/260,1);$('ro').style.cssText=`transform:translateX(${y*170}px);opacity:${1-y}`};addEventListener('scroll',rosto,{passive:true});
+$('tira').append(...ICONES.slice(0,10).map(([a,t])=>el(`<img src="img/${a}.webp" alt="${t}" width="360" height="360">`)));
+
 const barras=(id,l,url,qt)=>{const R=[...l].sort((a,b)=>vz(b)-vz(a)), mx=vz(R[0]);$(id).replaceChildren(...R.map(r=>el(`<li class="${r.eu?'eu':''}"><div class="q"><b>${es(r.quem)}</b><span>${es(r.cargo)}</span></div><div class="m"><a href="${url(r)}" target="_blank" rel="noopener">${es(r.o||r.t)}</a><div class="bar" style="width:${vz(r)/mx*100}%"></div><small><b>${x1(vz(r))} vezes o normal</b>, ${qt(r.v)} de visualizações, ${es(r.data)}</small></div><p class="li">${es(r.li)}</p></li>`)))};
 barras('rf',REFS,r=>`https://www.instagram.com/reel/${r.u}/`,vis);
 const nu=v=>v>=1e6?x1(v/1e6)+' mi':v>=1e4?Math.round(v/1e3)+' mil':v.toLocaleString('pt-BR');
 const RADAR='https://script.google.com/macros/s/AKfycbwwWSgKdut80dO66rZUQbwtl7Y0inmCh-CERnyLiw9SFauVP1SxIidrgBg7yOSdjPlT9w/exec'; // endereço do serviço no Google Apps Script
-const radar=s=>{const tem=s.perfis.length>0;$('ig').hidden=false;document.querySelector('.esc').hidden=!tem;$('igr').hidden=!tem;
- $('igd').textContent=(tem?`Última leitura em ${longa(s.em)}. `:'')+`Para cada perfil, os posts que mais passaram do normal dele e como foram feitos.`;
- $('igs').replaceChildren(...s.perfis.map(p=>new Option(p.nome||'@'+p.u,p.u)));
- const lin=(t,v)=>v?`<dt>${t}</dt><dd>${v}</dd>`:'';
- const ver=()=>{const p=s.perfis.find(q=>q.u===$('igs').value);
-  $('igr').innerHTML=`<p>${es(p.cargo||'')}${p.seguidores?`${p.cargo?', ':''}${nu(p.seguidores)} seguidores`:''}. ${p.erro?es(p.erro):`${p.lidos} posts lidos.`}</p>`+(p.top.length?p.top.map(x=>{const c=x.como;return `<article class="rel"><div><h4><a href="${es(x.link)}" target="_blank" rel="noopener">${es(x.frase)}</a></h4><p><b>${x1(x.x)} vezes o normal</b><br>${nu(x.v)} ${x.medida}${x.medida==='visualizações'&&x.curtidas!=null?`<br>${nu(x.curtidas)} curtidas, ${nu(x.comentarios||0)} comentários`:''}<br>${x.formato}, ${x.dia}, ${dm(x.data)}, às ${x.hora}h<br>Legenda com ${x.palavras} palavras e ${x.hashtags} hashtags</p></div><div>${c&&!c.falta?`<dl>${lin('Primeira frase',es(c.primeira_frase))}${lin('Cenas',c.cenas.map(es).join('<br>'))}${lin('Texto na tela',es(c.texto_na_tela))}${lin('Som',es(c.som))}${lin('Ritmo e duração',es(c.ritmo+' '+c.duracao))}${lin('Por que funcionou',es(c.por_que_funcionou))}</dl><p class="id"><b>Ideia para o Igor:</b> ${es(c.ideia)}</p><p>Análise feita por IA. Assista ao vídeo antes de adaptar.</p>`:`<p>${c?es(c.falta):'Foto ou carrossel: abra o post para ver as telas.'}</p>${x.li?`<p class="id"><b>O que aproveitar:</b> ${es(x.li)}</p>`:''}`}</div></article>`}).join(''):p.erro?'':'<p>Nenhum post passou muito do normal neste período.</p>')};
- $('igs').onchange=ver;if(!tem)return;if(s.abrir)$('igs').value=s.abrir;ver();
- const cr=s.perfis.filter(p=>p.cresceu).sort((a,b)=>b.cresceu.p-a.cresceu.p);
- $('igc').replaceChildren(...(cr.length?cr.map(p=>el(`<li><b>${es(p.nome)}</b><span>${p.cresceu.n<0?'':'+'}${p.cresceu.n.toLocaleString('pt-BR')} em ${p.cresceu.dias} dias (${p.cresceu.p.toLocaleString('pt-BR',{maximumFractionDigits:2})}%)</span></li>`)):[el('<li><span>A comparação aparece a partir da segunda semana.</span></li>')]));
-};
-const carrossel=(e,lin)=>`<article class="rel"><div><h4>${e.link?`<a href="${es(e.link)}" target="_blank" rel="noopener">${es(e.titulo||e.link)}</a>`:es(e.titulo)}</h4><p>${e.u?'@'+es(e.u)+'<br>':''}${e.n>1?e.n+' telas lidas':'1 imagem lida'}, em ${dm(e.em)}${e.fora?`<br>${e.fora} ${e.fora>1?'telas não foram liberadas':'tela não foi liberada'} pelo Instagram`:''}</p><dl>${lin('O que apresenta',e.o_que_diz)}${lin('Como é montado',e.o_que_mostra)}${lin('Por que funciona',e.por_que_funcionou)}</dl></div><div><h4>Tela por tela</h4><ol class="tl">${e.telas.map(t=>`<li>${es(t.replace(/^tela \d+\s*[:.-]\s*/i,''))}</li>`).join('')}</ol></div></article><h4 class="sb3">${e.roteiros.length>1?e.roteiros.length+' roteiros, um para cada assunto':'Roteiro para gravar'}</h4>${e.roteiros.map((r,i)=>`<details class="rt"${i?'':' open'}><summary>${es(r.assunto)}<small>${es(r.formato)}</small></summary><div class="rel"><div><blockquote>${es(r.abertura)}</blockquote><dl>${lin('Conferir antes',r.cuidado)}</dl><button class="cp" data-r="${i}">Copiar o roteiro</button></div><dl>${lin('Fala',r.fala)}${lin('Cenas para gravar',r.cenas)}${lin('Legenda',r.legenda)}</dl></div></details>`).join('')}<p class="nt">Leitura feita por IA. Confira os fatos antes de gravar.</p>`;
-const estudos=s=>{const l=s.estudos||[],lin=(t,v)=>v&&v.length?`<dt>${t}</dt><dd>${[].concat(v).map(es).join('<br>')}</dd>`:'';$('ee').hidden=!l.length;
+// Relatório: foto do perfil (direto do Instagram, depois a cópia que o robô guarda) e, se nenhuma abrir, as iniciais.
+const foto=(p,t)=>`<span class="fo"${t?` style="--t:${t}px"`:''}>${es((p.nome||p.u).replace(/^Vereador /,'').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}<img src="${es(p.foto||'')||`https://kaykeeditor.github.io/igor-martins/fotos/${p.u}.jpg`}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="const g='https://kaykeeditor.github.io/igor-martins/fotos/${p.u}.jpg';this.src===g?this.remove():this.src=g"></span>`;
+const curto=p=>(p.nome||'@'+p.u).replace(/^Vereador /,'');
+const ideia=x=>{const c=x.como;if(c&&c.ideia)return c.ideia;const l=IDEIAS[x.tema]||IDEIAS[x.formato]||IDEIAS.foto;return l[[...x.id].reduce((s,q)=>s+q.charCodeAt(),0)%l.length]};
+const comoFoi=x=>{const c=x.como,lin=(t,v)=>v?`<dt>${t}</dt><dd>${v}</dd>`:'';return c&&!c.falta?lin('Primeira frase',es(c.primeira_frase))+lin('Cenas',c.cenas.map(es).join('<br>'))+lin('Texto na tela',es(c.texto_na_tela))+lin('Som',es(c.som))+lin('Ritmo e duração',es(c.ritmo+' '+c.duracao))+lin('Por que funcionou',es(c.por_que_funcionou)):''};
+const ficha=(x,p,num)=>{const como=comoFoi(x),mx=ficha.mx;return `<li>${foto(p)}<div><h4><a href="${es(x.link)}" target="_blank" rel="noopener">${es(x.frase)}</a></h4><small>${es(curto(p))}${p.cargo?', '+es(p.cargo):''}</small><p class="nu">${num[0]}</p><small>${num[1]}</small><i class="ba" style="width:${x.x/mx*100}%"></i><small>${x1(x.x)} vezes o normal do perfil. ${x.formato[0].toUpperCase()+x.formato.slice(1)}, ${x.dia}, ${dm(x.data)}, às ${x.hora}h</small></div><p class="id"><b>Ideia para o Igor</b>${es(ideia(x))}</p><details><summary>Como foi feito</summary>${como?`<dl>${como}</dl>`:`<p>${x.como?es(x.como.falta):'Foto ou carrossel: abra o post para ver as telas.'} Legenda com ${x.palavras} palavras e ${x.hashtags} hashtags.</p>`}</details></li>`};
+const eng=x=>(x.curtidas||0)+(x.comentarios||0), POR={eng:[x=>x.s?eng(x)/x.s*100:0,x=>x1(eng(x)/x.s*100),'curtidas e comentários para cada 100 seguidores'],comentarios:[x=>x.comentarios||0,x=>nu(x.comentarios),'comentários'],curtidas:[x=>x.curtidas||0,x=>nu(x.curtidas),'curtidas'],vis:[x=>x.medida==='visualizações'?x.v:0,x=>nu(x.v),'visualizações']};
+let por='eng',vejo=8;
+const barrinhas=(id,l)=>{const R=l.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),mx=R[0]?.[1];$(id).replaceChildren(...R.map(([p,v,t])=>el(`<li title="${es(curto(p))}: ${t}"><span>${es(curto(p))}</span><i class="ba" style="width:${v/mx*100}%"></i><b>${t}</b></li>`)))};
+function ranking(){if(!S)return;const [val,txt,rot]=POR[por],l=S.perfis.flatMap(p=>p.top.map(x=>({...x,s:p.seguidores,p}))).filter(x=>val(x)>0).sort((a,b)=>val(b)-val(a));ficha.mx=Math.max(1,...l.map(x=>x.x));
+ document.querySelectorAll('#por button').forEach(b=>b.ariaPressed=b.dataset.c===por);$('rk').replaceChildren(...l.slice(0,vejo).map(x=>el(ficha(x,x.p,[txt(x),rot]))));$('rmais').hidden=l.length<=vejo}
+document.querySelectorAll('#por button').forEach(b=>b.onclick=()=>{por=b.dataset.c;vejo=8;ranking()});$('rmais').onclick=()=>{vejo+=8;ranking()};
+const aba=a=>{for(const x of ['certo','perfil','estudo'])$('a-'+x).hidden=x!==a;document.querySelectorAll('#abas button').forEach(b=>b.ariaPressed=b.dataset.a===a)};document.querySelectorAll('#abas button').forEach(b=>b.onclick=()=>aba(b.dataset.a));aba('certo');
+function verPerfil(){const p=S.perfis.find(q=>q.u===$('igs').value);if(!p)return;ficha.mx=Math.max(1,...p.top.map(x=>x.x));
+ $('igr').innerHTML=`<div class="pe">${foto(p,88)}<div><h3>${es(curto(p))}</h3><p>${es(p.cargo||'')}${p.seguidores?`${p.cargo?'. ':''}${nu(p.seguidores)} seguidores`:''}. ${p.erro?es(p.erro):`${p.lidos} posts lidos.`}</p><a href="https://www.instagram.com/${es(p.u)}/" target="_blank" rel="noopener">Abrir o perfil</a></div></div>${p.top.length?`<ol class="rk">${p.top.map(x=>ficha(x,p,[nu(x.v),x.medida+(x.medida==='visualizações'&&x.curtidas!=null?`, ${nu(x.curtidas)} curtidas, ${nu(x.comentarios||0)} comentários`:'')])).join('')}</ol>`:p.erro?'':'<p>Nenhum post passou muito do normal neste período.</p>'}`}
+$('igs').onchange=verPerfil;
+const radar=s=>{S=s;if(!s.perfis.length){$('rd').textContent='Ainda não há perfil analisado.';return}
+ $('igd').textContent=`Última leitura em ${longa(s.em)}. Analise um perfil e veja o que rendeu.`;
+ $('rd').textContent=`Última leitura em ${longa(s.em)}. ${s.perfis.length} perfis e ${s.perfis.reduce((t,p)=>t+(p.lidos||0),0).toLocaleString('pt-BR')} posts. Deu certo quem teve muito engajamento, comentário, curtida e visualização.`;
+ $('gal').replaceChildren(...s.perfis.map(p=>{const b=el(`<button>${foto(p)}<span><b>${es(curto(p))}</b><small>${p.seguidores?nu(p.seguidores)+' seguidores':'@'+es(p.u)}</small></span></button>`);b.onclick=()=>{$('igs').value=p.u;verPerfil();aba('perfil');$('abas').scrollIntoView({block:'center'})};return b}));
+ barrinhas('g1',s.perfis.map(p=>{const v=(p.normais?.['visualizações']||0)/(p.seguidores||1)*100;return [p,v,v>=10?Math.round(v).toLocaleString('pt-BR'):x1(v)]}));
+ barrinhas('g2',s.perfis.map(p=>{const v=Math.max(0,...p.top.map(x=>x.x));return [p,v,x1(v)+' vezes']}));
+ const cr=s.perfis.filter(p=>p.cresceu&&p.cresceu.p>0);$('gc').hidden=!cr.length;barrinhas('g3',cr.map(p=>[p,p.cresceu.p,p.cresceu.p.toLocaleString('pt-BR',{maximumFractionDigits:2})+'%']));
+ const era=$('igs').value;$('igs').replaceChildren(...s.perfis.map(p=>new Option(curto(p),p.u)));if(s.abrir||s.perfis.some(p=>p.u===era))$('igs').value=s.abrir||era;verPerfil();ranking()};
+
+const carrossel=(e,lin)=>`<article class="rel"><div><h4>${e.link?`<a href="${es(e.link)}" target="_blank" rel="noopener">${es(e.titulo||e.link)}</a>`:es(e.titulo)}</h4><p>${e.u?'@'+es(e.u)+'<br>':''}${e.n>1?e.n+' telas lidas':'1 imagem lida'}, em ${dm(e.em)}${e.fora?`<br>${e.fora} ${e.fora>1?'telas não foram liberadas':'tela não foi liberada'} pelo Instagram`:''}</p><dl>${lin('O que apresenta',e.o_que_diz)}${lin('Como é montado',e.o_que_mostra)}${lin('Por que funciona',e.por_que_funcionou)}</dl></div><div><h4>Tela por tela</h4><ol class="tl">${e.telas.map(t=>`<li>${es(t.replace(/^tela \d+\s*[:.-]\s*/i,''))}</li>`).join('')}</ol></div></article><h4 class="sb3">${e.roteiros.length>1?e.roteiros.length+' roteiros, um para cada assunto':'Roteiro para gravar'}</h4>${e.roteiros.map((r,i)=>`<details class="rt"${i?'':' open'}><summary>${es(r.assunto)}<small>${es(r.formato)}</small></summary><div class="rel"><div><blockquote>${es(r.abertura)}</blockquote><dl>${lin('Conferir antes',r.cuidado)}</dl><button class="cp" data-r="${i}">Copiar o roteiro</button></div><dl>${lin('Fala',r.fala)}${lin('Cenas para gravar',r.cenas)}${lin('Legenda',r.legenda)}</dl></div></details>`).join('')}`;
+const estudos=s=>{const l=s.estudos||[],lin=(t,v)=>v&&v.length?`<dt>${t}</dt><dd>${[].concat(v).map(es).join('<br>')}</dd>`:'';$('ee').hidden=!l.length;if(!l.length){$('er').innerHTML='<p>Ainda não há post estudado.</p>';return}
  $('es').replaceChildren(...l.map(e=>new Option(e.titulo||e.link||'Arquivo enviado',e.id)));if(s.estudo)$('es').value=s.estudo;
- const ver=()=>{const e=l.find(q=>q.id===$('es').value);$('er').innerHTML=!e?'':e.roteiros?carrossel(e,lin):`<article class="rel"><div><h4>${e.link?`<a href="${es(e.link)}" target="_blank" rel="noopener">${es(e.titulo||e.link)}</a>`:es(e.titulo||'Vídeo enviado')}</h4><p>${e.u?'@'+es(e.u)+'<br>':''}Estudado em ${dm(e.em)}</p><dl>${lin('O que é feito',e.o_que_mostra)}${lin('O que é dito',e.o_que_diz)}${lin('Primeira frase',e.primeira_frase)}${lin('Cenas',e.cenas)}${lin('Texto na tela',e.texto_na_tela)}${lin('Som',e.som)}${lin('Ritmo',e.ritmo)}${lin('Por que funciona',e.por_que_funcionou)}</dl></div><div><h4>Adaptado para o Igor</h4><dl>${lin('Ideia',e.igor_ideia)}${lin('Como abrir',e.igor_abertura)}${lin('Fala',e.igor_fala)}${lin('Cenas para gravar',e.igor_cenas)}${lin('Legenda',e.igor_legenda)}${lin('Conferir antes',e.igor_cuidado)}</dl><p>Análise feita por IA. Assista ao vídeo e confirme os fatos antes de gravar.</p></div></article>`;$('er').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=e.roteiros[b.dataset.r];copia(`${r.assunto}\n\n${r.abertura}\n\n${r.fala}\n\nCenas:\n${r.cenas.join('\n')}\n\nLegenda:\n${r.legenda}`,'Roteiro copiado')})};$('es').onchange=ver;ver()};
-if(RADAR)fetch(RADAR).then(r=>r.json()).then(s=>{radar(s);estudos(s);agenda(s)}).catch(()=>{});
+ const ver=()=>{const e=l.find(q=>q.id===$('es').value);$('er').innerHTML=!e?'':e.roteiros?carrossel(e,lin):`<article class="rel"><div><h4>${e.link?`<a href="${es(e.link)}" target="_blank" rel="noopener">${es(e.titulo||e.link)}</a>`:es(e.titulo||'Vídeo enviado')}</h4><p>${e.u?'@'+es(e.u)+'<br>':''}Estudado em ${dm(e.em)}</p><dl>${lin('O que é feito',e.o_que_mostra)}${lin('O que é dito',e.o_que_diz)}${lin('Primeira frase',e.primeira_frase)}${lin('Cenas',e.cenas)}${lin('Texto na tela',e.texto_na_tela)}${lin('Som',e.som)}${lin('Ritmo',e.ritmo)}${lin('Por que funciona',e.por_que_funcionou)}</dl></div><div><h4>Adaptado para o Igor</h4><dl>${lin('Ideia',e.igor_ideia)}${lin('Como abrir',e.igor_abertura)}${lin('Fala',e.igor_fala)}${lin('Cenas para gravar',e.igor_cenas)}${lin('Legenda',e.igor_legenda)}${lin('Conferir antes',e.igor_cuidado)}</dl></div></article>`;$('er').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=e.roteiros[b.dataset.r];copia(`${r.assunto}\n\n${r.abertura}\n\n${r.fala}\n\nCenas:\n${r.cenas.join('\n')}\n\nLegenda:\n${r.legenda}`,'Roteiro copiado')})};$('es').onchange=ver;ver()};
+fetch(RADAR).then(r=>r.json()).then(s=>{radar(s);estudos(s);agenda(s)}).catch(()=>{$('rd').textContent='A leitura do Instagram não abriu agora. Atualize a página daqui a pouco.'});
+// Na prévia (localhost) nada é salvo nem analisado de verdade.
+const manda=async b=>location.hostname==='localhost'?{erro:'Esta é a prévia. Salvar e analisar só funcionam no site publicado.'}:(await fetch(RADAR,{method:'POST',body:JSON.stringify(b)})).json();
 const TP={bucal:'Saúde bucal',campo:'Campo e agricultura familiar',agua:'Água e seca',renda:'Emprego e renda',mulheres:'Mulheres',jovens:'Jovens e cidadania',cultura:'Cultura e turismo',autismo:'Autismo e inclusão',idosos:'Pessoa idosa',saude:'Saúde',escola:'Escola',ambiente:'Meio ambiente',animais:'Animais',seguranca:'Trânsito e segurança',esporte:'Esporte',transparencia:'Serviço claro'};
 let PROJ=null,LEIS=[],cabem=8;
 const minuta=p=>`${p.tipo.toUpperCase()} Nº ____/____\n\nAutoria: Vereador Igor Martins\n\n${p.ementa}\n\n${p.artigos.join('\n\n')}\n\nJUSTIFICATIVA\n\n${p.justificativa}\n\nVereador Igor Martins`;
@@ -272,24 +367,22 @@ function verP(){const p=PROJ.find(q=>q.id===$('ps').value);if(!p){$('pr').innerH
  <p class="nt">Inspirado em ${es(p.de.t)}, de ${es(p.de.c)}, ${es(p.de.uf)}: <a href="${es(p.de.link)}" target="_blank" rel="noopener">ver a lei original</a>. ${p.leu?'A IA leu o texto completo da lei.':'O texto da lei não abriu: a IA usou só o resumo oficial.'}</p></article>`;
  $('cmi').onclick=()=>copia(minuta(p),'Minuta copiada');$('cvi').onclick=()=>copia(`${p.video_abertura}\n\n${p.video_fala}\n\nCenas:\n${p.video_cenas.join('\n')}`,'Roteiro copiado')}
 $('ps').onchange=verP;
-const pedeP=async(b,espera,ok)=>{const f=$('fp').senha,m=$('pm');if(!f.value){m.textContent='Escreva antes a senha da equipe.';f.focus();return}
- const bs=$('projetos').querySelectorAll('.bt,#ptira');bs.forEach(x=>x.disabled=true);m.textContent=espera;if(b.projeto)$('fp').scrollIntoView({block:'center'});
- try{const j=await(await fetch(RADAR,{method:'POST',body:JSON.stringify({...b,senha:f.value})})).json();if(!j.erro&&!j.projetos)throw 0;m.textContent=j.erro||ok;if(!j.erro)projetos(j)}catch{m.textContent='Não deu para falar com o serviço. Tente de novo.'}
- $('projetos').querySelectorAll('.bt,#ptira').forEach(x=>x.disabled=false)};
-$('fp').onsubmit=e=>{e.preventDefault();pedeP({projetos:1},'Abrindo.','')};
+const pedeP=async(b,espera,ok)=>{const m=$('pm'),bs=()=>$('t-projetos').querySelectorAll('.bt,#ptira');bs().forEach(x=>x.disabled=true);m.textContent=espera;if(b.projeto)m.scrollIntoView({block:'center'});
+ try{const j=await manda(b);if(!j.erro&&!j.projetos)throw 0;m.textContent=j.erro||ok;if(!j.erro)projetos(j)}catch{m.textContent='Não deu para falar com o serviço. Tente de novo.'}bs().forEach(x=>x.disabled=false)};
+let pediu=0;function abreP(){if(pediu)return;pediu=1;$('pm').textContent='Abrindo os projetos do Igor.';fetch(RADAR+'?projetos=1').then(r=>r.json()).then(j=>{$('pm').textContent='';if(!j.projetos)throw 0;projetos(j)}).catch(()=>{pediu=0;$('pm').textContent='Os projetos prontos não abriram agora. Atualize a página daqui a pouco.'})}
 $('ptira').onclick=()=>{const n=$('ps').selectedOptions[0];if(confirm(`Apagar o projeto "${n.text}"?`))pedeP({tirarProjeto:n.value},'Apagando.','Projeto apagado.')};
 function listaL(){const t=$('pt').value,l=LEIS.filter(x=>!t||x.tema===t);$('pmais').hidden=l.length<=cabem;
  $('pl').replaceChildren(...l.slice(0,cabem).map(x=>{const feito=PROJ&&PROJ.some(p=>p.id===x.id),li=el(`<li><div><b>${es(x.e)}</b><small>${es(x.c)}, ${es(x.uf)}, ${dm(x.d)}/${x.d.slice(0,4)}. ${TP[x.tema]||''}${x.n>1?`: ${x.n} cidades com lei nesse assunto`:''}. <a href="${es(x.link)}" target="_blank" rel="noopener">Ver a lei</a></small></div><button class="bt c">${feito?'Abrir':'Transformar'}</button></li>`);
   li.querySelector('button').onclick=()=>{if(feito){$('ps').value=x.id;verP();$('pa').scrollIntoView({block:'start'})}else pedeP({projeto:x.id},'Lendo a lei e escrevendo o projeto. Pode levar até dois minutos.','Projeto pronto, logo abaixo.')};return li}))}
 $('pt').onchange=()=>{cabem=8;listaL()};$('pmais').onclick=()=>{cabem+=12;listaL()};
-fetch(location.hostname==='localhost'?'projetos.json':'https://kaykeeditor.github.io/igor-martins/projetos.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{LEIS=j.itens;const q=[...new Set(LEIS.map(x=>x.tema))];
+fetch(/^(localhost|127)/.test(location.hostname)?'projetos.json':'https://kaykeeditor.github.io/igor-martins/projetos.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{LEIS=j.itens;const q=[...new Set(LEIS.map(x=>x.tema))];
  $('pd').textContent=`${LEIS.length} leis separadas entre ${j.total} câmaras já lidas, de um total de 1.280. Última leitura em ${longa(j.em)}.`;$('pf').hidden=false;
  $('pt').replaceChildren(new Option('Todos',''),...Object.keys(TP).filter(k=>q.includes(k)).map(k=>new Option(TP[k],k)));listaL()}).catch(()=>{$('pd').textContent='A lista não abriu agora. Atualize a página daqui a pouco.'});
 const agenda=(s,d)=>{AGENDA=s.agenda||[];junta(d)};
-const pede=async(b,ok,f=$('fa'),m=$('am'))=>{const t=f.querySelector('button');t.disabled=true;m.textContent=b.tirar||b.apagar||b.tirarItem?'Apagando.':b.item?'Salvando.':'Assistindo e analisando. Pode levar até dois minutos.';
- try{const j=await(await fetch(RADAR,{method:'POST',body:JSON.stringify(b)})).json();if(j.erro)m.textContent=j.erro;else{if(f===$('fe'))estudos(j);else if(f===$('fc')){novo='';agenda(j,b.item?.d||b.tirarItem);diz(ok)}else radar(j);m.textContent=ok;const k=f.senha.value;f.reset();f.senha.value=k}}
- catch{m.textContent='Não deu para falar com o serviço. Tente de novo.'}t.disabled=false};
-$('fa').onsubmit=e=>{e.preventDefault();pede(Object.fromEntries(new FormData(e.target)),'Relatório pronto, logo abaixo. O perfil entrou na varredura diária.')};
+const pede=async(b,ok,f,m)=>{const t=f.querySelector('.bt');t.disabled=true;m.textContent=b.tirar||b.apagar||b.tirarItem?'Apagando.':b.item?'Salvando.':'Assistindo e analisando. Pode levar até dois minutos.';
+ try{const j=await manda(b);if(j.erro)m.textContent=j.erro;else{m.textContent='';if(f===$('fc')){$('jd').close();agenda(j,b.item?.d||b.tirarItem)}else{radar(j);estudos(j);aba(f===$('fe')?'estudo':'perfil');if(location.hash==='#relatorio')document.querySelectorAll('dialog[open]').forEach(x=>x.close());else location.hash='relatorio'}f.reset();diz(ok)}}
+ catch(e){console.warn(e);m.textContent='Não deu para falar com o serviço. Tente de novo.'}t.disabled=false};
+$('fa').onsubmit=e=>{e.preventDefault();pede(Object.fromEntries(new FormData(e.target)),'Relatório pronto. O perfil entrou na leitura diária.',e.target,$('am'))};
 const b64=v=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(v)});
 $('fe').onsubmit=async e=>{e.preventDefault();const F=new FormData(e.target),V=F.getAll('video').filter(v=>v.size),m=$('em'),im=V.filter(v=>v.type.startsWith('image/'));F.delete('video');const b=Object.fromEntries(F);
  if(!b.link&&!V.length){m.textContent='Cole o link ou escolha o arquivo.';return}
@@ -297,14 +390,13 @@ $('fe').onsubmit=async e=>{e.preventDefault();const F=new FormData(e.target),V=F
  if(V.length>20){m.textContent='São no máximo 20 imagens.';return}
  if(V.reduce((s,v)=>s+v.size,0)>36e6){m.textContent='Passou de 36 MB. Envie só o trecho ou as telas principais.';return}
  if(V.length){m.textContent='Lendo o arquivo.';V.sort((x,y)=>x.name.localeCompare(y.name,'pt-BR',{numeric:true}));try{if(im.length)b.imagens=await Promise.all(V.map(async v=>({t:v.type,d:await b64(v)})));else{b.tipo=V[0].type;b.video=await b64(V[0])}}catch{m.textContent='Não deu para abrir esse arquivo.';return}}
- pede(b,'Estudo pronto, logo abaixo.',$('fe'),$('em'))};
+ pede(b,'Estudo pronto.',$('fe'),$('em'))};
 $('fc').k.append(...ICONES.map(([a,t])=>new Option(t,a)));
-$('fc').onsubmit=e=>{e.preventDefault();const {senha,...item}=Object.fromEntries(new FormData(e.target));pede({item,senha},'Salvo no calendário.',e.target,$('cm'))};
-$('fecha').onclick=()=>{novo='';tudo()};
-$('tiraItem').onclick=()=>{const f=$('fc');if(!f.senha.value){$('cm').textContent='Para tirar, escreva antes a senha da equipe.';f.senha.focus();return}if(confirm('Tirar este item do calendário?'))pede({tirarItem:f.d.value,senha:f.senha.value},'Item tirado do calendário.',f,$('cm'))};
-for(const f of ['fa','fe','fc','fp'])$(f).senha.oninput=e=>['fa','fe','fc','fp'].forEach(g=>$(g).senha.value=e.target.value);
-$('apaga').onclick=()=>{const f=$('fe'),n=$('es').selectedOptions[0];if(!f.senha.value){$('em').textContent='Para apagar, escreva antes a senha da equipe.';f.senha.focus();return}if(confirm(`Apagar o estudo "${n.text}"?`))pede({apagar:n.value,senha:f.senha.value},'Estudo apagado.',f,$('em'))};
-$('tirar').onclick=()=>{const f=$('fa').senha,n=$('igs').selectedOptions[0];if(!f.value){$('am').textContent='Para tirar um perfil, escreva antes a senha da equipe.';f.focus();return}if(confirm(`Tirar ${n.text} da lista?`))pede({tirar:n.value,senha:f.value},`${n.text} saiu da lista.`)};
+$('fc').onsubmit=e=>{e.preventDefault();const item={...Object.fromEntries(new FormData(e.target)),de},ja=AGENDA.find(p=>p.d===item.d);if(ja&&item.d!==de&&!confirm(`Já existe "${ja.t}" nesse dia. Trocar pelo novo?`))return;pede({item},'Salvo no calendário',e.target,$('cm'))};
+$('tiraItem').onclick=()=>{if(confirm('Tirar este item do calendário?'))pede({tirarItem:de},'Item tirado do calendário',$('fc'),$('cm'))};
+const some=(b,t)=>manda(b).then(j=>{if(j.erro)return diz(j.erro);radar(j);estudos(j);diz(t)},()=>diz('Não deu para falar com o serviço. Tente de novo.'));
+$('apaga').onclick=()=>{const n=$('es').selectedOptions[0];if(n&&confirm(`Apagar o estudo "${n.text}"?`))some({apagar:n.value},'Estudo apagado')};
+$('tirar').onclick=()=>{const n=$('igs').selectedOptions[0];if(n&&confirm(`Tirar ${n.text} da lista?`))some({tirar:n.value},n.text+' saiu da lista')};
 const dm=d=>d.slice(8)+'/'+d.slice(5,7);
 fetch('https://kaykeeditor.github.io/igor-martins/semana.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(s=>{if(!s)return;
  SEMANA=s.posts;junta();
@@ -317,6 +409,7 @@ const fmt=(p,a)=>['png','pdf','svg'].map(f=>`<a href="marca/${p}/${f}/${a}.${f}"
 [['logo-colorida-para-fundo-laranja','Colorida, para fundo laranja','#FF6002'],['logo-laranja-para-fundo-claro','Laranja, para fundo claro','#FEF8EE'],['logo-uma-cor-branca','Uma cor, branca','#F61C1C'],['logo-uma-cor-laranja','Uma cor, laranja','#FEF8EE']].forEach(([a,t,c])=>$('lgs').append(el(`<figure><div style="background:${c}"><img src="img/${a}.svg" alt="Logo ${t.toLowerCase()}" loading="lazy"></div><figcaption><b>${t}</b>${fmt('1-logo',a)}</figcaption></figure>`)));
 [['Laranja','#FF6002'],['Amarelo','#FEB31C'],['Vermelho','#F61C1C',1],['Creme','#FEF8EE'],['Areia','#FDF0C3'],['Salmão','#F79A80']].forEach(([t,c,w])=>{const b=el(`<button style="background:${c}${w?';color:#000':''}"><b>${t}</b>${c}</button>`);b.onclick=()=>copia(c,c+' copiado');$('co').append(b)});
 ICONES.forEach(([a,t])=>$('ic').append(el(`<figure><img src="img/${a}.webp" alt="" loading="lazy" width="360" height="360"><figcaption><b>${t}</b>${fmt('2-icones-fundo-transparente',a)}</figcaption></figure>`)));
+addEventListener('hashchange',vai);vai();
 console.assert(POSTS.every(p=>p.trend||REFS.some(r=>r.id===p.r)),'postagem sem referência');
 </script>
 </body>

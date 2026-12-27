@@ -40,3 +40,24 @@ const POSTS = [
  {d:'2027-02-23', k:'sol', t:'Um dia de vereador', f:'Vídeo, 45 segundos', g:'Seis da manhã. Vem comigo.', c:'Cinco cenas com a hora na tela, da primeira visita à última ligação. Sem discurso.', r:'rick-rua'},
  {d:'2027-02-26', k:'eu-amo-quixeramobim', t:'O mês em três números', f:'Carrossel, 4 telas', g:'Fevereiro do nosso mandato em três números.', c:'Visitas, pedidos feitos e pedidos respondidos. Se um número foi baixo, explicar.', r:'gabriel-lagoa', n:'Usar só número que o gabinete possa comprovar.'}
 ];
+// Datas da cidade no calendário: mês-dia, ícone em img/datas (Phosphor Icons, licença MIT), nome e por que importa.
+const DATAS = [
+ ['03-08','flower-tulip','Dia da Mulher','Dia de ouvir e homenagear as mulheres da cidade.'],
+ ['03-13','hands-praying','Antônio Conselheiro','Ele nasceu em Quixeramobim, em 13 de março de 1830.'],
+ ['03-19','cloud-rain','São José','Padroeiro do Ceará. No sertão, chuva neste dia é sinal de bom inverno.'],
+ ['03-25','link-break','Data Magna do Ceará','Em 1884, o Ceará acabou com a escravidão, quatro anos antes do Brasil.'],
+ ['06-13','church','Santo Antônio','Padroeiro de Quixeramobim.'],
+ ['08-14','cake','Aniversário da cidade','Dia de festa em Quixeramobim.'],
+];
+// Ideia para o Igor quando a IA não pôde assistir ao post: primeiro pelo tema, depois pelo formato.
+const IDEIAS = {
+ familia:['Contar quem ensinou o Igor a agradecer e fazer a mesma pergunta a quem assiste.','Mostrar uma foto antiga da família e contar a história dela em três frases.'],
+ terra:['Mostrar a força de uma comunidade de Quixeramobim, com moradores reunidos e depoimentos curtos.','Gravar três cenas que só quem é de Quixeramobim reconhece e pedir a quarta nos comentários.'],
+ humor:['Brincar com a própria rotina: um cafezinho em cada casa, até não aguentar mais.','Traduzir com humor três frases que o povo do sertão diz ao vereador.'],
+ servico:['Voltar a um lugar onde o Igor fez um pedido e mostrar como está hoje, com um morador.','Responder a um comentário indo até o local e dizer qual é o próximo passo.'],
+ explica:['Explicar em trinta segundos o que é com o vereador e o que é com o prefeito.','Escolher uma palavra difícil da Câmara e explicar como se fosse para a avó.'],
+ natureza:['Mostrar como está o açude hoje e pedir notícia das outras comunidades.','Plantar uma muda com um morador e voltar em três meses para mostrar.'],
+ 'foto':['Uma foto do Igor com um morador, com o nome da pessoa e uma frase dita por ela.','Uma foto de um lugar conhecido da cidade, com a lembrança que o Igor tem dali.'],
+ 'carrossel':['Quatro telas: uma dúvida do morador, duas respostas simples e um convite para comentar.','Uma visita contada em cinco fotos, cada uma com o nome de quem aparece.'],
+ 'vídeo':['Abrir com a pergunta de um morador e responder em até trinta segundos, no próprio lugar.','Mostrar um trabalhador da cidade em ação, com ele mesmo contando o que faz.'],
+};
