@@ -76,6 +76,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .ic{display:grid;grid-template-columns:repeat(6,1fr);gap:8px 12px}
 .ic figure{margin:0}.ic img{width:100%;height:auto;display:block;outline:1px solid #8883;outline-offset:-1px}
 .ic figcaption{font-size:15px}.ic b{width:100%}
+.vt{margin-top:90px}.vf,.vv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.vf figure,.vv figure{margin:0}
+.vf div{background:#6b5a50;border-radius:20px;height:300px;padding:24px;display:grid;place-items:center}.vf img{max-width:100%;max-height:252px}
+.vv{grid-template-columns:repeat(5,minmax(0,1fr))}.vv video{width:100%;height:auto;display:block;border-radius:20px;background:#6b5a50}
+.vf figcaption,.vv figcaption{display:flex;flex-wrap:wrap;gap:2px 14px;padding:10px 0 18px;font-size:15px}.vf b,.vv b{font-weight:500;margin-right:auto}.vv b,.vf span{width:100%}
+.vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px}.vs div{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}.vs audio{width:100%;order:3}
 footer{background:var(--ink);color:#fff;padding:36px 0;font-size:15px}
 footer a{color:#fff}
 #msg{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:12px 20px;transition:transform .2s;z-index:9}
@@ -86,7 +91,7 @@ footer a{color:#fff}
  .rf li{grid-template-columns:1fr;gap:6px;padding:18px 0}.tm,.rel,.fm{grid-template-columns:minmax(0,1fr)}
  .lgs,.ft{grid-template-columns:1fr}.lgs div{padding:32px}
  .co{grid-template-columns:repeat(2,1fr)}.co button{height:130px}
- .ic{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ic{grid-template-columns:repeat(3,minmax(0,1fr))}.vf,.vs{grid-template-columns:1fr}.vv{grid-template-columns:repeat(2,minmax(0,1fr))}.vf div{height:220px}.vf img{max-height:172px}
 }
 /* As animações não olham prefers-reduced-motion de propósito: o Windows da equipe vem com ele ligado e o pedido foi ver o movimento. */
 html{scrollbar-gutter:stable;scrollbar-color:var(--la) var(--bg)}html:has(dialog[open]){overflow:hidden}
@@ -226,13 +231,21 @@ dialog h2{font-size:clamp(21px,3vw,28px);padding-right:96px}.x{position:absolute
 <section id="t-marca" hidden><div class="w">
  <h2>Identidade visual</h2>
  <p class="ld">Tudo em PNG transparente, PDF e SVG. O PDF e o SVG podem crescer sem perder qualidade.</p>
- <a class="bt c" href="marca-igor-martins.zip" download>Baixar tudo (9 MB)</a> &nbsp; <a href="marca/guia-da-marca.pdf" target="_blank">Abrir o guia em PDF</a>
+ <a class="bt c" href="marca-igor-martins.zip" download>Baixar logo e ícones (9 MB)</a> &nbsp; <a href="marca/guia-da-marca.pdf" target="_blank">Abrir o guia em PDF</a>
  <div class="lgs" id="lgs"></div>
  <h3 class="sb">Cores</h3><p style="margin:-10px 0 16px;color:var(--t2)">Toque para copiar o código.</p><div class="co" id="co"></div>
  <h3 class="sb">Fontes</h3>
  <div class="ft"><div><img src="img/nome-laranja-para-fundo-claro.svg" alt="Igor Martins" style="height:74px"><p>IGOR é Museo Slab 1000 e MARTINS é Museo 500. São fontes pagas: confirme a licença. A logo já vem em curvas, então não precisa da fonte para usar.</p></div>
  <div><div class="p" style="line-height:74px">História e Renovação!</div><p>Poppins, em títulos, slogan e textos. É gratuita. Montserrat aparece como apoio nas artes.</p></div></div>
  <h3 class="sb">Ícones</h3><div class="ic" id="ic"></div>
+ <h2 class="vt">Para os vídeos</h2>
+ <p class="ld">Tudo que aparece nos vídeos dele, pronto para pôr no editor. Os arquivos sem fundo entram por cima da gravação. O desenho aqui é só prévia; o arquivo de baixar é o original, em 1080 x 1920.</p>
+ <h3 class="sb">Régua, logo e moldura</h3><div class="vf" id="vf"></div>
+ <div id="vd"></div>
+ <h3 class="sb">Sons das animações</h3><div class="vs" id="vs"></div>
+ <h3 class="sb">Letra dos vídeos</h3>
+ <div class="ft"><div><p><b>Legenda:</b> <a href="https://fonts.google.com/specimen/Barlow" target="_blank" rel="noopener">Barlow ExtraBold</a>, branca com contorno #1E120A de 10 px, em minúsculas. A palavra forte vai em maiúsculas, em #1E120A, sobre a tarja #FFB81E.</p></div>
+ <div><p><b>Letreiros:</b> <a href="https://fonts.google.com/specimen/Bebas+Neue" target="_blank" rel="noopener">Bebas Neue</a>, em maiúsculas, sobre faixas brancas, laranja #FF5A00 e escura #1E120A. As duas são gratuitas.</p></div></div>
 </div></section>
 </main>
 <footer><div class="w">Material de trabalho da comunicação de Igor Martins. <span id="at">Atualizado em 23/12/2026.</span></div></footer>
@@ -251,6 +264,7 @@ dialog h2{font-size:clamp(21px,3vw,28px);padding-right:96px}.x{position:absolute
 <div id="msg" role="status" popover="manual"></div>
 <script src="dados.js"></script>
 <script src="colar.js"></script>
+<script src="videos.js"></script>
 <script>
 const $=i=>document.getElementById(i), el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
 const es=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'), cod=t=>encodeURIComponent(t);
@@ -409,6 +423,9 @@ const fmt=(p,a)=>['png','pdf','svg'].map(f=>`<a href="marca/${p}/${f}/${a}.${f}"
 [['logo-colorida-para-fundo-laranja','Colorida, para fundo laranja','#FF6002'],['logo-laranja-para-fundo-claro','Laranja, para fundo claro','#FEF8EE'],['logo-uma-cor-branca','Uma cor, branca','#F61C1C'],['logo-uma-cor-laranja','Uma cor, laranja','#FEF8EE']].forEach(([a,t,c])=>$('lgs').append(el(`<figure><div style="background:${c}"><img src="img/${a}.svg" alt="Logo ${t.toLowerCase()}" loading="lazy"></div><figcaption><b>${t}</b>${fmt('1-logo',a)}</figcaption></figure>`)));
 [['Laranja','#FF6002'],['Amarelo','#FEB31C'],['Vermelho','#F61C1C',1],['Creme','#FEF8EE'],['Areia','#FDF0C3'],['Salmão','#F79A80']].forEach(([t,c,w])=>{const b=el(`<button style="background:${c}${w?';color:#000':''}"><b>${t}</b>${c}</button>`);b.onclick=()=>copia(c,c+' copiado');$('co').append(b)});
 ICONES.forEach(([a,t])=>$('ic').append(el(`<figure><img src="img/${a}.webp" alt="" loading="lazy" width="360" height="360"><figcaption><b>${t}</b>${fmt('2-icones-fundo-transparente',a)}</figcaption></figure>`)));
+[['regua-de-icones','Régua de ícones','Vai embaixo, na largura toda'],['logo-do-topo','Logo do topo','Vai no alto, à esquerda, com 200 px'],['moldura-do-video-1080x1920','Moldura pronta','Logo e régua já no lugar']].forEach(([a,t,d])=>$('vf').append(el(`<figure><div><img src="marca/5-video/${a}.png" alt="${t}" loading="lazy"></div><figcaption><b>${t}</b><a href="marca/5-video/${a}.png" download aria-label="Baixar ${t} em PNG">PNG</a><span>${d}</span></figcaption></figure>`)));
+VIDEOS.forEach(([g,vs])=>$('vd').append(el(`<h3 class="sb">${es(g)}</h3>`),el(`<div class="vv">${vs.map(v=>`<figure><video src="marca/5-video/previa/${v.a}.mp4" poster="marca/5-video/previa/${v.a}.jpg" controls muted playsinline preload="none" width="270" height="480" aria-label="Prévia: ${es(v.t)}"></video><figcaption><b>${es(v.t)}</b><a href="https://github.com/kaykeeditor/igor-martins/releases/download/materiais-de-video/${v.a}.mov" aria-label="Baixar ${es(v.t)} em MOV">Baixar MOV, ${v.mb} MB</a></figcaption></figure>`).join('')}</div>`)));
+[['vento','Algo passa'],['impacto','Algo bate'],['estouro','Algo aparece'],['pano','Pano'],['clique','Clique'],['brilho','Brilho']].forEach(([a,t])=>$('vs').append(el(`<div><b>${t}</b><audio src="marca/5-video/sons/${a}.wav" controls preload="none" aria-label="${t}"></audio><a href="marca/5-video/sons/${a}.wav" download aria-label="Baixar o som ${t}">WAV</a></div>`)));
 addEventListener('hashchange',vai);vai();
 console.assert(POSTS.every(p=>p.trend||REFS.some(r=>r.id===p.r)),'postagem sem referência');
 </script>
