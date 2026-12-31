@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FF6002">
+<title>Igor Martins: editor de vídeo</title>
+<link rel="manifest" href="../app.webmanifest">
+<link rel="apple-touch-icon" href="../app/icone-apple.png">
+<link rel="icon" href="../img/chapeu.webp">
+<script>try{document.documentElement.dataset.tema=localStorage.tema||(matchMedia('(prefers-color-scheme:dark)').matches?'escuro':'claro')}catch{}</script>
+<style>
+@font-face{font-family:Poppins;src:url(../fonte/poppins-regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(../fonte/poppins-medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(../fonte/poppins-semibold.ttf);font-weight:600;font-display:swap}
+:root{--la:#FF6002;--am:#FEB31C;--ink:#33170A;color-scheme:light;--bg:#fff;--cr:#FEF8EE;--tx:#33170A;--t2:#74513F}
+:root[data-tema=escuro]{color-scheme:dark;--bg:#1B0F09;--cr:#2C1A11;--tx:#FBEFE2;--t2:#D0B6A5}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:400 17px/1.5 Poppins,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.w{max-width:1180px;margin:auto;padding:0 24px}
+h1{font-size:clamp(27px,4vw,44px);line-height:1.12;font-weight:600;text-transform:uppercase;letter-spacing:-.015em}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
+nav{background:var(--la)}nav .w{display:flex;align-items:center;justify-content:space-between;min-height:66px}nav img{height:34px;display:block}nav a{color:var(--ink);font-weight:500;text-decoration:none}nav a:hover{text-decoration:underline}
+main{padding:44px 0 80px}
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 32px}.abas a{padding:11px 22px;border-radius:26px;background:var(--cr);font-weight:500;color:inherit;text-decoration:none}.abas [aria-current]{background:var(--la);color:var(--ink)}
+.ld{color:var(--t2);max-width:62ch;margin-bottom:22px}
+#cx{display:block;border:3px dashed var(--la);border-radius:26px;background:var(--cr);padding:34px 24px;text-align:center;cursor:pointer}#cx.on,#cx:hover{background:color-mix(in srgb,var(--la) 14%,var(--bg))}#cx:focus-within{outline:3px solid var(--tx);outline-offset:3px}#cx b{display:block;font-weight:600;font-size:21px}#cx input{position:absolute;opacity:0;width:1px;height:1px}
+#vm{margin:12px 0 0;color:var(--t2)}
+.ed{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:44px;align-items:start;margin-top:30px}
+.pv{position:sticky;top:18px}.pv canvas{display:block;max-width:100%;max-height:72vh;margin:auto;border-radius:20px;background:#000}
+.xd canvas{background:repeating-conic-gradient(#7a685d 0 25%,#6b5a50 0 50%) 0 0/28px 28px}
+.ct{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:12px;font-size:15px;font-variant-numeric:tabular-nums}.ct button{padding:8px 16px;border-radius:22px;background:var(--cr);font-weight:500;min-width:86px}input[type=range]{width:100%;accent-color:var(--la)}
+.cp{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cp label{font-weight:500;font-size:16px}.cp .t{grid-column:1/-1}
+input:not([type=checkbox],[type=range],[type=file]),select{display:block;width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--t2);border-radius:14px;padding:10px 12px;margin-top:4px}
+.ck{display:flex;flex-wrap:wrap;gap:10px 24px;margin:20px 0}.ck label{display:flex;gap:9px;align-items:center;font-weight:500}.ck input{width:20px;height:20px;accent-color:var(--la)}
+h2{font-size:20px;font-weight:600;margin:0 0 12px}
+#es{background:var(--cr);border-radius:18px;padding:12px 18px;margin:26px 0 14px}
+#fr{list-style:none;padding:4px;max-height:420px;overflow:auto;scrollbar-width:thin}#fr li{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:center;padding:3px}#fr button{color:var(--t2);font-size:15px;padding:8px 0;font-variant-numeric:tabular-nums}#fr input{margin:0;padding:8px 12px}#fr .mu input{border-color:var(--la);box-shadow:inset 5px 0 0 var(--la)}#fr .ag{background:color-mix(in srgb,var(--am) 32%,transparent);border-radius:16px}
+.nt{font-size:15px;color:var(--t2);margin:8px 0 0}
+.bt{display:inline-block;background:var(--la);color:var(--ink);font-weight:600;padding:14px 26px;border-radius:28px;margin-top:22px}.bt:hover{background:var(--am)}.bt:disabled{opacity:.55;cursor:wait}
+.gv{margin-top:12px;min-height:26px}.gv progress{display:block;width:100%;height:14px;accent-color:var(--la);margin-bottom:6px}
+#il{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-bottom:20px}#il button{font-size:14px;line-height:1.25;padding:9px 6px;border-radius:18px;background:var(--cr)}#il img{display:block;margin:0 auto 6px;border-radius:14px;width:72px;height:72px}#il [aria-pressed=true]{box-shadow:0 0 0 3px var(--la)}
+#vid{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none}
+@media(max-width:860px){.w{padding:0 18px}.ed{grid-template-columns:minmax(0,1fr);gap:26px}.pv{position:static}.pv canvas{max-height:56vh}.abas a{padding:10px 16px;font-size:16px}}
+</style>
+</head>
+<body>
+<nav aria-label="Principal"><div class="w"><a href="../" aria-label="Igor Martins, início"><img src="../img/nome-uma-cor-branca.svg" alt=""></a><a href="../#marca">Voltar para a marca</a></div></nav>
+<main><div class="w">
+<h1>Editor de vídeo</h1>
+<div class="abas"><a href="#video">Vídeo pronto</a><a href="#letreiro">Letreiro</a><a href="#icones">Ícones animados</a></div>
+
+<section id="t-video">
+ <p class="ld">Coloque o vídeo já montado. A legenda, a régua, a logo e a vinheta final entram sozinhas, em qualquer duração, em pé, quadrado ou deitado. O vídeo não sai do seu aparelho; só o som vai para a IA conferir a legenda.</p>
+ <label id="cx"><b>Escolher o vídeo</b>ou arraste o arquivo para cá<input type="file" id="arq" accept="video/*"></label><p id="vm" role="status"></p>
+ <div class="ed" id="ed" hidden>
+  <div class="pv"><canvas id="tv" width="1080" height="1920" aria-label="Prévia do vídeo"></canvas><div class="ct"><button id="pl" type="button">Tocar</button><input type="range" id="ba" min="0" max="1" step="0.01" value="0" aria-label="Momento do vídeo"><span id="tp"></span></div><video id="vid" playsinline preload="auto"></video></div>
+  <div><h2>Texto do assunto</h2>
+   <div class="cp"><label class="t">Linha branca<input id="v1" maxlength="40" placeholder="VISITA TÉCNICA"></label><label class="t">Linha laranja<input id="v2" maxlength="40" placeholder="NOVO PRÉDIO DA CÂMARA"></label>
+   <label>Entra em (segundos)<input id="vi" type="number" min="0" step="0.1" value="0.4"></label><label>Fica por (segundos)<input id="vd" type="number" min="1.5" step="0.1" value="4.4"></label>
+   <label class="t">Lugar<select id="vp"><option value="alto">No alto</option><option value="meio">No meio</option><option value="baixo">Embaixo, acima da legenda</option></select></label></div>
+   <div class="ck"><label><input type="checkbox" id="cl" checked>Legenda</label><label><input type="checkbox" id="cm" checked>Régua e logo</label><label><input type="checkbox" id="cf" checked>Vinheta final</label></div>
+   <p id="es" role="status"></p>
+   <div id="lg" hidden><h2>Legenda</h2><ul id="fr"></ul><p class="nt">Toque no tempo para ver a frase no vídeo. Palavra entre asteriscos, como *CONQUISTA*, vai para a tarja amarela.</p></div>
+   <button class="bt" id="vb" type="button">Gravar o vídeo em MP4</button><div class="gv" id="vg"></div>
+  </div>
+ </div>
+</section>
+
+<section id="t-letreiro" hidden>
+ <p class="ld">Escreva o texto e baixe a animação com fundo transparente, para pôr por cima de qualquer gravação.</p>
+ <div class="ed"><div class="pv xd"><canvas id="tl" width="1080" height="1920" aria-label="Prévia do letreiro"></canvas></div>
+  <div><div class="cp"><label class="t">Linha branca<input id="l1" maxlength="40" value="VISITA TÉCNICA"></label><label class="t">Linha laranja<input id="l2" maxlength="40" value="NOVO PRÉDIO DA CÂMARA"></label>
+   <label>Duração (segundos)<input id="ld" type="number" min="1.5" max="10" step="0.1" value="4.4"></label><label>Lugar<select id="lp"><option value="alto">No alto</option><option value="meio">No meio</option><option value="baixo">Embaixo</option></select></label>
+   <label class="t">Formato<select id="lf"><option value="1080x1920">Em pé, 1080 x 1920</option><option value="1080x1350">Feed, 1080 x 1350</option><option value="1080x1080">Quadrado, 1080 x 1080</option><option value="1920x1080">Deitado, 1920 x 1080</option></select></label></div>
+   <button class="bt" id="lb" type="button">Baixar em MOV transparente</button><div class="gv" id="lm"></div></div></div>
+</section>
+
+<section id="t-icones" hidden>
+ <p class="ld">Os ícones dele em movimento, desenhados a partir do original em vetor, em 1080 x 1080 e com fundo transparente.</p>
+ <div class="ed"><div class="pv xd"><canvas id="ti" width="1080" height="1080" aria-label="Prévia do ícone"></canvas></div>
+  <div><div id="il"></div><div class="cp"><label>Movimento<select id="iv"><option value="entra">Cai, quica e sai</option><option value="laco">Pula sem parar, para repetir</option></select></label><label>Desenho<select id="if"><option value="solto">Só o desenho</option><option value="quadro">Com o quadradinho</option></select></label></div>
+   <button class="bt" id="ib" type="button">Baixar em MOV transparente</button><div class="gv" id="im"></div></div></div>
+</section>
+</div></main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

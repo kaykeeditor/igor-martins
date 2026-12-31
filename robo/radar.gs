@@ -177,12 +177,20 @@ function marca(i){ // um item por dia: salvar de novo no mesmo dia troca o anter
   lixeira('c_'+d); guarda('c_'+d,{d,t,l,k:/^[a-z-]{3,30}$/.test(i.k)?i.k:'eu-amo-quixeramobim',f:c('f',60),g:c('g',300),c:c('c',600)}); if(de&&de!==d)apagaL('c_'+de);
 }
 const tudo=()=>{const ps=(le('lista')||[]).map(l=>le('p_'+l[0])).filter(Boolean).map(({hist,...p})=>p);return {em:ps.map(p=>p.em||'').sort().pop()||null,perfis:ps,estudos:(le('estudos')||[]).map(i=>le('e_'+i)).filter(Boolean),agenda:agenda()}};
+// Editor de vídeo: ouve a fala e corrige a legenda frase por frase. Nada fica guardado.
+const FORMA_L={type:'OBJECT',properties:{frases:{type:'ARRAY',items:txt},letreiro:txt},required:['frases','letreiro']};
+function confere(b){const s=String((b||{}).som||''), f=[].concat((b||{}).frases||[]).map(x=>String(x).slice(0,120)); if(!P.getProperty('GEMINI'))throw aviso('A IA ainda não foi ligada.');
+  if(!f.length||f.length>900||s.length>MAX*4/3+4||!/^[A-Za-z0-9+/]+=*$/.test(s.slice(0,1000)))throw aviso('Este vídeo é longo demais para a conferência.');
+  const pd='Ouça a fala do vereador Igor Martins, de Quixeramobim, Ceará. Abaixo está a legenda dela, em frases curtas numeradas, na ordem. Corrija só o que foi ouvido errado: palavra trocada, acento, concordância que veio do erro de escuta e nome próprio. Escreva o que foi dito, sem melhorar a fala, sem juntar nem separar frases. Mantenha minúsculas, sem ponto nem vírgula, e nomes próprios com inicial maiúscula. Uma palavra entre asteriscos fica em MAIÚSCULAS e entre asteriscos. Frase que ninguém disse (só música) volta vazia. Se não entender um trecho, deixe como está. Devolva em frases exatamente '+f.length+' itens, sem os números. Em letreiro, escreva o assunto do vídeo em MAIÚSCULAS, em duas partes separadas por |, cada uma com até 24 letras, só com o que foi dito.\n'+f.map((x,i)=>(i+1)+'. '+x).join('\n');
+  let j; try{const r=chamaIA(pedeIA({inlineData:{mimeType:'audio/wav',data:s}},pd,FORMA_L,FORTE)); if(r.getResponseCode()!==200)throw new Error('IA '+r.getResponseCode()); j=JSON.parse(JSON.parse(r.getContentText()).candidates[0].content.parts.map(q=>q.text||'').join(''))}catch(e){console.warn(e.message);throw aviso('A IA não conseguiu conferir agora.')}
+  if(!j.frases||j.frases.length!==f.length)throw aviso('A conferência voltou incompleta.'); return {frases:j.frases.map(x=>String(x).replace(/^\d+\.\s*/,'').slice(0,120)),letreiro:String(j.letreiro||'').slice(0,60)}}
 function doGet(e){return saida(e&&e.parameter&&e.parameter.projetos?{projetos:projetos()}:tudo())}
 function doPost(e){
   let b={}; try{b=JSON.parse(e.postData.contents)||{}}catch(x){}
   const trava=LockService.getScriptLock(); if(!trava.tryLock(20000))return saida({erro:'Já tem uma análise rodando. Tente de novo em um minuto.'});
   try{
-    cota(b.projeto||b.link||b.video||b.imagens||b.perfil?'ia':'muda');
+    cota(b.conferir||b.projeto||b.link||b.video||b.imagens||b.perfil?'ia':'muda');
+    if(b.conferir)return saida(confere(b.conferir));
     if(b.projeto){const feito=transforma(b.projeto);return saida({projetos:projetos(),feito})}
     if(b.tirarProjeto){apagaL('j_'+b.tirarProjeto);return saida({projetos:projetos()})}
     if(b.link||b.video||b.imagens){const estudo=estuda(b);return saida({...tudo(),estudo})}

@@ -37,3 +37,7 @@ for(const [t,e] of [
  ['Visita à feira amanhã',{d:'2026-12-28',t:'Visita à feira'}],['Reunião na sexta-feira',{d:'2027-01-01',t:'Reunião'}],
  ['Sessão 31/02',{t:'Sessão'}],['Entrega 28.12.26',{d:'2026-12-28',t:'Entrega'}],['Reunião dia 5',{d:'2027-01-05',t:'Reunião'}],['',{}]])a.deepEqual(identifica(t,H),e,t);
 console.log('ok texto colado');
+import {monta as legenda} from '../site/editor/frases.js';
+const fala=(t,i=10)=>t.split(' ').map((w,k)=>[i+k*.3,i+k*.3+.28,w]), lg=legenda([[1,2,'Música'],...fala('Olá, população de Cherambim, a Câmara municipal é de toda a população.'),[60,61,'E'],[61,62,'aí']]);
+a.deepEqual(lg.map(x=>x.texto),['olá','*POPULAÇÃO*','de *QUIXERAMOBIM*','a Câmara Municipal','é de toda a população']); a.ok(lg.every((f,k)=>f.fim>f.ini&&(!lg[k+1]||f.fim<=lg[k+1].ini)),'legenda sobreposta');
+console.log('ok legenda do editor');

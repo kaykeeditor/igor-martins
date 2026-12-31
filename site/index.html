@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#FF6002">
 <title>Igor Martins: operação</title>
 <meta name="description" content="Calendário de postagens, referências do mundo parlamentar e identidade visual do vereador Igor Martins.">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="app/icone-apple.png">
 <link rel="icon" href="img/chapeu.webp">
 <link rel="preload" href="fonte/poppins-semibold.ttf" as="font" type="font/ttf" crossorigin>
 <script>try{document.documentElement.dataset.tema=localStorage.tema||(matchMedia('(prefers-color-scheme:dark)').matches?'escuro':'claro')}catch{}</script>
@@ -176,7 +178,7 @@ dialog h2{font-size:clamp(21px,3vw,28px);padding-right:96px}.x{position:absolute
 <div id="t-inicio">
 <div class="topo"><div class="w">
  <img class="lg" src="img/logo-colorida-para-fundo-laranja.svg" alt="Vereador Igor Martins, História e Renovação!">
- <div class="op"><img class="ro" id="ro" src="img/rosto-branco.svg" alt=""><h1>Operação</h1><button class="prox so" id="prox"></button><div class="dois"><button class="bt" id="abreCal">Abrir o calendário</button><a class="bt v" href="#marca">Identidade visual</a></div></div>
+ <div class="op"><img class="ro" id="ro" src="img/rosto-branco.svg" alt=""><h1>Operação</h1><button class="prox so" id="prox"></button><div class="dois"><button class="bt" id="abreCal">Abrir o calendário</button><a class="bt v" href="#marca">Identidade visual</a><a class="bt v" href="editor/">Editar um vídeo</a><button class="bt v" id="inst" style="display:none">Instalar o aplicativo</button></div></div>
 </div></div>
 <div class="tira" id="tira"></div>
 <section><div class="w bio">
@@ -239,6 +241,7 @@ dialog h2{font-size:clamp(21px,3vw,28px);padding-right:96px}.x{position:absolute
  <div><div class="p" style="line-height:74px">História e Renovação!</div><p>Poppins, em títulos, slogan e textos. É gratuita. Montserrat aparece como apoio nas artes.</p></div></div>
  <h3 class="sb">Ícones</h3><div class="ic" id="ic"></div>
  <h2 class="vt">Para os vídeos</h2>
+ <p class="ld"><a class="bt" href="editor/">Abrir o editor de vídeo</a></p>
  <p class="ld">Tudo que aparece nos vídeos dele, pronto para pôr no editor. Os arquivos sem fundo entram por cima da gravação. O desenho aqui é só prévia; o arquivo de baixar é o original, em 1080 x 1920.</p>
  <h3 class="sb">Régua, logo e moldura</h3><div class="vf" id="vf"></div>
  <div id="vd"></div>
@@ -428,6 +431,11 @@ VIDEOS.forEach(([g,vs])=>$('vd').append(el(`<h3 class="sb">${es(g)}</h3>`),el(`<
 [['vento','Algo passa'],['impacto','Algo bate'],['estouro','Algo aparece'],['pano','Pano'],['clique','Clique'],['brilho','Brilho']].forEach(([a,t])=>$('vs').append(el(`<div><b>${t}</b><audio src="marca/5-video/sons/${a}.wav" controls preload="none" aria-label="${t}"></audio><a href="marca/5-video/sons/${a}.wav" download aria-label="Baixar o som ${t}">WAV</a></div>`)));
 addEventListener('hashchange',vai);vai();
 console.assert(POSTS.every(p=>p.trend||REFS.some(r=>r.id===p.r)),'postagem sem referência');
+</script>
+<script>
+// O navegador só oferece a instalação quando o site ainda não está instalado.
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+{let ped;const b=document.getElementById('inst');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ped=e;b.style.display=""});b.onclick=()=>{ped?.prompt();b.style.display="none"};addEventListener('appinstalled',()=>b.style.display="none")}
 </script>
 </body>
 </html>
