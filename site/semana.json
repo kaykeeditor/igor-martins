@@ -1,26 +1,33 @@
 {
- "em": "2026-12-31",
+ "em": "2027-01-01",
  "temas": [
-  {
-   "id": "familia",
-   "nome": "Família e fé",
-   "li": "Mostre quem está perto dele, com uma história só.",
-   "n": 4,
-   "x": 4.956460936151956
-  },
   {
    "id": "terra",
    "nome": "Orgulho da terra",
    "li": "Orgulho do lugar, em frase curta e imagem bonita.",
-   "n": 2,
-   "x": 6.939826924563155
+   "n": 1,
+   "x": 9.390004782400766
+  },
+  {
+   "id": "familia",
+   "nome": "Família e fé",
+   "li": "Mostre quem está perto dele, com uma história só.",
+   "n": 3,
+   "x": 4.794379024163341
   },
   {
    "id": "humor",
    "nome": "Humor leve",
    "li": "Rir de si mesmo aproxima. Nunca rir do morador.",
    "n": 1,
-   "x": 5.240496314774003
+   "x": 5.2401640270580065
+  },
+  {
+   "id": "servico",
+   "nome": "Problema resolvido",
+   "li": "Um lugar com nome, um problema e o próximo passo.",
+   "n": 1,
+   "x": 3.320970695970696
   }
  ],
  "posts": [
