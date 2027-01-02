@@ -1,33 +1,33 @@
 {
- "em": "2027-01-01",
+ "em": "2027-01-02",
  "temas": [
   {
    "id": "terra",
    "nome": "Orgulho da terra",
    "li": "Orgulho do lugar, em frase curta e imagem bonita.",
    "n": 1,
-   "x": 9.390004782400766
+   "x": 10.55984970477724
   },
   {
    "id": "familia",
    "nome": "Família e fé",
    "li": "Mostre quem está perto dele, com uma história só.",
    "n": 3,
-   "x": 4.794379024163341
+   "x": 4.7949527586038085
   },
   {
    "id": "humor",
    "nome": "Humor leve",
    "li": "Rir de si mesmo aproxima. Nunca rir do morador.",
    "n": 1,
-   "x": 5.2401640270580065
+   "x": 5.2398982968762615
   },
   {
    "id": "servico",
    "nome": "Problema resolvido",
    "li": "Um lugar com nome, um problema e o próximo passo.",
    "n": 1,
-   "x": 3.320970695970696
+   "x": 3.321886446886447
   }
  ],
  "posts": [
